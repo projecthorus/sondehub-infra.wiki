@@ -39,3 +39,11 @@ Body of the request should be a JSON array of [Universal Telemetry Format](https
 | -- | -- |
 | 200 | Telemetry is uploaded |
 | 500 | A backend server error occurred, retry the request at another time |
+
+#### Example
+```sh
+curl --location --request PUT 'https://api.v2.sondehub.org/sondes/telemetry' \
+--header 'User-Agent: test/1.2' \
+--header 'Content-Type: application/json' \
+--data-raw '[{ "software_name": "radiosonde_auto_rx", "software_version": "1.4.1-beta3", "uploader_callsign": "EXAMPLE", "datetime": "2021-01-29T10:42:04.001000Z", "manufacturer": "Vaisala", "type": "RS41", "serial": "EXAMPLE", "subtype": "RS41", "frame": 2893, "lat": -34.72075, "lon": 138.69275, "alt": 84.94508, "vel_v": 0.05159, "vel_h": 0.11635, "heading": 263.62818, "sats": 10, "batt": 3.0, "frequency": 401.501, "burst_timer": 65535, "snr": 35.5 }]'
+```
