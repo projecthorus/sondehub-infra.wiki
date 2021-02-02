@@ -20,7 +20,10 @@ These headers must be configured. Incorrectly formed headers may cause requests 
 | Content-Type | application/json | application/json |
 | Content-Encoding (only if using gzip)| gzip | gzip |
 
+***
+
 ## Resources
+
 
 ### [ PUT ] sondes/telemetry
 Adds decoded telemetry to Sondehub bus / database. 
@@ -48,6 +51,8 @@ curl --location --request PUT 'https://api.v2.sondehub.org/sondes/telemetry' \
 --data-raw '[{ "software_name": "radiosonde_auto_rx", "software_version": "1.4.1-beta3", "uploader_callsign": "EXAMPLE", "datetime": "2021-01-29T10:42:04.001000Z", "manufacturer": "Vaisala", "type": "RS41", "serial": "EXAMPLE", "subtype": "RS41", "frame": 2893, "lat": -34.72075, "lon": 138.69275, "alt": 84.94508, "vel_v": 0.05159, "vel_h": 0.11635, "heading": 263.62818, "sats": 10, "batt": 3.0, "frequency": 401.501, "burst_timer": 65535, "snr": 35.5 }]'
 ```
 
+***
+
 ### [ GET ] sondes/websocket
 Gets a presigned URL for using to connect to the MQTT websocket endpoint
 
@@ -64,3 +69,28 @@ wss://a2sgq5szfqum7p.iot.us-east-1.amazonaws.com/mqtt?X-Amz-Algorithm=AWS4-HMAC.
 ```
 
 
+***
+
+### [ GET ] sondes
+Gets latest sonde data indexed by serial number.
+
+#### Parameters
+| Parameter            | Description                                                       | Example  |
+| -------------------- | ----------------------------------------------------------------- | -------- |
+| `lat` (optional)     | Latitude - if specified, `lon` and `distance` are required        | -34.9285 |
+| `lon` (optional      | Longitude - if specified, `lat` and `distance` are required       | 138.6007 |
+| `distance` (optional)| Distance in meters - if specified, `lat` and `lon` are required   | 100000   |
+| `last` (optional)    | How far back to search in seconds. Defaults to 24hrs              | 60       |
+
+#### Response
+Returns a dictionary keyed by serial number of [Universal Sonde Telemetry](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Suggested-Universal-Sonde-Telemetry-Format)
+```json
+{
+    "{serial}" : {...}
+}
+```
+
+#### Example
+```sh
+curl "https://api.v2.sondehub.org/sondes?lat=-34.9285&lon=138.6007&distance=300000&last=43200"
+```
