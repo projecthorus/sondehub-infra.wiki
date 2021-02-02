@@ -94,3 +94,35 @@ Returns a dictionary keyed by serial number of [Universal Sonde Telemetry](https
 ```sh
 curl "https://api.v2.sondehub.org/sondes?lat=-34.9285&lon=138.6007&distance=300000&last=43200"
 ```
+
+
+***
+
+### [ GET ] sondes/telemetry
+Gets telemetry data from sondes
+
+| ⚠️ |  Do not regularly poll this endpoint, it is rate limited. Use this to get the current state of all the radiosondes then use the [realtime API](https://pypi.org/project/sondehub/) to access streaming data. |
+| -- | -- |
+
+#### Parameters
+| Parameter            | Description                                                       | Example  |
+| -------------------- | ----------------------------------------------------------------- | -------- |
+| `duration` (optional)| Either 3h, 6h, 1d, or 3d. Resolutions for each 3h=10 second, 6h=1 minute, 1d= 10m, and 3d=20 minute | `1d` |
+| `serial` (optional)  | Specific serial under                                             | `S3441276` |
+
+#### Response
+Returns a dictionary keyed by serial number of a dictionary of times with [Universal Sonde Telemetry](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Suggested-Universal-Sonde-Telemetry-Format) values
+
+```json
+{
+    "{serial}" : { "{date}" : {}, ...}
+}
+```
+
+| ⚠️ |  Although the rows are indexed by a time, you should use the datetime inside the universal sonde telemtry format instead as this is the time from the radiosonde it's self and no the bucket that was used to find the packet from the database |
+| -- | -- |
+
+#### Example
+```sh
+curl "https://api.v2.sondehub.org/sondes/telemetry?duration=3h"
+```
