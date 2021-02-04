@@ -36,7 +36,51 @@ Data Types and Structure
 ==
 Frames are uploaded as JSON files in the S3 bucket as they are received by our servers. They are uploaded in [Universal Sonde Telemetry Format](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Suggested-Universal-Sonde-Telemetry-Format) and are indexed by datetime. No filter, or modification of the frames has occurred at this point and it's the users responsibility to check all required fields are acceptable for your use case.
 
+Some important notes:
+ - data hasn't be normalised in anyway
+ - SondehubV1 API is forward to SondehubV2 however only has a subset of available fields available. This can be filtered out by using checking for `SondehubV1` in the `software_name` field
+ - All data prior to 2021 has been importanted from SondehubV1
+
 ### Data Types
+[Universal Sonde Telemetry Format](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Suggested-Universal-Sonde-Telemetry-Format) provides a JSON object per frame.
+```json
+    {
+            "subtype": "SondehubV1",
+            "temp": "-61.2",
+            "manufacturer": "SondehubV1",
+            "serial": "S4640152",
+            "lat": "44.20318",
+            "frame": "6147",
+            "datetime": "2021-02-04T00:32:30.157239Z",
+            "software_name": "SondehubV1",
+            "humidity": "1.9",
+            "alt": "22010",
+            "vel_h": "6.5",
+            "uploader_callsign": "F4ERG",
+            "lon": "-2.50013",
+            "software_version": "SondehubV1",
+            "type": "SondehubV1",
+            "time_received": "2021-02-04T00:32:30.157239Z",
+            "position": "44.20318,-2.50013"
+    }
+```
 ### Data Structure
-### Universal Telemetry Format
+The S3 bucket `{BUCKET}` is partitioned into `/date/` and `/serial/{serial}/`.
+
+#### `/date/` 
+
+```
+Format: s3://{BUCKET}/date/${ISODATE}-${SERIAL}-${GUID}.json
+Example: s3://{BUCKET}/date/2021-02-04T01:50:30.017123Z-S2950048-0776298b-b099-46fc-a77d-693823a38580.json
+```
+
+#### `/serial/` 
+
+```
+Format: s3://{BUCKET}/serial/${SERIAL}/${ISODATE}-${GUID}.json
+Example: s3://{BUCKET}/serial/DFM-19029884/2021-02-04T01:50:30.100357Z-3c03ad12-f23d-48cf-b902-70b535980e66.json
+```
+
 ### XDATA
+
+xdata field can be decoded based on the vendors specifications. For more details checkout [NOAA's XDATA specification](ftp://aftp.cmdl.noaa.gov/user/jordan/iMet-1-RSB%20Radiosonde%20XDATA%20Daisy%20Chaining.pdf).  
