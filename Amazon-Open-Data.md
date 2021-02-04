@@ -34,7 +34,7 @@ aws s3 cp -r s3://{BUCKET}/serial/{serial}/ /tmp/sonde_data
 
 Data Types and Structure
 ==
-Frames are uploaded as JSON files in the S3 bucket as they are received by our servers. They are uploaded in [Universal Sonde Telemetry Format](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Suggested-Universal-Sonde-Telemetry-Format) and are indexed by datetime. No filter, or modification of the frames has occurred at this point and it's the users responsibility to check all required fields are acceptable for your use case.
+Frames are uploaded as JSON files in the S3 bucket as they are received by our servers. They are uploaded in [Universal Sonde Telemetry Format](https://github.com/projecthorus/radiosonde_auto_rx/wiki/SondeHub-DB-Universal-Telemetry-Format) and are indexed by datetime. No filter, or modification of the frames has occurred at this point and it's the users responsibility to check all required fields are acceptable for your use case.
 
 Some important notes:
  - data hasn't be normalised in anyway
@@ -42,7 +42,7 @@ Some important notes:
  - All data prior to 2021 has been importanted from SondehubV1
 
 ### Data Types
-[Universal Sonde Telemetry Format](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Suggested-Universal-Sonde-Telemetry-Format) provides a JSON object per frame.
+[Universal Sonde Telemetry Format](https://github.com/projecthorus/radiosonde_auto_rx/wiki/SondeHub-DB-Universal-Telemetry-Format) provides a JSON object per frame.
 ```json
     {
             "subtype": "SondehubV1",
