@@ -29,7 +29,7 @@ These headers must be configured. Incorrectly formed headers may cause requests 
 Adds decoded telemetry to Sondehub bus / database. 
 
 #### Body
-Body of the request should be a JSON array of [Universal Telemetry Format](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Suggested-Universal-Sonde-Telemetry-Format). This request can be gzipped to save upload bandwidth.
+Body of the request should be a JSON array of [Universal Telemetry Format](https://github.com/projecthorus/radiosonde_auto_rx/wiki/SondeHub-DB-Universal-Telemetry-Format). This request can be gzipped to save upload bandwidth.
 ```json
 [
    { "serial": "...",},
@@ -83,7 +83,7 @@ Gets latest sonde data indexed by serial number.
 | `last` (optional)    | How far back to search in seconds. Defaults to 24hrs              | 60       |
 
 #### Response
-Returns a dictionary keyed by serial number of [Universal Sonde Telemetry](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Suggested-Universal-Sonde-Telemetry-Format)
+Returns a dictionary keyed by serial number of [Universal Sonde Telemetry](https://github.com/projecthorus/radiosonde_auto_rx/wiki/SondeHub-DB-Universal-Telemetry-Format)
 ```json
 {
     "{serial}" : {...}
@@ -111,7 +111,7 @@ Gets telemetry data from sondes
 | `serial` (optional)  | Specific serial under                                             | `S3441276` |
 
 #### Response
-Returns a dictionary keyed by serial number of a dictionary of times with [Universal Sonde Telemetry](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Suggested-Universal-Sonde-Telemetry-Format) values
+Returns a dictionary keyed by serial number of a dictionary of times with [Universal Sonde Telemetry](https://github.com/projecthorus/radiosonde_auto_rx/wiki/SondeHub-DB-Universal-Telemetry-Format) values
 
 ```json
 {
