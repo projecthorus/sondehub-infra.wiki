@@ -21,7 +21,7 @@ pip3 install sondehub # todo add examples
 #### Example
 ```python
 import sondehub
-frames = sondehub.download(serial="serial", datetime_prefix="2018-10...")
+frames = sondehub.download(serial="serial", datetime_prefix="2018-10-01")
 ```
 
 ### Amazon
@@ -29,11 +29,13 @@ Since data is stored in Amazon it can be downloaded quickly from an EC2 instance
 
 #### CLI Example
 ```sh
-aws s3 cp s3://{BUCKET}/serial/{serial} /tmp/sonde_data
+aws s3 cp -r s3://{BUCKET}/serial/{serial}/ /tmp/sonde_data
 ```
 
 Data Types and Structure
 ==
+Frames are uploaded as JSON files in the S3 bucket as they are received by our servers. They are uploaded in [Universal Sonde Telemetry Format](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Suggested-Universal-Sonde-Telemetry-Format) and are indexed by datetime. No filter, or modification of the frames has occurred at this point and it's the users responsibility to check all required fields are acceptable for your use case.
+
 ### Data Types
 ### Data Structure
 ### Universal Telemetry Format
