@@ -39,7 +39,7 @@ Frames are uploaded as JSON files in the S3 bucket as they are received by our s
 Some important notes:
  - data hasn't be normalised in anyway
  - SondehubV1 API is forward to SondehubV2 however only has a subset of available fields available. This can be filtered out by using checking for `SondehubV1` in the `software_name` field
- - All data prior to 2021 has been importanted from SondehubV1
+ - All data prior to 2021 has been imported from SondehubV1
 
 ### Data Types
 [Universal Sonde Telemetry Format](https://github.com/projecthorus/radiosonde_auto_rx/wiki/SondeHub-DB-Universal-Telemetry-Format) provides a JSON object per frame.
