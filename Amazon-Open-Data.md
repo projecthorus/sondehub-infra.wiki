@@ -1,7 +1,3 @@
-# WIP
- - replace {BUCKET} with actual bucket
-
-
 Background
 ==
 Sondehub.org aggregates telemetry data that is uploaded from community run radiosonde receive stations (mostly radiosonde_auto_rx) which captures weather balloon telemetry. Weather balloons are launched from numerous weather organisations around the world and the data is used to build upper atmosphere weather models. The goal of SondeHub is collect the data in a central location to allow organisations to develop their own models and forecasting.
@@ -29,7 +25,7 @@ Since data is stored in Amazon it can be downloaded quickly from an EC2 instance
 
 #### CLI Example
 ```sh
-aws s3 cp -r s3://{BUCKET}/serial/{serial}/ /tmp/sonde_data
+aws s3 cp -r s3://sondehub-open-data/serial/{serial}/ /tmp/sonde_data
 ```
 
 Data Types and Structure
@@ -40,6 +36,7 @@ Some important notes:
  - data hasn't be normalised in anyway
  - SondehubV1 API is forward to SondehubV2 however only has a subset of available fields available. This can be filtered out by using checking for `SondehubV1` in the `software_name` field
  - All data prior to 2021 has been imported from SondehubV1
+ - ⚠️ The data provided by most decoders are uncalibrated as this data isn't available in most over the air formats. Care must be taken when using this data.
 
 ### Data Types
 [Universal Sonde Telemetry Format](https://github.com/projecthorus/radiosonde_auto_rx/wiki/SondeHub-DB-Universal-Telemetry-Format) provides a JSON object per frame.
@@ -65,20 +62,20 @@ Some important notes:
     }
 ```
 ### Data Structure
-The S3 bucket `{BUCKET}` is partitioned into `/date/` and `/serial/{serial}/`.
+The S3 bucket `sondehub-open-data` is partitioned into `/date/` and `/serial/{serial}/`.
 
 #### `/date/` 
 
 ```
-Format: s3://{BUCKET}/date/${ISODATE}-${SERIAL}-${GUID}.json
-Example: s3://{BUCKET}/date/2021-02-04T01:50:30.017123Z-S2950048-0776298b-b099-46fc-a77d-693823a38580.json
+Format: s3://sondehub-open-data/date/${ISODATE}-${SERIAL}-${GUID}.json
+Example: s3://sondehub-open-data/date/2021-02-04T01:50:30.017123Z-S2950048-0776298b-b099-46fc-a77d-693823a38580.json
 ```
 
 #### `/serial/` 
 
 ```
-Format: s3://{BUCKET}/serial/${SERIAL}/${ISODATE}-${GUID}.json
-Example: s3://{BUCKET}/serial/DFM-19029884/2021-02-04T01:50:30.100357Z-3c03ad12-f23d-48cf-b902-70b535980e66.json
+Format: s3://sondehub-open-data/serial/${SERIAL}/${ISODATE}-${GUID}.json
+Example: s3://sondehub-open-data/serial/DFM-19029884/2021-02-04T01:50:30.100357Z-3c03ad12-f23d-48cf-b902-70b535980e66.json
 ```
 
 ### XDATA
