@@ -109,6 +109,7 @@ Gets telemetry data from sondes
 | -------------------- | ----------------------------------------------------------------- | -------- |
 | `duration` (optional)| Either 3h, 6h, 1d, or 3d. Resolutions for each 3h=10 second, 6h=1 minute, 1d= 10m, and 3d=20 minute | `1d` |
 | `serial` (optional)  | Specific serial under                                             | `S3441276` |
+| `datetime` (optional)| End time to query. Defaults to now                                | `2021-02-02T11:27:38.634Z` |
 
 #### Response
 Returns a dictionary keyed by serial number of a dictionary of times with [Universal Sonde Telemetry](https://github.com/projecthorus/radiosonde_auto_rx/wiki/SondeHub-DB-Universal-Telemetry-Format) values
