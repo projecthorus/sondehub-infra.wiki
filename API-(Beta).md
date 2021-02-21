@@ -127,3 +127,21 @@ Returns a dictionary keyed by serial number of a dictionary of times with [Unive
 ```sh
 curl "https://api.v2.sondehub.org/sondes/telemetry?duration=3h"
 ```
+
+
+### [ GET ] sonde/${serial}
+Gets telemetry data for a sonde
+
+#### Response
+Returns an array of [Universal Telemetry Format](https://github.com/projecthorus/radiosonde_auto_rx/wiki/SondeHub-DB-Universal-Telemetry-Format)
+
+```json
+[
+    { "{date}" : {}, ...}
+]
+```
+
+#### Example
+```sh
+curl "https://api.v2.sondehub.org/sonde/S0350360"
+```
