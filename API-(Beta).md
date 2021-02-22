@@ -146,3 +146,23 @@ Returns an array of [Universal Telemetry Format](https://github.com/projecthorus
 ```sh
 curl "https://api.v2.sondehub.org/sonde/S0350360"
 ```
+
+
+***
+
+### [ GET ] listeners
+Gets a list of stations that have reported a radiosonde in the last 3 days. Used as a legacy endpoint for sondehub.org
+
+#### Response
+Returns an array of objects containing listener data.
+
+```json
+[
+    { "{name}" : {}, ...}
+]
+```
+
+#### Example
+```sh
+curl "https://api.v2.sondehub.org/listeners"
+```
