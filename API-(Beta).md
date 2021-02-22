@@ -128,6 +128,7 @@ Returns a dictionary keyed by serial number of a dictionary of times with [Unive
 curl "https://api.v2.sondehub.org/sondes/telemetry?duration=3h"
 ```
 
+***
 
 ### [ GET ] sonde/${serial}
 Gets telemetry data for a sonde
