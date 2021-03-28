@@ -172,7 +172,7 @@ Allows a station to upload their station information to the SondeHub database, f
 
 #### Body
 Body of the request should be a JSON object containing station information in the following format:
-```json
+```
 {
     "software_name": "Software Name", # e.g. "radiosonde_auto_rx"
     "software_version": "Software version number", # e.g. "1.5.1"
