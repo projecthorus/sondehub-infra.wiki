@@ -168,7 +168,7 @@ curl "https://api.v2.sondehub.org/listeners"
 ```
 
 ### [ PUT ] listeners
-Allows a station to upload their station information to the SondeHub database, for display on the SondeHub Tracker map.
+Allows a station to upload their station information to the SondeHub database, for display on the SondeHub Tracker map. This endpoint can also be used to upload chase-car positions by setting the "mobile" setting to True
 
 #### Body
 Body of the request should be a JSON object containing station information in the following format:
@@ -176,10 +176,11 @@ Body of the request should be a JSON object containing station information in th
 {
     "software_name": "Software Name", # e.g. "radiosonde_auto_rx"
     "software_version": "Software version number", # e.g. "1.5.1"
-    "uploader_callsign": "Uploader's callsign", # e.g. "CHANGEME_AUTO__RX"
+    "uploader_callsign": "Uploader's callsign", # e.g. "CHANGEME_AUTO_RX"
     "uploader_position": [latitude, longitude, altitude], # Note: This may be set to null, which will result in the station position not appearing on the map.
     "uploader_antenna": "Uploader's antenna description",
     "uploader_contact_email": "user_contact_email@host.com", # Optional contact e-mail, to assist SondeHub admins in resolving faults.
+    "mobile": false # Set to True to appear as a chase-car on the tracker map.
 }
 ```
 
