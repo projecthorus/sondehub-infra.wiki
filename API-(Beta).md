@@ -138,7 +138,8 @@ Returns an array of [Universal Telemetry Format](https://github.com/projecthorus
 
 ```json
 [
-    { "{date}" : {}, ...}
+    {Universal Telemetry Format},
+    ....
 ]
 ```
 
