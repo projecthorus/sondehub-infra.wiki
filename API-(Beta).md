@@ -1,3 +1,7 @@
+This documentation was generated from the swagger specification of the API using the `swagger-markdown` tool.
+
+Try out the API [here](https://generator.swagger.io/?url=https://raw.githubusercontent.com/projecthorus/sondehub-infra/main/swagger.yaml)
+
 # SondeHub
 SondeHub v2 API
 
