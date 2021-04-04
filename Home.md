@@ -5,7 +5,7 @@ Sondehub is based around Amazon-Web-Services (AWS), and this repository serves a
 ## Statistics
 As of 2021-03-04:
 
-* 385 receiver stations contributing telemetry.
+* 385 receiver stations contributing telemetry. (Currently all [radiosonde_auto_rx](https://github.com/projecthorus/radiosonde_auto_rx) users.)
 * ~300 individual radiosondes observed per day.
 * 2.5 million telemetry frames uploaded per day.
 
