@@ -29,7 +29,7 @@ These headers must be configured. Incorrectly formed headers may cause requests 
 Adds decoded telemetry to Sondehub bus / database. 
 
 #### Body
-Body of the request should be a JSON array of [Universal Telemetry Format](https://github.com/projecthorus/radiosonde_auto_rx/wiki/SondeHub-DB-Universal-Telemetry-Format). This request can be gzipped to save upload bandwidth.
+Body of the request should be a JSON array of [SondeHub Telemetry Format](https://github.com/projecthorus/sondehub-infra/wiki/SondeHub-Telemetry-Format). This request can be gzipped to save upload bandwidth.
 ```json
 [
    { "serial": "...",},
@@ -83,7 +83,7 @@ Gets latest sonde data indexed by serial number.
 | `last` (optional)    | How far back to search in seconds. Defaults to 24hrs              | 60       |
 
 #### Response
-Returns a dictionary keyed by serial number of [Universal Sonde Telemetry](https://github.com/projecthorus/radiosonde_auto_rx/wiki/SondeHub-DB-Universal-Telemetry-Format)
+Returns a dictionary keyed by serial number of [SondeHub Telemetry](https://github.com/projecthorus/sondehub-infra/wiki/SondeHub-Telemetry-Format)
 ```json
 {
     "{serial}" : {...}
@@ -112,7 +112,7 @@ Gets telemetry data from sondes
 | `datetime` (optional)| End time to query. Defaults to now                                | `2021-02-02T11:27:38.634Z` |
 
 #### Response
-Returns a dictionary keyed by serial number of a dictionary of times with [Universal Sonde Telemetry](https://github.com/projecthorus/radiosonde_auto_rx/wiki/SondeHub-DB-Universal-Telemetry-Format) values
+Returns a dictionary keyed by serial number of a dictionary of times with [SondeHub Telemetry](https://github.com/projecthorus/sondehub-infra/wiki/SondeHub-Telemetry-Format) values
 
 ```json
 {
@@ -134,7 +134,7 @@ curl "https://api.v2.sondehub.org/sondes/telemetry?duration=3h"
 Gets telemetry data for a sonde
 
 #### Response
-Returns an array of [Universal Telemetry Format](https://github.com/projecthorus/radiosonde_auto_rx/wiki/SondeHub-DB-Universal-Telemetry-Format)
+Returns an array of [SondeHub Telemetry](https://github.com/projecthorus/sondehub-infra/wiki/SondeHub-Telemetry-Format)
 
 ```json
 [
@@ -181,7 +181,7 @@ Body of the request should be a JSON object containing station information in th
     "uploader_position": [latitude, longitude, altitude], # Note: This may be set to null, which will result in the station position not appearing on the map.
     "uploader_antenna": "Uploader's antenna description",
     "uploader_contact_email": "user_contact_email@host.com", # Optional contact e-mail, to assist SondeHub admins in resolving faults.
-    "mobile": false # Set to True to appear as a chase-car on the tracker map.
+    "mobile": false # Set to true to appear as a chase-car on the tracker map.
 }
 ```
 
