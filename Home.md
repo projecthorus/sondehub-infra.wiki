@@ -12,6 +12,7 @@ As of 2021-03-04:
 ## API Information:
 * [API Documentation](https://github.com/projecthorus/sondehub-infra/wiki/API-(Beta))
 * [Access via the Amazon Open Data Program](https://github.com/projecthorus/sondehub-infra/wiki/Amazon-Open-Data)
+* [Telemetry Format Description](https://github.com/projecthorus/sondehub-infra/wiki/SondeHub-Telemetry-Format)
 
 ## Supporting Us
 The big ElasticSearch cluster that drives Sondehub is certainly not free to operate! You can help support us with a small monthly donation via Patreon: https://www.patreon.com/sondehub
