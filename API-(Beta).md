@@ -1,192 +1,247 @@
-| ⚠️  | This API is currently in Beta and might change or be offline at any time |
-| --- | --- |
+# SondeHub
+SondeHub v2 API
 
+## Version: 2.0.0
 
-# REST Endpoint
+### Terms of service
+<http://github.com/projecthorus/sondehub-infra>
 
+**Contact information:**  
+vk3fur@sondehub.org  
 
-**Endpoint:** `https://api.v2.sondehub.org/`
+**License:** [Creative Commons BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
 
-HTTPS is enforced. Requests are currently unauthenticated. 
+[Sondehub Infra](http://github.com/projecthorus/sondehub-infra)
+### /sondes/telemetry
 
-## Required Headers
+#### PUT
+##### Summary
 
-These headers must be configured. Incorrectly formed headers may cause requests to be dropped.
+Adds decoded telemetry to Sondehub bus / database.
 
-| Header | Description | Example |
-| ------ | ----------- | ------- | 
-| Date       | `<day-name>, <day> <month> <year> <hour>:<minute>:<second> GMT` as per [RFC7231](https://tools.ietf.org/html/rfc7231#section-7.1.1.2). This is used to calculate receiver time offset for correcting clients that have the incorrect time. | `Sun, 31 Jan 2021 00:21:45 GMT` |
-| User-Agent | The software and version performing the telemetry upload  | autorx-1.4.1-beta5 |
-| Content-Type | application/json | application/json |
-| Content-Encoding (only if using gzip)| gzip | gzip |
+##### Parameters
 
-***
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| Date | header | <day-name>, <day> <month> <year> <hour>:<minute>:<second> GMT as per RFC7231. This is used to calculate receiver time offset for correcting clients that have the incorrect time. | Yes | dateTime |
+| User-Agent | header | The software and version performing the telemetry upload, eg:  `autorx-1.4.1-beta5` | No | string |
+| body | body |  | Yes |  |
 
-## Resources
+##### Responses
 
-
-### [ PUT ] sondes/telemetry
-Adds decoded telemetry to Sondehub bus / database. 
-
-#### Body
-Body of the request should be a JSON array of [SondeHub Telemetry Format](https://github.com/projecthorus/sondehub-infra/wiki/SondeHub-Telemetry-Format). This request can be gzipped to save upload bandwidth.
-```json
-[
-   { "serial": "...",},
-   { "serial": "...",}
-]
-```
-
-#### Returns
 | Code | Description |
-| -- | -- |
-| 200 | Telemetry is uploaded |
-| 500 | A backend server error occurred, retry the request at another time |
+| ---- | ----------- |
+| 200 | Telemetry logged |
 
-#### Example
-```sh
-curl --location --request PUT 'https://api.v2.sondehub.org/sondes/telemetry' \
---header 'User-Agent: test/1.2' \
---header 'Content-Type: application/json' \
---data-raw '[{ "software_name": "radiosonde_auto_rx", "software_version": "1.4.1-beta3", "uploader_callsign": "EXAMPLE", "datetime": "2021-01-29T10:42:04.001000Z", "manufacturer": "Vaisala", "type": "RS41", "serial": "EXAMPLE", "subtype": "RS41", "frame": 2893, "lat": -34.72075, "lon": 138.69275, "alt": 84.94508, "vel_v": 0.05159, "vel_h": 0.11635, "heading": 263.62818, "sats": 10, "batt": 3.0, "frequency": 401.501, "burst_timer": 65535, "snr": 35.5 }]'
-```
+#### GET
+##### Summary
 
-***
-
-### [ GET ] sondes/websocket
-Gets a presigned URL for using to connect to the MQTT websocket endpoint
-
-#### Returns
-| Code | Description |
-| -- | -- |
-| 200 | Plain text URL of a signed URL to connect to websockets |
-| 500 | A backend server error occurred, retry the request at another time |
-
-#### Example
-```sh
-curl --location --request GET 'https://api.v2.sondehub.org/sondes/websocket'
-wss://a2sgq5szfqum7p.iot.us-east-1.amazonaws.com/mqtt?X-Amz-Algorithm=AWS4-HMAC....
-```
-
-
-***
-
-### [ GET ] sondes
-Gets latest sonde data indexed by serial number.
-
-#### Parameters
-| Parameter            | Description                                                       | Example  |
-| -------------------- | ----------------------------------------------------------------- | -------- |
-| `lat` (optional)     | Latitude - if specified, `lon` and `distance` are required        | -34.9285 |
-| `lon` (optional      | Longitude - if specified, `lat` and `distance` are required       | 138.6007 |
-| `distance` (optional)| Distance in meters - if specified, `lat` and `lon` are required   | 100000   |
-| `last` (optional)    | How far back to search in seconds. Defaults to 24hrs              | 60       |
-
-#### Response
-Returns a dictionary keyed by serial number of [SondeHub Telemetry](https://github.com/projecthorus/sondehub-infra/wiki/SondeHub-Telemetry-Format)
-```json
-{
-    "{serial}" : {...}
-}
-```
-
-#### Example
-```sh
-curl "https://api.v2.sondehub.org/sondes?lat=-34.9285&lon=138.6007&distance=300000&last=43200"
-```
-
-
-***
-
-### [ GET ] sondes/telemetry
 Gets telemetry data from sondes
 
-| ⚠️ |  Do not regularly poll this endpoint, it is rate limited. Use this to get the current state of all the radiosondes then use the [realtime API](https://pypi.org/project/sondehub/) to access streaming data. |
-| -- | -- |
+##### Description
 
-#### Parameters
-| Parameter            | Description                                                       | Example  |
-| -------------------- | ----------------------------------------------------------------- | -------- |
-| `duration` (optional)| Either 3h, 6h, 1d, or 3d. Resolutions for each 3h=10 second, 6h=1 minute, 1d= 10m, and 3d=20 minute | `1d` |
-| `serial` (optional)  | Specific serial under                                             | `S3441276` |
-| `datetime` (optional)| End time to query. Defaults to now                                | `2021-02-02T11:27:38.634Z` |
+Do not regularly poll this endpoint, it is rate limited. Use this to get the current state of all the radiosondes then use the realtime API to access streaming data.
 
-#### Response
-Returns a dictionary keyed by serial number of a dictionary of times with [SondeHub Telemetry](https://github.com/projecthorus/sondehub-infra/wiki/SondeHub-Telemetry-Format) values
+##### Parameters
 
-```json
-{
-    "{serial}" : { "{date}" : {}, ...}
-}
-```
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| duration | query | This is the max duration of time you'll receive data from. A lower value will result is higher resolution data. | No | string |
+| serial | query | Specific serial under | No | string |
+| datetime | query | End time to query. Defaults to now. Example: `2021-02-02T11:27:38.634Z` | No | dateTime |
 
-| ⚠️ |  Although the rows are indexed by a time, you should use the datetime inside the universal sonde telemtry format instead as this is the time from the radiosonde it's self and no the bucket that was used to find the packet from the database |
-| -- | -- |
+##### Responses
 
-#### Example
-```sh
-curl "https://api.v2.sondehub.org/sondes/telemetry?duration=3h"
-```
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Returns a dictionary keyed by serial number of a dictionary of times with SondeHub Telemetry values | [sonde_query_results_format](#sonde_query_results_format) |
 
-***
+### /sondes
 
-### [ GET ] sonde/${serial}
+#### GET
+##### Summary
+
+Gets latest sonde data indexed by serial number.
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| lat | query | Latitude - if specified, lon and distance are required. Eg: -34.9285 | No | number |
+| lon | query | Longitude - if specified, lat and distance are required Eg:  138.6007 | No | number |
+| distance | query | Distance in meters - if specified, lat and lon are required | No | number |
+| last | query | How far back to search in seconds. Defaults to 24hrs | No | number |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Returns a dictionary keyed by serial number of a dictionary of times with SondeHub Telemetry values | [sonde_query_results_format](#sonde_query_results_format) |
+
+### /sonde/{serial}
+
+#### GET
+##### Summary
+
+Gets telemetry data from sondes
+
+##### Description
+
 Gets telemetry data for a sonde
 
-#### Response
-Returns an array of [SondeHub Telemetry](https://github.com/projecthorus/sondehub-infra/wiki/SondeHub-Telemetry-Format)
+##### Parameters
 
-```json
-[
-    {Universal Telemetry Format},
-    ....
-]
-```
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| serial | path | Serial number of the radio sonde to receive | Yes | string |
 
-#### Example
-```sh
-curl "https://api.v2.sondehub.org/sonde/S0350360"
-```
+##### Responses
 
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Returns a dictionary keyed by serial number of a dictionary of times with SondeHub Telemetry values | [ [telemetry_format](#telemetry_format) ] |
 
-***
+### /listeners
 
-### [ GET ] listeners
+#### GET
+##### Summary
+
 Gets a list of stations that have reported a radiosonde in the last 3 days. Used as a legacy endpoint for sondehub.org
 
-#### Response
-Returns an array of objects containing listener data.
+##### Responses
 
-```json
-[
-    { "{name}" : {}, ...}
-]
-```
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | List of stations receiving radiosonde data | [ object ] |
 
-#### Example
-```sh
-curl "https://api.v2.sondehub.org/listeners"
-```
+#### PUT
+##### Summary
 
-### [ PUT ] listeners
 Allows a station to upload their station information to the SondeHub database, for display on the SondeHub Tracker map. This endpoint can also be used to upload chase-car positions by setting the "mobile" setting to True
 
-#### Body
-Body of the request should be a JSON object containing station information in the following format:
-```
-{
-    "software_name": "Software Name", # e.g. "radiosonde_auto_rx"
-    "software_version": "Software version number", # e.g. "1.5.1"
-    "uploader_callsign": "Uploader's callsign", # e.g. "CHANGEME_AUTO_RX"
-    "uploader_position": [latitude, longitude, altitude], # Note: This may be set to null, which will result in the station position not appearing on the map.
-    "uploader_antenna": "Uploader's antenna description",
-    "uploader_contact_email": "user_contact_email@host.com", # Optional contact e-mail, to assist SondeHub admins in resolving faults.
-    "mobile": false # Set to true to appear as a chase-car on the tracker map.
-}
-```
+##### Parameters
 
-#### Returns
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| body | body |  | Yes | [listener](#listener) |
+
+##### Responses
+
 | Code | Description |
-| -- | -- |
-| 200 | Station Information is uploaded |
-| 500 | A backend server error occurred, retry the request at another time |
+| ---- | ----------- |
+| 200 | Telemetry logged |
+
+### /sondes/websocket
+
+#### GET
+##### Description
+
+Gets a presigned URL for using to connect to the MQTT websocket endpoint
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | A presigned URL for connecting to a websocket MQTT feed. |
+
+### /predictions
+
+#### GET
+##### Description
+
+radiosonde landing predictions
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| vehicles | query |  | No | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Prediction results | [predictions](#predictions) |
+
+### /datanew
+
+#### GET
+##### Description
+
+Legacy endpoint that is utilized to make sondehub ui work
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| type | query |  | Yes | string |
+| max_positions | query |  | No | number |
+| mode | query | duration to query | No | string |
+| vehicles | query | only supports either none, or a single serial number | No | string |
+| position_id | query |  | No | dateTime |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Results compatiable with sondehub ui | object |
+
+### Models
+
+#### sonde_query_results_format
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| serial | object |  | No |
+
+#### telemetry_format
+
+Open telementry format
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| software_name | string | Name of the decoding software e.g. 'radiosonde_auto_rx', 'dxlAPRS', 'RS41Tracker'  | Yes |
+| software_version | string | Version of the decoding software e.g. '1.4.0', '20210115'  | Yes |
+| uploader_callsign | string | Callsign of the uploader Arbitrary string. Uploader position information and other metadata will be handled separately, but will need to match this callsign to enable calculation of listener statistics.  | Yes |
+| time_received | dateTime | The time the telemetry packet was received. UTC time in YYYY-MM-DDTHH:MM:SS.SSSSSSZ format.  | Yes |
+| manufacturer | string | _Enum:_ `"Vaisala"`, `"Graw"`, `"Meteomodem"`, `"Intermet Systems"`, `"Lockheed Martin"`, `"Meteo-Radiy"` | Yes |
+| type | string | _Enum:_ `"RS41"`, `"DFM"`, `"M10"`, `"M20"`, `"iMet-4"`, `"iMet-54"`, `"LMS6-400"`, `"LMS6-1680"`, `"MRZ"` | Yes |
+| serial | string | Radiosonde Serial Number. Where possible this should be in the format which matches the sticker/label on the radiosonde itself iMet-1/iMet-4 sondes do not provide a serial number, and so auto_rx [generates](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Model-Specific-Notes#intermet-imet-1--imet-4) a serial number based on launch time and transmit frequency. DFM sondes do not regularly transmit their serial number, and so data from these sondes should not be uploaded before the serial number is known.  | Yes |
+| frame | number (integer) | Frame Number, ideally unique over the entire flight.  | Yes |
+| datetime | dateTime | Date/Time from the sonde's GPS, provided in YYYY-MM-DDTHH:MM:SS.SSSSSSZ format Some sondes (e.g. iMet, LMS6) do not provide the date portion of the timestamp. In this situation, the date portion should be added on by the receiver. An example of how to handle this problem is [available here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/autorx/sonde_specific.py#L13).  | Yes |
+| lat | double | Latitude (decimal degrees) | Yes |
+| lon | double | Longitude (decimal degrees) | Yes |
+| alt | double | Altitude (metres) | Yes |
+| subtype | string | Detailed Radiosonde Model Type<br>_Enum:_ `"RS41-SG"`, `"RS41-SGP"`, `"RS41-SGM"`, `"DFM06"`, `"DFM09"`, `"DFM09P"`, `"DFM17"`, `"M10"`, `"M20"`, `"MRZ-H1"` | No |
+| frequency | float | Transmit frequency of the radiosonde in MHz. | No |
+| temp | float | Measured Temperature (deg C) | No |
+| humidity | float | Measured Relative Humidity (%) | No |
+| vel_h | float | Horizontal Velocity (m/s) | No |
+| vel_v | float | Horizontal Velocity (m/s) | No |
+| pressure | float | Measured Pressure (hPa) | No |
+| heading | float | Heading (degrees True) | No |
+| batt | float | Battery Voltage (volts) | No |
+| sats | number (integer) | Number of SVs used in position solution | No |
+| xdata | string (ascii hex) | Auxiliary Data (e.g Ozone data) as a hexadecimal string. | No |
+| snr | float | Signal-to-Noise ratio of the received signal, in dB | No |
+| rssi | float | Received-Signal-Strength-Indication of the radiosonde signal, nominally in dBm | No |
+| uploader_position | [ double ] | Station position, as a list [lat, lon, alt] | No |
+| uploader_antenna | string |  | No |
+
+#### listener
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| software_name | string | Software Name, # e.g. radiosonde_auto_rx | No |
+| software_version | string | Software version number,  e.g. 1.5.1 | No |
+| uploader_callsign | string | Uploader's callsign, # e.g. CHANGEME_AUTO_RX | No |
+| uploader_position | [ double ] | Station position, as a list [lat, lon, alt] Note: This may be set to null, which will result in the station position not appearing on the map. | No |
+| uploader_antenna | string | Uploader's antenna description | No |
+| uploader_contact_email | string | user_contact_email@host.com, # Optional contact e-mail, to assist SondeHub admins in resolving faults. | No |
+| mobile | boolean | Set to true to appear as a chase-car on the tracker map. | No |
+
+#### predictions
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| predictions | array |  |  |
