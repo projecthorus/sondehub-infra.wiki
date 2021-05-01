@@ -55,10 +55,7 @@ Field | Type | Description | Notes
 This section describes the various peculiarities of the different radiosondes that SondeHub & radiosonde_auto_rx supports, and how their telemetry is processed.
 
 ### Vaisala RS41
-No modifications are made to Vaisala RS41 telemetry.
-* `serial`: No changes made to Serial number reported by radiosonde. Serial number extraction occurs in [rs41mod here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/demod/mod/rs41mod.c#L433).
 * `subtype`: The RS41 sonde model (e.g RS41-SG, RS41-SGP, RS41-SGM, RS41-NG) is sent every ~30 frames, extracted in [rs41mod here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/demod/mod/rs41mod.c#L1197). The subtype reported by the decoder is left at `RS41` until this information is obtained, and then latched in.
-* `frame`: The frame number reported by the RS41 (16-bits) is used.
 
 ### Graw DFM Sondes
 * `serial`: The DFM sondes only send their serial number every 30 seconds or so. Until the serial number is obtained, the decoder reports the serial as `xxxxxxxx`, which causes auto_rx to discard the frame. There are known issues (essentially unresolvable) when multiple DFMs are present on the same frequency, which results in some odd tracks on the tracker.
