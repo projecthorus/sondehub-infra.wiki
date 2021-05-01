@@ -65,6 +65,9 @@ No modifications are made to Vaisala RS41 telemetry.
 * `frame`: The DFM sondes frame number is only 8-bits long, which rolls over many times during flight. To avoid issues due to this, we convert the supplied date/time into a UNIX timestamp, [code here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/demod/mod/dfm09mod.c#L808).
 * `subtype`: There is a particular byte within the DFM telemetry that can be used to determine the specific DFM model being received (though Graw have indicated this is not reliable, but it's all we have!). The lookup table between this byte and the model [is located here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/autorx/sonde_specific.py#L84).
 
+### Meteomodem M10/M20
+* `frame`: Same issues as the DFMs, with a short frame ID. Same solution again (converting datetime to a unix timestamp), with the [code here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/demod/mod/m10mod.c#L972).
+
 ### Intermet iMet-1 / iMet-4
 * `serial`: iMet-1 and iMet-4 sondes do not report their serial number in their telemetry! As such, we have to generate a unique serial number  based off what little information we do have. At the moment this is performed using a hash function, with the sondes power-on time (current reported datetime minus frame count) and the receive frequency (quantised to 100 kHz) as an input to this. The code that does this [is here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/autorx/sonde_specific.py#L54).
 * `datetime`: iMet-1 and iMet-4 sondes only provide time-of-date in telemetry, no date. The date from the receiving system is added to the sonde's reported time using [this function](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/autorx/sonde_specific.py#L13). Care must be taken that the receivers system time is accurate, otherwise this can result in incorrect timestamps being generated.
