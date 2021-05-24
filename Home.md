@@ -2,6 +2,9 @@ Sondehub aggregates telemetry data that is uploaded from community run radiosond
 
 Sondehub is based around Amazon-Web-Services (AWS), and this repository serves as a place to configure the various configuration scripts and lambdas (Python scripts) that are used to keep Sondehub running. The wiki section of this repository is currently serving as a temporary API reference, until a better solution is set up.
 
+## Dashboard
+You can find the SondeHub infrastructure dashboard [here](https://cloudwatch.amazonaws.com/dashboard.html?dashboard=SondeHub&context=eyJSIjoidXMtZWFzdC0xIiwiRCI6ImN3LWRiLTE0Mzg0MTk0MTc3MyIsIlUiOiJ1cy1lYXN0LTFfZ2NlT3hwUnp0IiwiQyI6IjNuOWV0Y2ZxZm9zdm11aTc0NTYwMWFzajVzIiwiSSI6InVzLWVhc3QtMTo0ODI5YmQ4MC0yZmYzLTQ0MDktYjI1ZS0yOTE4MTM5YTgwM2MiLCJNIjoiUHVibGljIn0=).
+
 ## Statistics
 As of 2021-03-04:
 
