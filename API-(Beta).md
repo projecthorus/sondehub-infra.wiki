@@ -244,6 +244,7 @@ Use this to get the recovery data
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
+| datetime | dateTime | Time that the radiosonde was recovered | No |
 | serial | string | Serial number of the radiosonde | Yes |
 | lat | double | Latitude (decimal degrees) of the recovery location | Yes |
 | lon | double | Longitude (decimal degrees) of the recovery location | Yes |
