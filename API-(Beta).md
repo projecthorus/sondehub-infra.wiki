@@ -227,10 +227,11 @@ Use this to get the recovery data
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
+| serial | query | radiosonde serial number to filter on. If none provided all serials will be presented | No | string |
 | lat | query | Latitude - if specified, lon and distance are required. Eg: -34.9285 | No | number |
 | lon | query | Longitude - if specified, lat and distance are required Eg:  138.6007 | No | number |
 | distance | query | Distance in meters - if specified, lat and lon are required | No | number |
-| last | query | How far back to search in seconds. Defaults to 14 days | No | number |
+| last | query | How far back to search in seconds. Defaults to 3 days. Set to 0 for all | No | number |
 
 ##### Responses
 
