@@ -7,8 +7,8 @@ These fields represent the bare minimum amount of data that must be included in 
 
 Field | Type | Description | Allowed Values |  Notes
 ------|------|-------------|----------------|--------
-`software_name` | string | Name of the decoding software | | e.g. 'radiosonde_auto_rx', 'dxlAPRS', 'RS41Tracker'
-`software_version` | string | Version of the decoding software | | e.g. '1.4.0', '20210115'
+`software_name` | string | Name of the decoding software | | e.g. 'radiosonde_auto_rx', 'rdzTTGOsonde', 'RS41Tracker'
+`software_version` | string | Version of the decoding software | | e.g. '1.4.0', 'devel20210728'
 `uploader_callsign` | string | Callsign of the uploader | | Arbitrary string. Uploader position information and other metadata will be handled separately, but will need to match this callsign to enable calculation of listener statistics.
 `time_received` | string | The time the telemetry packet was received. UTC time in `YYYY-MM-DDTHH:MM:SS.SSSSSSZ` format.
 `manufacturer` | string | Radiosonde Manufacturer | 'Vaisala', 'Graw', 'Meteomodem', 'Intermet Systems', 'Lockheed Martin', 'Meteo-Radiy' |
