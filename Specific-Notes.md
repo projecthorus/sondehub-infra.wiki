@@ -25,15 +25,15 @@ This section describes the various peculiarities of the different radiosondes th
 
 Field | Radiosonde Auto RX Precision | rdzTTGOsonde Precision
 ------|------------------------------|-----------------------
-`lat` | 6 decimal places | 6 decimal places
-`lon` | 6 decimal places | 6 decimal places
-`alt` | 3 decimal places | 3 decimal places
+`lat` | 5 decimal places | 6 decimal places
+`lon` | 5 decimal places | 6 decimal places
+`alt` | 5 decimal places | 3 decimal places
 `temp` | 1 decimal place | 1 decimal place
 `humidity` | 1 decimal place | 1 decimal place
-`vel_h` | 3 decimal places | 3 decimal places
-`vel_v` | 3 decimal places | 3 decimal places
-`heading` | 3 decimal places | 3 decimal places
-`batt` | 1 decimal place | N/A
+`vel_h` | 5 decimal places | 3 decimal places
+`vel_v` | 5 decimal places | 3 decimal places
+`heading` | 5 decimal places | 3 decimal places
+`batt` | 2 decimal place | N/A
 `frequency` | 3 decimal places | 3 decimal places
 `snr` | 1 decimal place | N/A
 `rssi` | N/A | 1 decimal place
@@ -46,13 +46,13 @@ Field | Radiosonde Auto RX Precision | rdzTTGOsonde Precision
 
 Field | Radiosonde Auto RX Precision | rdzTTGOsonde Precision
 ------|------------------------------|-----------------------
-`lat` | 6 decimal places | 6 decimal places
-`lon` | 6 decimal places | 6 decimal places
-`alt` | 2 decimal places | 3 decimal places
+`lat` | 5 decimal places | 6 decimal places
+`lon` | 5 decimal places | 6 decimal places
+`alt` | 5 decimal places | 3 decimal places
 `temp` | 1 decimal place | 1 decimal place
-`vel_h` | 2 decimal places | 3 decimal places
-`vel_v` | 2 decimal places | 3 decimal places
-`heading` | 2 decimal places | 3 decimal places
+`vel_h` | 5 decimal places | 3 decimal places
+`vel_v` | 5 decimal places | 3 decimal places
+`heading` | 5 decimal places | 3 decimal places
 `batt` | 2 decimal place | N/A
 `frequency` | 3 decimal places | 3 decimal places
 `snr` | 1 decimal place | N/A
@@ -68,14 +68,14 @@ Field | Radiosonde Auto RX Precision | rdzTTGOsonde Precision
 
 Field | Radiosonde Auto RX Precision | rdzTTGOsonde Precision
 ------|------------------------------|-----------------------
-`lat` | 6 decimal places | 6 decimal places
-`lon` | 6 decimal places | 6 decimal places
-`alt` | 2 decimal places | 3 decimal places
+`lat` | 5 decimal places | 6 decimal places
+`lon` | 5 decimal places | 6 decimal places
+`alt` | 5 decimal places | 3 decimal places
 `temp` | 1 decimal place | N/A
 `humidity` | 1 decimal place | N/A
-`vel_h` | 3 decimal places | 3 decimal places
-`vel_v` | 3 decimal places | 3 decimal places
-`heading` | 3 decimal places | 3 decimal places
+`vel_h` | 5 decimal places | 3 decimal places
+`vel_v` | 5 decimal places | 3 decimal places
+`heading` | 5 decimal places | 3 decimal places
 `batt` | 2 decimal place | N/A
 `frequency` | 3 decimal places | 3 decimal places
 `snr` | 1 decimal place | N/A
