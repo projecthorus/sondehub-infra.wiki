@@ -21,65 +21,15 @@ This section describes the various peculiarities of the different radiosondes th
 
 ### Vaisala RS41
 
-#### Precision Table
-
-Field | Radiosonde Auto RX Precision | rdzTTGOsonde Precision
-------|------------------------------|-----------------------
-`lat` | 5 decimal places | 6 decimal places
-`lon` | 5 decimal places | 6 decimal places
-`alt` | 5 decimal places | 3 decimal places
-`temp` | 1 decimal place | 1 decimal place
-`humidity` | 1 decimal place | 1 decimal place
-`vel_h` | 5 decimal places | 3 decimal places
-`vel_v` | 5 decimal places | 3 decimal places
-`heading` | 5 decimal places | 3 decimal places
-`batt` | 2 decimal place | N/A
-`frequency` | 3 decimal places | 3 decimal places
-`snr` | 1 decimal place | N/A
-`rssi` | N/A | 1 decimal place
-
 * `subtype`: The RS41 sonde model (e.g RS41-SG, RS41-SGP, RS41-SGM, RS41-NG) is sent every ~30 frames, extracted in Radiosonde Auto RX [here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/demod/mod/rs41mod.c#L1197). The subtype reported by the decoder is left at `RS41` until this information is obtained, and then latched in.
 
 ### Graw DFM Sondes
-
-#### Precision Table
-
-Field | Radiosonde Auto RX Precision | rdzTTGOsonde Precision
-------|------------------------------|-----------------------
-`lat` | 5 decimal places | 6 decimal places
-`lon` | 5 decimal places | 6 decimal places
-`alt` | 5 decimal places | 3 decimal places
-`temp` | 1 decimal place | 1 decimal place
-`vel_h` | 5 decimal places | 3 decimal places
-`vel_v` | 5 decimal places | 3 decimal places
-`heading` | 5 decimal places | 3 decimal places
-`batt` | 2 decimal place | N/A
-`frequency` | 3 decimal places | 3 decimal places
-`snr` | 1 decimal place | N/A
-`rssi` | N/A | 1 decimal place
 
 * `serial`: The DFM sondes only send their serial number every 30 seconds or so. Until the serial number is obtained, the decoder reports the serial as `xxxxxxxx`, which causes auto_rx to discard the frame. There are known issues (essentially unresolvable) when multiple DFMs are present on the same frequency, which results in some odd tracks on the tracker.
 * `frame`: The DFM sondes frame number is only 8-bits long, which rolls over many times during flight. To avoid issues due to this, we convert the supplied date/time into a UNIX timestamp, Radiosonde Auto RX code [here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/demod/mod/dfm09mod.c#L808).
 * `subtype`: There is a particular byte within the DFM telemetry that can be used to determine the specific DFM model being received (though Graw have indicated this is not reliable, but it's all we have!). The lookup table between this byte and the model is located [here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/autorx/sonde_specific.py#L84) for Radiosonde Auto RX and [here](https://github.com/dl9rdz/rdz_ttgo_sonde/blob/devel/libraries/SondeLib/DFM.cpp#L216) for rdzTTGOsonde.
 
 ### Meteomodem M10/M20
-
-#### Precision Table
-
-Field | Radiosonde Auto RX Precision | rdzTTGOsonde Precision
-------|------------------------------|-----------------------
-`lat` | 5 decimal places | 6 decimal places
-`lon` | 5 decimal places | 6 decimal places
-`alt` | 5 decimal places | 3 decimal places
-`temp` | 1 decimal place | N/A
-`humidity` | 1 decimal place | N/A
-`vel_h` | 5 decimal places | 3 decimal places
-`vel_v` | 5 decimal places | 3 decimal places
-`heading` | 5 decimal places | 3 decimal places
-`batt` | 2 decimal place | N/A
-`frequency` | 3 decimal places | 3 decimal places
-`snr` | 1 decimal place | N/A
-`rssi` | N/A | 1 decimal place
 
 * `frame`: Same issues as the DFMs, with a short frame ID. Same solution again (converting datetime to a unix timestamp), with the [code here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/demod/mod/m10mod.c#L972).
 
