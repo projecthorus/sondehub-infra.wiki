@@ -36,7 +36,7 @@ Meteo-Radiy | MRZ (400 MHz) | :heavy_check_mark: | :heavy_check_mark:'
 
 \' Limited weather support see [RDZ TTGO Radiosonde Support Matrix](https://github.com/dl9rdz/rdz_ttgo_sonde#radiosonde-support-matrix)
 
-Meteomodem M10/M20, Vaisala RS92 & Meteo-Radiy MRZ uploading is untested on RDZ TTGO.
+Vaisala RS92 uploading is untested on RDZ TTGO.
 
 ## Supporting Us
 The big ElasticSearch cluster that drives Sondehub is certainly not free to operate! You can help support us with a small monthly donation via Patreon: https://www.patreon.com/sondehub
