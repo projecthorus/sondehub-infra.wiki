@@ -2,7 +2,7 @@ We check telemetry from all clients submitting data to SondeHub. Sometimes these
 
 # z-check
 
-Frames are compared to each other and we will mark outlier frames as bad using a basic [z-score](https://en.wikipedia.org/wiki/Standard_score) check. This check will fail if the radiosonde travels too far compared to other frames. This check generates a lot of false positives so it's fine to ignore in most cases.
+Frames are compared to each other and we will mark outlier frames as bad using a basic [z-score](https://en.wikipedia.org/wiki/Standard_score) check. This check will fail if the radiosonde travels too far compared to other frames. This check generates a lot of false positives so it's fine to ignore in most cases. We often see this check failing when decoding DFM, RS92 radiosondes or when GPS jammers are used or when two radiosondes are on the same frequency.
 
 # Lat/Lng = 0.0
 
