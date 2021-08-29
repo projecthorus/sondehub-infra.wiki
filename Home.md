@@ -9,7 +9,7 @@ You can find the SondeHub infrastructure dashboard [here](https://cloudwatch.ama
 As of 2021-08-29:
 
 * 455 receiver stations contributing telemetry. (409 [radiosonde_auto_rx](https://github.com/projecthorus/radiosonde_auto_rx) users, 46 [rdz_ttgo_sonde](https://github.com/dl9rdz/rdz_ttgo_sonde) users.)
-* >300 individual radiosondes observed per day.
+* ~300 individual radiosondes observed per day.
 * 2.5 million telemetry frames uploaded per day.
 
 ## API Information:
