@@ -12,6 +12,10 @@ If the lat and lng are exactly 0 we assume a decoder issue has occurred and the 
 
 If the altitude is exactly 0 then we assume something bad has happened in the decoder. This is only triggered if the altitude is exactly 0. Slight above and below won't trigger this.
 
+## Humidity < 0, Pressure < 0
+
+If the pressure or humidity are below 0 the frame is invalid
+
 ## Sats < 4
 
 If the sats are less 4 then we can assume that the radiosonde doesn't have a 3D fix and shouldn't be trusted.
