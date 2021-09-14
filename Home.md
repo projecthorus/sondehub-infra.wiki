@@ -19,24 +19,24 @@ As of 2021-08-29:
 
 ### SondeHub Uploading Support
 
-Manufacturer | Model | [Radiosonde Auto RX](https://github.com/projecthorus/radiosonde_auto_rx) | [RDZ TTGO](https://github.com/dl9rdz/rdz_ttgo_sonde)
--------------|-------|----------|-------------
-Vaisala | RS92-SGP/NGP | :heavy_check_mark: | :heavy_check_mark:'
-Vaisala | RS41-SG/SGP/SGM | :heavy_check_mark: | :heavy_check_mark:'
-Graw | DFM06/09/17 | :heavy_check_mark:* | :heavy_check_mark:'
-Meteomodem | M10 | :heavy_check_mark: | :heavy_check_mark:'
-Meteomodem | M20 | :heavy_check_mark:* | :heavy_check_mark:'
-Intermet Systems | iMet-4 | :heavy_check_mark: | :x:
-Intermet Systems | iMet-54 | :heavy_check_mark: | :x:
-Lockheed Martin | LMS6-400/1680 | :heavy_check_mark:* | :x:
-Meisei | iMS-100 | :heavy_check_mark:* | :x:
-Meteo-Radiy | MRZ (400 MHz) | :heavy_check_mark: | :heavy_check_mark:'
+Manufacturer | Model | [Radiosonde Auto RX](https://github.com/projecthorus/radiosonde_auto_rx)* | [RDZ TTGO](https://github.com/dl9rdz/rdz_ttgo_sonde)** | [SondeMonitor](https://www.coaa.co.uk/sondemonitor.htm)***
+-|-|-|-|-
+Vaisala | RS92-SGP/NGP | :heavy_check_mark: | :heavy_check_mark: | :x:
+Vaisala | RS41-SG/SGP/SGM | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:
+Graw | DFM06/09/17 | :heavy_check_mark: | :heavy_check_mark: | :x:
+Meteomodem | M10 | :heavy_check_mark: | :heavy_check_mark: | :x:
+Meteomodem | M20 | :heavy_check_mark: | :heavy_check_mark: | :x:
+Intermet Systems | iMet-4 | :heavy_check_mark: | :x: | :x:
+Intermet Systems | iMet-54 | :heavy_check_mark: | :x: | :x:
+Lockheed Martin | LMS6-400/1680 | :heavy_check_mark: | :x: | :x:
+Meisei | iMS-100 | :heavy_check_mark: | :x: | :x:
+Meteo-Radiy | MRZ (400 MHz) | :heavy_check_mark: | :heavy_check_mark: | :x:
 
 \* Limited weather support see [Radiosonde Auto RX Support Matrix](https://github.com/projecthorus/radiosonde_auto_rx/wiki#radiosonde-support-matrix)
 
-\' Limited weather support see [RDZ TTGO Radiosonde Support Matrix](https://github.com/dl9rdz/rdz_ttgo_sonde#radiosonde-support-matrix)
+\** Limited weather support see [RDZ TTGO Radiosonde Support Matrix](https://github.com/dl9rdz/rdz_ttgo_sonde#radiosonde-support-matrix)
 
-Vaisala RS92 uploading is untested on RDZ TTGO.
+\*** Not all Sonde types uploaded currently, limited weather support see [SondeMonitor](https://www.coaa.co.uk/sondemonitor.htm)
 
 ## Supporting Us
 The big ElasticSearch cluster that drives Sondehub is certainly not free to operate! You can help support us with a small monthly donation via Patreon: https://www.patreon.com/sondehub
