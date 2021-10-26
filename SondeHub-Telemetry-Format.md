@@ -36,7 +36,8 @@ Field | Type | Description | Notes
 `batt` | float | Battery Voltage (volts)
 `burst_timer` | int | RS41 burst-timer value, in seconds.
 `xdata` | string | Auxiliary Data (e.g Ozone data) as a hexadecimal string.
-`frequency` | float | Transmit frequency of the radiosonde in MHz.
+`frequency` | float | Transmit frequency of the radiosonde in MHz, as estimated by the receiver software (e.g. FSK frequency estimation).
+`tx_frequency` | float | Transmit frequency of the radiosonde in MHz, as determined by information provided in the radiosonde telemetry.
 
 ### Optional Metadata Fields
 These fields provide additional information about how and where the radiosonde telemetry was received.
