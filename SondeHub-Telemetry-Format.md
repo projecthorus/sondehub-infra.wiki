@@ -25,7 +25,7 @@ These fields should only be included in the uploaded JSON object if they are ava
 
 Field | Type | Description | Notes
 ------|------|-------------|------
-`subtype` | string | Detailed Radiosonde Model Type | 'RS41-SG', 'RS41-SGP', 'RS41-SGM', 'DFM06', 'DFM09', 'DFM09P', 'DFM17', 'M10', 'M20', 'MRZ-H1' | The 'subtype' of the radiosonde, if one exists. This field is separate from the top-level model as the sub-type may not be transmitted regularly, and may not be known until the sonde has been received for a while. e.g.: RS41-SG, RS41-SGP, RS41-SGM, DFM06, DFM09, DFM09P (?), DFM17
+`subtype` | string | Detailed Radiosonde Model Type | 'RS41-SG', 'RS41-SGP', 'RS41-SGM', 'DFM06', 'DFM09', 'DFM09P', 'DFM17', 'PS-15', 'M10', 'M20', 'MRZ-H1' | The 'subtype' of the radiosonde, if one exists. This field is separate from the top-level model as the sub-type may not be transmitted regularly, and may not be known until the sonde has been received for a while. e.g.: RS41-SG, RS41-SGP, RS41-SGM, DFM06, DFM09, DFM09P (?), DFM17
 `temp` | float | Measured Temperature (deg C)
 `humidity` | float | Measured Relative Humidity (%)
 `pressure` | float | Measured Pressure (hPa)
