@@ -6,9 +6,9 @@ Sondehub is based around Amazon-Web-Services (AWS), and this repository serves a
 You can find the SondeHub infrastructure dashboard [here](https://cloudwatch.amazonaws.com/dashboard.html?dashboard=SondeHub&context=eyJSIjoidXMtZWFzdC0xIiwiRCI6ImN3LWRiLTE0Mzg0MTk0MTc3MyIsIlUiOiJ1cy1lYXN0LTFfZ2NlT3hwUnp0IiwiQyI6IjNuOWV0Y2ZxZm9zdm11aTc0NTYwMWFzajVzIiwiSSI6InVzLWVhc3QtMTo0ODI5YmQ4MC0yZmYzLTQ0MDktYjI1ZS0yOTE4MTM5YTgwM2MiLCJNIjoiUHVibGljIn0=).
 
 ## Statistics
-As of 2021-10-30:
+As of 2021-12-13:
 
-* 526 receiver stations contributing telemetry. (445 [radiosonde_auto_rx](https://github.com/projecthorus/radiosonde_auto_rx) users, 75 [rdz_ttgo_sonde](https://github.com/dl9rdz/rdz_ttgo_sonde) users, 6 [SondeMonitor](https://www.coaa.co.uk/sondemonitor.htm) users.)
+* 658 receiver stations contributing telemetry. (523 [radiosonde_auto_rx](https://github.com/projecthorus/radiosonde_auto_rx) users, 124 [rdz_ttgo_sonde](https://github.com/dl9rdz/rdz_ttgo_sonde) users, 11 [SondeMonitor](https://www.coaa.co.uk/sondemonitor.htm) users.)
 * ~330 individual radiosondes observed per day.
 * 2.6 million telemetry frames uploaded per day.
 
