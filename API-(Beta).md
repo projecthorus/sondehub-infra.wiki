@@ -1,7 +1,6 @@
 This documentation was generated from the swagger specification of the API using the `swagger-markdown` tool.
 
 Try out the API [here](https://generator.swagger.io/?url=https://raw.githubusercontent.com/projecthorus/sondehub-infra/main/swagger.yaml)
-
 # SondeHub
 SondeHub v2 API
 
@@ -108,17 +107,6 @@ Use this to request all available telemetry data for an individual radiosonde, s
 
 ### /listeners
 
-#### GET
-##### Summary
-
-Requests a list of stations that have reported to Sondehub in the last 3 days. Used as a legacy endpoint for tracker.sondehub.org
-
-##### Responses
-
-| Code | Description | Schema |
-| ---- | ----------- | ------ |
-| 200 | List of stations receiving radiosonde data | [ object ] |
-
 #### PUT
 ##### Summary
 
@@ -135,6 +123,31 @@ Allows a station to upload their station information to the SondeHub database, f
 | Code | Description |
 | ---- | ----------- |
 | 200 | Station Position successfully uploaded. |
+
+### /listeners/telemetry
+
+#### GET
+##### Summary
+
+Request Listener Telemetry Data
+
+##### Description
+
+Use this to get the current listener (chase car / station) telemetry
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| duration | query | How far back in time to receive data from. A shorter time period will result is higher time resolution data. | No | string |
+| uploader_callsign | query | Specific callsign number to query (if wanted). Requests for data for a single uploader will return the highest time resolution data available. | No | string |
+| datetime | query | End time to query as an ISO-8601 time string. Defaults to now. Example: `2021-02-02T11:27:38.634Z` | No | dateTime |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Returns a dictionary keyed by uploader_callsign of a dictionary of times with listener data. | [listener](#listener) |
 
 ### /sondes/websocket
 
@@ -168,29 +181,24 @@ Radiosonde landing predictions
 | ---- | ----------- | ------ |
 | 200 | Prediction results | [predictions](#predictions) |
 
-### /datanew
+### /predictions/reverse
 
 #### GET
 ##### Description
 
-Legacy endpoint required by the sondehub tracker.
+Radiosonde launch site predictions
 
 ##### Parameters
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| type | query |  | Yes | string |
-| max_positions | query |  | No | number |
-| mode | query | Duration to query | No | string |
-| chase_only | query | Return only chase cars | No | string |
-| vehicles | query | Filter by serial. Currently only supports either none, or a single serial number | No | string |
-| position_id | query |  | No | dateTime |
+| vehicles | query | If provided, filters predictions to a single provided serial number. Should be provided, but left blank if no filtering is required. | No | string |
 
 ##### Responses
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | Results compatible with sondehub mobile-tracker. | object |
+| 200 | Prediction results | [predictions](#predictions) |
 
 ### /recovered
 
@@ -227,7 +235,7 @@ Use this to get the recovery data
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| serial | query | radiosonde serial number to filter on. If none provided all serials will be presented | No | string |
+| serial | query | radiosonde serial number (or multiple serial numbers separated by a comma) to filter on. If none provided all serials will be presented. | No | string |
 | lat | query | Latitude - if specified, lon and distance are required. Eg: -34.9285 | No | number |
 | lon | query | Longitude - if specified, lat and distance are required Eg:  138.6007 | No | number |
 | distance | query | Distance in meters - if specified, lat and lon are required | No | number |
@@ -239,7 +247,40 @@ Use this to get the recovery data
 | ---- | ----------- | ------ |
 | 200 | Returns a list of recovery objects | [recovery_results_format](#recovery_results_format) |
 
+### /sites
+
+#### GET
+##### Description
+
+Radiosonde launch sites
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Prediction results | object |
+
 ### Models
+
+#### site
+
+Site
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| position | [ double ] | Lat Lng | No |
+| station | string | Station ID number | No |
+| station_name | string | Name of the station | No |
+| alt | double | Altitude of the station in meters | No |
+| times | [ string ] | A list of strings where each string represents a UTC launch schedule created in the following format: 0:00:00 (day:hour:minute) When day is set to 0 it means that the following launch time occurs every day When day is set to 1-7 it means the following launch occurs weekly on that day (Monday - Sunday) Hour is expressed in 24 hour time and we stick with 3 hour windows to keep things simple so 03, 06, 09, 12, 15, 18, 21, 24 Minutes can be any value between 0 and 60 but we always leave this value at 00 (in the tracker we subtract 45 minutes from the time to generate predictions).  | No |
+| rs_types | [ string ] | The radiosonde types for this site: Supported : "07":"iMet-1", "11":"LMS6-403", "13":"RS92", "14":"RS92", "17":"DFM-09", "18":"DFM-06", "19":"MRZ-N1", "22":"RS-11G", "23":"RS41", "24":"RS41", "34":"iMet-4", "35":"iMS-100", "41":"RS41", "42":"RS41", "52":"RS92-NGP", "54":"DFM-17", "62":"MRZ-3MK", "63":"M20", "77":"M10", "82":"LMS6-1680", "84":"iMet-54" Unsupported : "15":"PAZA-12M", "16":"PAZA-22", "20":"MK3", "21":"1524LA LORAN-C/GL5000", "26":"SRS-C34", "27":"AVK-MRZ", "28":"AVK–AK2-02", "29":"MARZ2-2", "30":"RS2-80", "33":"GTS1-2/GFE(L)", "45":"CF-06", "58":"AVK-BAR", "59":"M2K2-R", "68":"AVK-RZM-2", "69":"MARL-A/Vektor-M-RZM-2", "73":"MARL-A", "78":"RS90", "80":"RS92", "88":"MARL-A/Vektor-M-MRZ", "89":"MARL-A/Vektor-M-BAR", "97":"iMet-2", "99":"iMet-2" They can either be provided as a single list of strings containing one or more codes: "rs_types": ["41", "07"] If the sondes always transmit on the same known frequency this can also be provided by having each code within a nested list containing the code and frequency: "rs_types": [["41", "404.300"], ["07", "404.200"]]  | No |
+| burst_altitude | double | Average burst altitude for this site. Used for predictions | No |
+| ascent_rate | double | Typical ascent rate in m/s | No |
+| descent_rate | double | Typical descent rate in m/s | No |
+| burst_std | double | Standard deviation from analytics of burst | No |
+| descent_std | double | Standard deviation from analytics of descent rate | No |
+| burst_samples | double | Number of samples used to calculate the burst altitude | No |
+| descent_samples | double | Number of samples used to calculate the descent rate | No |
 
 #### recovery_object
 
@@ -272,6 +313,7 @@ SondeHub telemetry format
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
+| dev | string | If this field is set then the payload will not be uploaded to the database. This is useful for development and testing.  | No |
 | software_name | string | Name of the decoding software e.g. 'radiosonde_auto_rx', 'dxlAPRS', 'RS41Tracker', 'mySondy'  | Yes |
 | software_version | string | Version of the decoding software e.g. '1.4.0', '20210115'  | Yes |
 | uploader_callsign | string | Callsign of the uploader Arbitrary string. Uploader position information and other metadata will be handled separately, but will need to match this callsign to enable calculation of listener statistics.  | Yes |
@@ -317,3 +359,4 @@ SondeHub telemetry format
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
 | predictions | array |  |  |
+
