@@ -247,6 +247,33 @@ Use this to get the recovery data
 | ---- | ----------- | ------ |
 | 200 | Returns a list of recovery objects | [recovery_results_format](#recovery_results_format) |
 
+### /recovered/stats
+
+#### GET
+##### Summary
+
+Request Recovery Stats
+
+##### Description
+
+Use this to get the recovery stats
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| lat | query | Latitude - if specified, lon and distance are required. Eg: -34.9285 | No | number |
+| lon | query | Longitude - if specified, lat and distance are required Eg:  138.6007 | No | number |
+| distance | query | Distance in meters - if specified, lat and lon are required | No | number |
+| duration | query | How far back to search in seconds. Defaults to foreverl | No | number |
+| datetime | query | End time to query as an ISO-8601 time string. Defaults to now. Example: `2021-02-02T11:27:38.634Z` | No | dateTime |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Returns a list of recovery objects | [recovery_stats](#recovery_stats) |
+
 ### /sites
 
 #### GET
@@ -294,6 +321,16 @@ Site
 | recovered | boolean | was this recovery attempt was successful | Yes |
 | recovered_by | string | callsign or name of the person who recovered the sonde | Yes |
 | description | string | Description of the recovery effort | No |
+
+#### recovery_stats
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| total | number | Total number of serial numbers that have had at least one attempt | Yes |
+| recovered | number | Total number of serial numbers that have been recovered | Yes |
+| failed | number | Total number of serial numbers that have a failed recovered attempt | Yes |
+| chaser_count | number | Total number of unique recovery names | Yes |
+| top_chasers | object | chaser name : number of attempted recoveries | Yes |
 
 #### sonde_query_results_format
 
