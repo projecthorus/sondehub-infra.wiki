@@ -6,6 +6,8 @@ SondeHub v2 API
 
 ## Version: 2.0.0
 
+**Base API URL:** `https://api.v2.sondehub.org/`
+
 ### Terms of service
 <http://github.com/projecthorus/sondehub-infra>
 
