@@ -16,6 +16,7 @@ As of 2022-01-06:
 * [API Documentation](https://github.com/projecthorus/sondehub-infra/wiki/API-(Beta))
 * [Access via the Amazon Open Data Program](https://github.com/projecthorus/sondehub-infra/wiki/Amazon-Open-Data)
 * [Telemetry Format Description](https://github.com/projecthorus/sondehub-infra/wiki/SondeHub-Telemetry-Format)
+* 271/762 Stations covered
 
 ### SondeHub Uploading Support
 
