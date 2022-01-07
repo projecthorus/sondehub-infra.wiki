@@ -35,7 +35,7 @@ Field | Type | Description | Notes
 `sats` | int | Number of SVs used in position solution 
 `batt` | float | Battery Voltage (volts)
 `burst_timer` | int | RS41 burst-timer value, in seconds.
-`xdata` | string | Auxiliary Data (e.g Ozone data) as a hexadecimal string.
+`xdata` | string | Auxiliary Data (e.g Ozone data) as a hexadecimal string. Chained XDATA messages must be delimited by a `#` character. e.g. `0501036302BB18B08100#8002629471A00012FD6C0A66`
 `frequency` | float | Transmit frequency of the radiosonde in MHz, as estimated by the receiver software (e.g. FSK frequency estimation).
 `tx_frequency` | float | Transmit frequency of the radiosonde in MHz, as determined by information provided in the radiosonde telemetry.
 
