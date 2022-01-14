@@ -2,7 +2,7 @@
 
 Manufacturer | Name | ID | Identify | Decode
 -|-|-|-|-
-. | V7 | 0x01 | :heavy_check_mark: | :x:
+Innovative System Designs | V7 | 0x01 | :heavy_check_mark: | :x:
 Vaisala | OIF411 | 0x05 | :heavy_check_mark: | :heavy_check_mark:
 . | CFH | 0x08 | :heavy_check_mark: | :x:
 . | FPH | 0x10 | :heavy_check_mark: | :x:
@@ -16,3 +16,7 @@ Vaisala | OIF411 | 0x05 | :heavy_check_mark: | :heavy_check_mark:
 . | SKYDEW | 0x3F | :heavy_check_mark: | :x:
 . | CICANUM | 0x41 | :heavy_check_mark: | :x:
 . | POPS | 0x45 | :heavy_check_mark: | :x:
+
+## Vaisala OIF411 Notes
+
+CALIBRATION VALUES ETC
