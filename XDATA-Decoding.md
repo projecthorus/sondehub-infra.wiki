@@ -1,4 +1,4 @@
-XDATA Instrument Compatibility Table
+# XDATA Instrument Compatibility Table
 
 Manufacturer | Name | ID | Identify | Decode
 -|-|-|-|-
