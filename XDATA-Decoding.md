@@ -6,7 +6,7 @@ Innovative System Designs | V7 | 0x01 | :heavy_check_mark: | :x:
 Vaisala | [OIF411](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#vaisala-oif411-notes) | 0x05 | :heavy_check_mark: | :heavy_check_mark:
 . | CFH | 0x08 | :heavy_check_mark: | :x:
 NOAA | FPH | 0x10 | :heavy_check_mark: | :x:
-ETH Zurich | COBALD | 0x19 | :heavy_check_mark: | :heavy_check_mark:
+ETH Zurich | [COBALD](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#eth-zurich-cobald-notes) | 0x19 | :heavy_check_mark: | :heavy_check_mark:
 Anasphere | SLW | 0x28 | :heavy_check_mark: | :x:
 NOAA | POPS | 0x38 | :heavy_check_mark: | :x:
 Particles Plus | OPC | 0x39 | :heavy_check_mark: | :x:
@@ -28,23 +28,27 @@ The Vaisala OIF411 is an Ozone Interface Board that is used with the Science Pum
 
 Sample data: `050108CA186A0750B637CR` (20 characters)
 
-&nbsp;|Instrument ID | Instrument Number | Ozone Pump Temperature | Ozone Current | Battery Voltage | Ozone Pump Current | External Voltage
-:-|:-:|:-:|:-:|:-:|:-:|:-:|:-:
-Hexadecimal | 05 | 01 | 08CA (signed int16) | 186A0 | 75 | 0B6 | 37
-Decimal | 5 | 1 | 2250 | 100000 | 117 | 182 | 55
-Conversion | - | - | *0.01 | *0.0001 | *0.1 | - | *0.1
-Result | 5 | 1 | 22.5°C | 10.0000 uA | 11.7 V | 182 mA | 5.5 V
+Field | Size (bytes) | Hexadecimal | Decimal | Conversion | Result
+:-:|:-:|:-:|:-:|:-:|:-:
+Instrument ID | 2 | 05 | 5 | - | 5
+Instrument Number | 2 | 01 | 1 | - | 1
+Ozone Pump Temperature | 4 | 08CA (signed) | 2250 | *0.01 | 22.5°C
+Ozone Current | 5 | 186A0 | 100000 | *0.0001 | 10.0000 uA
+Battery Voltage | 2 | 75 | 117 | *0.1 | 11.7 V
+Ozone Pump Current | 3 | 0B6 | 182 | - | 182 mA
+External Voltage | 2 | 37 | 55 | *0.1 | 5.5 V
 
 ### OIF411 Diagnbostics XDATA Format
 
 Sample data: `0501G12345670000000AICR` (21 characters)
 
-&nbsp;|Instrument ID | Instrument Number | Serial Number | Diagnostics Word | Software Version
-:-|:-:|:-:|:-:|:-:|:-:
-Hexadecimal | 05 | 01 | G1234567 | 0000 | 000A
-Decimal | 5 | 1 | - | - | 10
-Conversion | - | - | - | Table A1  | *0.01
-Result | 5 | 1 | G1234567 |  Default value, no diagnostics bits active | 0.10
+Field | Size (bytes) | Hexadecimal | Decimal | Conversion | Result
+:-:|:-:|:-:|:-:|:-:|:-:
+Instrument ID | 2 | 05 | 5 | - | 5
+Instrument Number | 2 | 01 | 1 | - | 1
+Serial Number | 8 | G1234567 | - | - | G1234567
+Diagnostics Word | 4 | 0000 | - | Table A1 | Default value, no diagnostics bits active
+Software Version | 2 | 000A | 10 | *0.01 | 0.10
 
 **Table A1**
 
@@ -56,3 +60,26 @@ Code | Diagnostics Message
 0404 | Both “Ozone pump temperature below −5 ºC” and “Ozone pump battery voltage (+VBatt) is not connected to OIF411” are active at the same time.
 
 ### OIF411 Partial Pressure Calculation
+
+The Ozone partial pressure can be calculated using the decoded values along with the air pressure detected by the sonde.
+
+TODO
+
+## ETH Zurich COBALD Notes
+
+The Compact Optical Backscatter Aerosol Detector is a lightweight backscatter instrument used to determine aerosol information including particle size and density. The COBALD is currently deployed at 17 sites worldwide with the majority of flights taking place at Jülich, Lindenberg (Germany), and Payerne, Zurich (Switzerland). The COBALD uses a single format XDATA measurement packet 30 characters long.
+
+### COBALD Measurement XDATA Format
+
+Sample data: `190213FFFE005FCF00359943912CCA` (30 characters)
+
+Field | Size (bytes) | Hexadecimal | Decimal | Conversion | Result
+:-:|:-:|:-:|:-:|:-:|:-:
+Instrument ID | 2 | 19 | 19 | - | 19
+Instrument Number | 2 | 02 | 2 | - | 2
+Sonde Number | 3 | 13F | 319 | - | 319
+Internal Temperature | 3 | FFE (signed) | -2 | *0.125 | -0.25°C
+Blue Backscatter | 6 | 005FCF (signed) | 24527 | - | 24527
+Red Backscatter | 6 | 003599 (signed) | 13721 | - | 13721
+Blue Monitor | 4 | 4391 (signed) | 17297 | - | 17297
+Red Monitor | 4 | 2CCA (signed) | 11466 | - | 11466
