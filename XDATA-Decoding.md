@@ -151,3 +151,27 @@ Instrument ID | 0 | 2 | 3C | 60 | - | 60
 Instrument Number | 2 | 2 | 01 | 1 | - | 1
 PacketID | 4 | 2 | 03 | 3 | - | 3
 Timestamp | 6 | 2 | 45 | - | - | -
+Heat Sink Temperature 1 | 8 | 3 | 607 | 1543 | *0.05 - 125 | -47.85°C
+Reference Surface Temperature 1 | 11 | 3 | 617 | 1559 | *0.05 - 125 | -47.05°C
+Heat Sink Temperature 2 | 14 | 3 | 5EC | 1516 | *0.05 - 125 | -49.20°C
+Reference Surface Temperature 2 | 17 | 3 | 5FC | 1532 | *0.05 - 125 | -48.40°C
+Thermocouple Reference Temperature | 20 | 3 | 9DF | 2527 | *0.05 - 125 | 1.35°C
+Reserved Temperature | 23 | 3 | 9B1 | 2481 | *0.05 - 125 | -0.95°C
+
+### PCFH Measurement XDATA Format (04)
+
+Sample data: `3C0104A427104E203A9861A8AB6A65` (30 characters)
+
+Field | Position | Length | Hexadecimal | Decimal | Conversion | Result
+:-:|:-:|:-:|:-:|:-:|:-:|:-:
+Instrument ID | 0 | 2 | 3C | 60 | - | 60
+Instrument Number | 2 | 2 | 01 | 1 | - | 1
+PacketID | 4 | 2 | 04 | 4 | - | 4
+Timestamp | 6 | 2 | A4 | - | - | -
+Clean Frost Point Mirror Reflectance 1 | 8 | 4 | 2710 | 10000 | *0.001 | 10.000
+Clean Reference Surface Reflectance 1 | 12 | 4 | 4E20 | 20000 | *0.001 | 20.000
+Clean Frost Point Mirror Reflectance 2 | 16 | 4 | 3A98 | 15000 | *0.001 | 15.000
+Clean Reference Surface Reflectance 2 | 20 | 4 | 61A8 | 25000 | *0.001 | 25.000
+6V Analog Supply Battery Voltage | 24 | 2 | AB | 171 | *0.02 + 2.5 | 5.92 V
+4.5V Logic Supply Battery Voltage | 26 | 2 | 6A | 106 | *0.02 + 2.5 | 4.62 V
+4.5V Peltier & Heater Supply Battery Voltage | 28 | 2 | 65 | 101 | *0.02 + 2.5 | 4.52 V
