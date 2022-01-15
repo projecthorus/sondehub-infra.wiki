@@ -11,7 +11,7 @@ Anasphere | SLW | 0x28 | :heavy_check_mark: | :x:
 NOAA | POPS | 0x38 | :heavy_check_mark: | :x:
 Particles Plus | OPC | 0x39 | :heavy_check_mark: | :x:
 Scienterra | WVS | 0x3A | :x: | :x:
-ETH Zurich | PCFH | 0x3C | :heavy_check_mark: | :heavy_check_mark:
+ETH Zurich | [PCFH](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#eth-zurich-pcfh-notes) | 0x3C | :heavy_check_mark: | :heavy_check_mark:
 Central Aerological Observatory | FLASH-B | 0x3D | :heavy_check_mark: | :heavy_check_mark:
 . | TRAPS | 0x3E | :heavy_check_mark: | :x:
 Meisei Electric | SKYDEW | 0x3F | :heavy_check_mark: | :x:
@@ -112,3 +112,42 @@ Controller FW date | 14 | 2 | 22 | - | Table B1 | Feb 2018
 FPGA FW date | 16 | 2 | 21 | - | Table B1 | Jan 2018
 
 **Table B1**
+
+The two-character date value can be split into a year and month character where the resulting date is equal to 2016 + the year character and the month corresponds to the month character where January = 1 and December = 12.
+
+Value | Year Character | Month Character | Year | Month | Result
+:-:|:-:|:-:|:-:|:-:|:-:
+1B | 1 | 11 | 2017 | November | Nov 2017
+06 | 0 | 6 | 2016 | June | Jun 2016
+22 | 2 | 2 | 2018 | Febuary | Feb 2018
+21 | 2 | 1 | 2018 | January | Jan 2018
+
+### PCFH Measurement XDATA Format (01/02)
+
+Sample data: `3C0101434A062C5CD4A5747B81486C93` (32 characters)
+
+Field | Position | Length | Hexadecimal | Decimal | Conversion | Result
+:-:|:-:|:-:|:-:|:-:|:-:|:-:
+Instrument ID | 0 | 2 | 3C | 60 | - | 60
+Instrument Number | 2 | 2 | 01 | 1 | - | 1
+PacketID | 4 | 2 | 01 | 1 | - | 1
+Timestamp | 6 | 2 | 43 | - | - | -
+Frost Point Mirror Temperature | 8 | 3 | 4A0 | 1184 | *0.05 - 125 | -65.80°C
+Peltier Hot Side Temperature | 11 | 3 | 62C | 1580 | *0.05 - 125 | -46.00°C
+Air Temperature | 14 | 3 | 5CD | 1485 | *0.05 - 125 | -50.75°C
+Anticipated Frost Point Mirror Temperature | 17 | 3 | 4A5 | 1189 | *0.05 - 125 | -65.55°C
+Frost Point Mirror Reflectance | 20 | 4 | 747B | 29819 | /32768 | 0.910
+Reference Surface Reflectance | 24 | 4 | 8148 | 33096 | /32768 | 1.010
+Reference Surface Heating Current | 28 | 2 | 6C | 108 | /2.56 | 42.19% FS
+Peltier Current | 30 | 2 | 93 (signed) | -109 | /64 | -1.703A
+
+### PCFH Measurement XDATA Format (03)
+
+Sample data: `3C0103456076175EC5FC9DF9B1` (26 characters)
+
+Field | Position | Length | Hexadecimal | Decimal | Conversion | Result
+:-:|:-:|:-:|:-:|:-:|:-:|:-:
+Instrument ID | 0 | 2 | 3C | 60 | - | 60
+Instrument Number | 2 | 2 | 01 | 1 | - | 1
+PacketID | 4 | 2 | 03 | 3 | - | 3
+Timestamp | 6 | 2 | 45 | - | - | -
