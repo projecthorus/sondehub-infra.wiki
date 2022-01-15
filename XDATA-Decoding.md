@@ -90,11 +90,11 @@ The Peltier Cooled Frost point Hygrometer is a lightweight water vapor instrumen
 
 PacketID | Packet Type
 :-:|:-:
-00 | Individual instrument identification (10 s)
-01 | Regular one second data, sub-sensor 1
-02 | Regular one second data, sub-sensor 2
-03 | Regular five second data
-04 | Instrument status (10 s)
+[00](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#pcfh-diagnostics-xdata-format-00) | Individual instrument identification (10 s)
+[01](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#pcfh-measurement-xdata-format-0102) | Regular one second data, sub-sensor 1
+[02](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#pcfh-measurement-xdata-format-0102) | Regular one second data, sub-sensor 2
+[03](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#pcfh-measurement-xdata-format-03) | Regular five second data
+[04](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#pcfh-measurement-xdata-format-04) | Instrument status (10 s)
 
 ### PCFH Diagnostics XDATA Format (00)
 
