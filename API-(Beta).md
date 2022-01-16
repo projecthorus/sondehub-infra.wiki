@@ -6,8 +6,6 @@ SondeHub v2 API
 
 ## Version: 2.0.0
 
-**Base API URL:** `https://api.v2.sondehub.org/`
-
 ### Terms of service
 <http://github.com/projecthorus/sondehub-infra>
 
@@ -17,6 +15,27 @@ vk3fur@sondehub.org
 **License:** [Creative Commons BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
 
 [Sondehub Infra](http://github.com/projecthorus/sondehub-infra)
+### /amateur/telemetry
+
+#### PUT
+##### Summary
+
+Upload Radiosonde Telemetry to Sondehub amateur database.
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| User-Agent | header | The software and version performing the telemetry upload, eg:  `autorx-1.4.1-beta5` | No | string |
+| body | body |  | Yes |  |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Telemetry Saved into Database Successfuly |
+| 500 | Other Server error (including malformed data submissions) |
+
 ### /sondes/telemetry
 
 #### PUT
@@ -381,6 +400,36 @@ SondeHub telemetry format
 | uploader_position | [ double ] | Station position, as a list [lat, lon, alt]. | No |
 | uploader_antenna | string | Station antenna/receiver information, free-text string. | No |
 
+#### amateur_telemetry_format
+
+SondeHub amateur balloon telemetry format
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| dev | string | If this field is set then the payload will not be uploaded to the database. This is useful for development and testing.  | No |
+| software_name | string | Name of the decoding software e.g. 'horusgui'  | Yes |
+| software_version | string | Version of the decoding software e.g. '1.4.0', '20210115'  | Yes |
+| uploader_callsign | string | Callsign of the uploader Arbitrary string. Uploader position information and other metadata will be handled separately, but will need to match this callsign to enable calculation of listener statistics.  | Yes |
+| time_received | dateTime | The time the telemetry packet was received. UTC time in YYYY-MM-DDTHH:MM:SS.SSSSSSZ format.  | Yes |
+| payload_callsign | string | Callsign for the payload  | Yes |
+| datetime | dateTime | Date/Time from the sonde's GPS, provided in YYYY-MM-DDTHH:MM:SS.SSSSSSZ format Some sondes (e.g. iMet, LMS6) do not provide the date portion of the timestamp. In this situation, the date portion should be added on by the receiver. An example of how to handle this problem is [available here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/autorx/sonde_specific.py#L13).  | Yes |
+| lat | double | Latitude (decimal degrees) | Yes |
+| lon | double | Longitude (decimal degrees) | Yes |
+| alt | double | Altitude (metres) | Yes |
+| frequency | float | Transmit frequency of the radiosonde in MHz. | No |
+| temp | float | Measured Temperature (deg C) | No |
+| humidity | float | Measured Relative Humidity (%) | No |
+| vel_h | float | Horizontal Velocity (m/s) | No |
+| vel_v | float | Horizontal Velocity (m/s) | No |
+| pressure | float | Measured Pressure (hPa) | No |
+| heading | float | Heading (degrees True) | No |
+| batt | float | Battery Voltage (volts) | No |
+| sats | number (integer) | Number of SVs used in position solution | No |
+| snr | float | Signal-to-Noise ratio of the received signal, in dB | No |
+| rssi | float | Received-Signal-Strength-Indication of the radiosonde signal, nominally in dBm | No |
+| uploader_position | [ double ] | Station position, as a list [lat, lon, alt]. | No |
+| uploader_antenna | string | Station antenna/receiver information, free-text string. | No |
+
 #### listener
 
 | Name | Type | Description | Required |
@@ -398,4 +447,3 @@ SondeHub telemetry format
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
 | predictions | array |  |  |
-
