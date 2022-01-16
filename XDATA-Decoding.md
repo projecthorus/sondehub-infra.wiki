@@ -66,9 +66,9 @@ The calculation for partial pressure is as follows:
 
 ![OIF411 Ozone Partial Pressure Calculation](https://rfhead.net/sondes/docs/oif411_calc.png)
 
-The Ozone current (I) and airflow temperature (Tp) are obtained directly from the telemetry, noting that Tp must be converted to Kelvin (+273.15). The ozone pump flow rate (t) and ozone sensor background current ![Ibg](https://render.githubusercontent.com/render/math?math=I_{bg}) are measured before launch, and are not sent in the telemetry. There are also other correction parameters used such as the pump efficiency correction (![Cef](https://render.githubusercontent.com/render/math?math=C_{ef})), which vary depending on the actual ozone sensor in use (remember the Vaisala OIF411 is an interface board - the actual sensor units are made by others). 
+The Ozone current (I) and airflow temperature (Tp) are obtained directly from the telemetry, noting that Tp must be converted to Kelvin (+273.15). The ozone pump flow rate (t) and ozone sensor background current (Ibg) are measured before launch, and are not sent in the telemetry. There are also other correction parameters used such as the pump efficiency correction (Cef), which vary depending on the actual ozone sensor in use (remember the Vaisala OIF411 is an interface board - the actual sensor units are made by others). 
 
-To get an _approximation_ of partial pressure, we can set ![Ibg](https://render.githubusercontent.com/render/math?math=I_{bg}=0), and use a 'nominal' figure of 28.5 seconds for the pump flow rate (based on flow rate data provided by the Australian Bureau of Meteorology). This results in a value within +/- 1 mPa of the 'truth' data. Without the calibration information, this is the best we can do.
+To get an _approximation_ of partial pressure, we can set Ibg=0 uA, and use a 'nominal' figure of 28.5 seconds for the pump flow rate (based on flow rate data provided by the Australian Bureau of Meteorology). This results in a value within +/- 1 mPa of the 'truth' data. Without the calibration information, this is the best we can do.
 
 
 ## ETH Zurich COBALD Notes
