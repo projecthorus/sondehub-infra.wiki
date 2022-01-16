@@ -1,22 +1,22 @@
 # XDATA Instrument Compatibility Table
 
-Manufacturer | Name | ID | Identify | Decode
--|-|-|-|-
-Innovative System Designs | V7 | 0x01 | :heavy_check_mark: | :x:
-Vaisala | [OIF411](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#vaisala-oif411-notes) | 0x05 | :heavy_check_mark: | :heavy_check_mark:
-. | CFH | 0x08 | :heavy_check_mark: | :x:
-NOAA | FPH | 0x10 | :heavy_check_mark: | :x:
-ETH Zurich | [COBALD](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#eth-zurich-cobald-notes) | 0x19 | :heavy_check_mark: | :heavy_check_mark:
-Anasphere | SLW | 0x28 | :heavy_check_mark: | :x:
-NOAA | POPS | 0x38 | :heavy_check_mark: | :x:
-Particles Plus | OPC | 0x39 | :heavy_check_mark: | :x:
-Scienterra | WVS | 0x3A | :x: | :x:
-ETH Zurich | [PCFH](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#eth-zurich-pcfh-notes) | 0x3C | :heavy_check_mark: | :heavy_check_mark:
-Central Aerological Observatory | FLASH-B | 0x3D | :heavy_check_mark: | :heavy_check_mark:
-. | TRAPS | 0x3E | :heavy_check_mark: | :x:
-Meisei Electric | SKYDEW | 0x3F | :heavy_check_mark: | :x:
-GasLab | CICANUM | 0x41 | :heavy_check_mark: | :x:
-NOAA | POPS | 0x45 | :heavy_check_mark: | :x:
+Manufacturer | Name | ID | Identify | Decode | Detected | Introduced
+-|-|-|-|-|-|-
+Innovative System Designs | V7 | 0x01 | :heavy_check_mark: | :x: | :heavy_check_mark: | 01/04/2009
+Vaisala | [OIF411](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#vaisala-oif411-notes) | 0x05 | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:
+. | CFH | 0x08 | :heavy_check_mark: | :x: | :heavy_check_mark: | 01/04/2009
+NOAA | FPH | 0x10 | :heavy_check_mark: | :x:  | :heavy_check_mark: | 01/04/2009
+ETH Zurich | [COBALD](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#eth-zurich-cobald-notes) | 0x19 | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | 01/04/2009
+Anasphere | SLW | 0x28 | :heavy_check_mark: | :x: | :x: | 11/08/2011
+NOAA | POPS | 0x38 | :heavy_check_mark: | :x: | :x: | 04/06/2014
+Particles Plus | OPC | 0x39 | :heavy_check_mark: | :x: | :x: | 07/01/2015
+Scienterra | WVS | 0x3A | :x: | :x: | :x:
+ETH Zurich | [PCFH](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#eth-zurich-pcfh-notes) | 0x3C | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | 26/10/2015
+Central Aerological Observatory | FLASH-B | 0x3D | :heavy_check_mark: | :heavy_check_mark: | :x: | 15/11/2016
+. | TRAPS | 0x3E | :heavy_check_mark: | :x: | :x: | 27/01/2017
+Meisei Electric | SKYDEW | 0x3F | :heavy_check_mark: | :x: | :x: | 22/05/2017
+GasLab | CICANUM | 0x41 | :heavy_check_mark: | :x: | :x: | 04/06/2018
+NOAA | POPS | 0x45 | :heavy_check_mark: | :x: | :x: | 30/08/2019
 
 This table is mainly sourced from the NOAA XDATA Instrument ID Allocation [table](https://gml.noaa.gov/aftp/user/jordan/XDATA%20Instrument%20ID%20Allocation.pdf).
 
