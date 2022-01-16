@@ -35,7 +35,7 @@ Field | Type | Description | Notes
 `tx_frequency` | float | Transmit frequency of the radiosonde in MHz, as determined by information provided in the radiosonde telemetry.
 
 ### Optional Metadata Fields
-These fields provide additional information about how and where the radiosonde telemetry was received.
+These fields provide additional information about how and where the radiosonde telemetry was received. Additional fields will be accepted however they may not be able to be queries from certain APIs.
 
 Field | Type | Description | Notes
 ------|------|-------------|------
