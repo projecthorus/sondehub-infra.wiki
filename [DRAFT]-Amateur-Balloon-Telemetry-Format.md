@@ -19,7 +19,7 @@ Field | Type | Description | Allowed Values |  Notes
 `upload_time` | string | Time when packet was sent to the SondeHub server `YYYY-MM-DDTHH:MM:SS.SSSSSSZ` format |
 
 ### Optional Telemetry Fields
-These fields should only be included in the uploaded JSON object if they are available, and considered to be reliable.
+These fields should only be included in the uploaded JSON object if they are available, and considered to be reliable. Additional fields will be accepted however they may not be able to be queries from certain APIs.
 
 Field | Type | Description | Notes
 ------|------|-------------|------
@@ -35,7 +35,7 @@ Field | Type | Description | Notes
 `tx_frequency` | float | Transmit frequency of the radiosonde in MHz, as determined by information provided in the radiosonde telemetry.
 
 ### Optional Metadata Fields
-These fields provide additional information about how and where the radiosonde telemetry was received. Additional fields will be accepted however they may not be able to be queries from certain APIs.
+These fields provide additional information about how and where the radiosonde telemetry was received. 
 
 Field | Type | Description | Notes
 ------|------|-------------|------
