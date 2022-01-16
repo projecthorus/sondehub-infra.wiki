@@ -2,7 +2,7 @@
 
 Manufacturer | Name | ID | Identify | Decode | Detected | Introduced
 -|-|-|-|-|-|-
-Innovative System Designs | V7 | 0x01 | :heavy_check_mark: | :x: | :heavy_check_mark: | 01/04/2009
+Innovative System Designs | V7 | 0x01 | :heavy_check_mark: | :x: | :x: | 01/04/2009
 Vaisala | [OIF411](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#vaisala-oif411-notes) | 0x05 | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:
 . | CFH | 0x08 | :heavy_check_mark: | :x: | :heavy_check_mark: | 01/04/2009
 NOAA | FPH | 0x10 | :heavy_check_mark: | :x:  | :heavy_check_mark: | 01/04/2009
