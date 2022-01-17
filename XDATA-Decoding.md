@@ -186,7 +186,7 @@ Clean Reference Surface Reflectance 2 | 20 | 4 | 61A8 | 25000 | *0.001 | 25.000
 
 ## Meisei Electric SKYDEW Notes
 
-The Peltier-based chilled-mirror hygrometer SKYDEW is an instrument from Meisei Electric used to determine the atmospheric water vapor using the thermodynamic measurement principle.
+The Peltier-based chilled-mirror hygrometer SKYDEW is an instrument from Meisei Electric used to determine the atmospheric water vapor using the thermodynamic measurement principle. The SKYDEW uses a single XDATA packet measuring 38 characters long with a rotating parameter included in each packet.
 
 ### SKYDEW Measurement XDATA Format
 
