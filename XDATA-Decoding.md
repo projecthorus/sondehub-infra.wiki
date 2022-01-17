@@ -185,3 +185,80 @@ Clean Reference Surface Reflectance 2 | 20 | 4 | 61A8 | 25000 | *0.001 | 25.000
 ## Central Aerological Observatory FLASH-B Notes
 
 ## Meisei Electric SKYDEW Notes
+
+The Peltier-based chilled-mirror hygrometer SKYDEW is an instrument from Meisei Electric used to determine the atmospheric water vapor using the thermodynamic measurement principle.
+
+### SKYDEW Measurement XDATA Format
+
+Sample data: `3F0144A75446416100160ECAFFFF6EC8000006` (38 characters)
+
+Field | Position | Length | Hexadecimal | Decimal | Conversion | Result
+:-:|:-:|:-:|:-:|:-:|:-:|:-:
+Instrument ID | 0 | 2 | 3F | 63 | - | 63
+Instrument Number | 2 | 2 | 01 | 1 | - | 1
+Mirror Temperature AD Value | 4 | 4 | 44A7 | 17575 | TBD | 17575
+Scattered Light Level | 8 | 4 | 5546 | 21830 | *0.0000625 | 1.3484 V
+Reference Resistance | 12 | 4 | 4161 | 16737 | - | 16737
+Offset Value | 16 | 4 | 0016 | 22 | - | 22
+Peltier Current | 20 | 4 | 0ECA | 3786 | *0.00040649414 - 1.5)*2 | 0.078 A
+Heatsink Temperature | 24 | 2 | FF | 255 | TBD | -2.88°C
+Circuit Board Temperature | 26 | 2 | FF | 255 | TBD | -2.78°C
+Battery | 28 | 2 | 6E | 110 | - | 110
+PID | 30 | 2 | C8 | 200 | - | 200
+Parameter | 32 | 4 | 0000 | 0 | - | 0
+Parameter Type | 36 | 2 | 06 | 6 | TBD | 6
+
+### SKYDEW Parameters
+
+The SKYDEW transmits a single parameter each XDATA packet out of a total of 10 different parameters. The parameter is 4 characters while the parameter type is identified by the two-character parameter type field.
+
+Parameter Type | Parameter Name | Comment
+:-:|:-:|:-:
+00 | Serial Number | Unique serial number for the SKYDEW
+01 | Coefficient B | Coefficient for calculating the resistance
+02 | Coefficent C | Coefficient for calculating the resistance
+03 | Coefficent D | Coefficient for calculating the mirror temperature
+04 | Coefficent E | Coefficient for calculating the mirror temperature
+05 | Firmware Version | Firmware version of the SKYDEW
+
+### SKYDEW Mirror Temperature
+
+The SKYDEW uses the PT100 platinum resistance thermometer to determine the mirror temperature and seven transmitted values are required to calculate the temperature in degrees.
+
+Value | Size
+:-:|:-:
+Mirror Temperature AD Value | 4
+Reference Resistance | 4
+Offset Value | 4
+Coefficient B | 4
+Coefficient E | 4
+Coefficient D | 4
+Coefficient E | 4
+
+**PT100 Resistance**
+
+The first step is to determine the resistance of the PT100.
+
+```
+B = -((Coefficient_B - 11000)/10000)
+C = -((Coefficient_C - 11000)/10000)
+
+Resistance = B * (100 * (Mirror_Temperature_AD_Value - Offset_Value) / (Reference_Resistance - Offset_Value)) + C
+```
+
+**Mirror Temperature**
+
+We can now use this resistance value and the other two coefficients to calculate the mirror temperature in degrees.
+
+```
+D = -((Coefficient_D - 11000)/10000)
+E = -((Coefficient_E - 11000)/10000)
+
+TemperatureTemp = ((-0.0000269887 * Resistance^3) + (0.00179841 * Resistance^2) + (2.28094 * Resistance) - 243.379)
+Temperature = TemperatureTemp - ((D * TemperatureTemp) + E)
+```
+
+### SKYDEW Scattered Light Level
+### SKYDEW Peltier Current
+### SKYDEW Heat Sink Temperature
+### SKYDEW Circuit Board Temperature
