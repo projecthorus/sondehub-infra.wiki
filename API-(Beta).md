@@ -1,6 +1,8 @@
 This documentation was generated from the swagger specification of the API using the `swagger-markdown` tool.
 
 Try out the API [here](https://generator.swagger.io/?url=https://raw.githubusercontent.com/projecthorus/sondehub-infra/main/swagger.yaml). (Note - link currently broken, some change in swagger.io - paste `https://raw.githubusercontent.com/projecthorus/sondehub-infra/main/swagger.yaml` into the box at the top of the page.)
+
+
 # SondeHub
 SondeHub v2 API
 
@@ -169,6 +171,23 @@ Use this to get the current listener (chase car / station) telemetry
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
 | 200 | Returns a dictionary keyed by uploader_callsign of a dictionary of times with listener data. | [listener](#listener) |
+
+### /listeners/stats
+
+#### GET
+##### Summary
+
+Basic version stats
+
+##### Description
+
+Use this to get stats on how many users are using specific software
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Returns a dictionary of softwares and versions | [listener_stats](#listener_stats) |
 
 ### /sondes/websocket
 
@@ -429,6 +448,26 @@ SondeHub amateur balloon telemetry format
 | rssi | float | Received-Signal-Strength-Indication of the radiosonde signal, nominally in dBm | No |
 | uploader_position | [ double ] | Station position, as a list [lat, lon, alt]. | No |
 | uploader_antenna | string | Station antenna/receiver information, free-text string. | No |
+
+#### listener_stats
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| listener_stats | object |  |  |
+
+**Example**
+<pre>{
+  "radiosonde_auto_rx": {
+    "telemetry_count": 500,
+    "unique_callsigns": 10,
+    "versions": {
+      "1.5.8": {
+        "telemetry_count": 25463802,
+        "unique_callsigns": 327
+      }
+    }
+  }
+}</pre>
 
 #### listener
 
