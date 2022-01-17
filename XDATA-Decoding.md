@@ -181,3 +181,7 @@ Clean Reference Surface Reflectance 2 | 20 | 4 | 61A8 | 25000 | *0.001 | 25.000
 6V Analog Supply Battery Voltage | 24 | 2 | AB | 171 | *0.02 + 2.5 | 5.92 V
 4.5V Logic Supply Battery Voltage | 26 | 2 | 6A | 106 | *0.02 + 2.5 | 4.62 V
 4.5V Peltier & Heater Supply Battery Voltage | 28 | 2 | 65 | 101 | *0.02 + 2.5 | 4.52 V
+
+## Central Aerological Observatory FLASH-B Notes
+
+## Meisei Electric SKYDEW Notes
