@@ -12,9 +12,9 @@ NOAA | POPS | 0x38 | :heavy_check_mark: | :x: | :x: | 04/06/2014
 Particles Plus | OPC | 0x39 | :heavy_check_mark: | :x: | :x: | 07/01/2015
 Scienterra | WVS | 0x3A | :x: | :x: | :x:
 ETH Zurich | [PCFH](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#eth-zurich-pcfh-notes) | 0x3C | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | 26/10/2015
-Central Aerological Observatory | FLASH-B | 0x3D | :heavy_check_mark: | :heavy_check_mark: | :x: | 15/11/2016
+Central Aerological Observatory | [FLASH-B](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#central-aerological-observatory-flash-b-notes) | 0x3D | :heavy_check_mark: | :heavy_check_mark: | :x: | 15/11/2016
 NOAA | TRAPS | 0x3E | :heavy_check_mark: | :x: | :x: | 27/01/2017
-Meisei Electric | SKYDEW | 0x3F | :heavy_check_mark: | :x: | :x: | 22/05/2017
+Meisei Electric | [SKYDEW](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#meisei-electric-skydew-notes) | 0x3F | :heavy_check_mark: | :x: | :x: | 22/05/2017
 GasLab | CICANUM | 0x41 | :heavy_check_mark: | :x: | :x: | 04/06/2018
 NOAA | POPS | 0x45 | :heavy_check_mark: | :x: | :x: | 30/08/2019
 
