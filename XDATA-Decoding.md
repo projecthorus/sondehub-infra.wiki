@@ -263,11 +263,11 @@ Temperature = TemperatureTemp - ((D * TemperatureTemp) + E)
 The heat sink temperature in degrees can be determined using the following formula.
 
 ```
-(((((log(((heatsink_temperature/8192)*141.9)/(3.3-(heatsink_temperature/8192)*3.3)/6))/3390)+1)/273.16)^-1 -276.16)
+Temperature = (((((log(((heatsink_temperature/8192)*141.9)/(3.3-(heatsink_temperature/8192)*3.3)/6))/3390)+1)/273.16)^-1 -276.16)
 ```
 
 ### SKYDEW Circuit Board Temperature
 
 ```
-(((((log(((circuit_board_temperature/8192)*39.6)/(3.3-(circuit_board_temperature/8192)*3.3)/6))/3390)+1)/273.16)^-1 -276.16)
+Temperature = (((((log(((circuit_board_temperature/8192)*39.6)/(3.3-(circuit_board_temperature/8192)*3.3)/6))/3390)+1)/273.16)^-1 -276.16)
 ```
