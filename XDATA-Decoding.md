@@ -184,6 +184,42 @@ Clean Reference Surface Reflectance 2 | 20 | 4 | 61A8 | 25000 | *0.001 | 25.000
 
 ## Central Aerological Observatory FLASH-B Notes
 
+The Fluorescent Lyman-Alpha Stratospheric Hygrometer for Balloon (FLASH-B) is an instrument from the Central Aerological Observatory that uses the fluorescent method to determine the water vapor mixing ratio. The FLASH-B uses a single XDATA packet measuring 35 characters long.
+
+### FLASH-B Measurement XDATA Format
+
+Sample data: `3D0204E20001407D00E4205DC24406B1012` (38 characters)
+
+Field | Position | Length | Hexadecimal | Decimal | Conversion | Result
+:-:|:-:|:-:|:-:|:-:|:-:|:-:
+Instrument ID | 0 | 2 | 3D | 61 | - | 61
+Instrument Number | 2 | 2 | 02 | 2 | - | 2
+Photomultiplier Counts | 5 | 4 | 4E20 | 20000 | TBD | -
+Photomultiplier Background Counts | 9 | 4 | 0014 | 20 | - | 20
+Photomultiplier Temperature | 13 | 4 | 07D0 | 2000 | TBD | 26.32°C
+Battery Voltage | 17 | 4 | 0E42 | 3650 | *0.005185 | 12.69 V
+YUV Lamp Current | 21 | 4 | 05DC | 1500 | *0.0101688 | 9.15 mA
+PMT Voltage | 25 | 4 | 2440 | 9280 | *0.36966 | 1137.8 V
+Firmware Version | 29 | 2 | 6B | 107 | *0.1 | 10.7
+Production Year | 31 | 2 | 10 | 16 | - | 16
+Hardware Version | 33 | 2 | 12 | 18 | - | 18
+
+### FLASH-B Photomultiplier Counts
+
+To calculate the photomultiplier counts six values are required including the pressure and temperature from the attached sonde and two calibration values that are not transmitted in telemetry.
+
+```
+TBD
+```
+
+### FLASH-B Photomultiplier Temperature
+
+The FLASH-B photomultiplier temperature in degrees celcius can be determined using the following equation.
+
+```
+Temperature = (-21.103 * log((_photomultiplier_temperature * 0.0183) / (2.49856 - (_photomultiplier_temperature * 0.00061)))) + 97.106
+```
+
 ## Meisei Electric SKYDEW Notes
 
 The Peltier-based chilled-mirror hygrometer SKYDEW is an instrument from Meisei Electric used to determine the atmospheric water vapor using the thermodynamic measurement principle. The SKYDEW uses a single XDATA packet measuring 38 characters long with a rotating parameter included in each packet.
@@ -263,11 +299,11 @@ Temperature = TemperatureTemp - ((D * TemperatureTemp) + E)
 The heat sink temperature in degrees can be determined using the following formula.
 
 ```
-Temperature = (((((log(((heatsink_temperature/8192)*141.9)/(3.3-(heatsink_temperature/8192)*3.3)/6))/3390)+1)/273.16)^-1 -276.16)
+Temperature = (((((log(((heatsink_temperature / 8192) * 141.9) / (3.3 - (heatsink_temperature / 8192) * 3.3) / 6)) / 3390) + 1) / 273.16)^-1 -276.16)
 ```
 
 ### SKYDEW Circuit Board Temperature
 
 ```
-Temperature = (((((log(((circuit_board_temperature/8192)*39.6)/(3.3-(circuit_board_temperature/8192)*3.3)/6))/3390)+1)/273.16)^-1 -276.16)
+Temperature = (((((log(((circuit_board_temperature / 8192) * 39.6) / (3.3 - (circuit_board_temperature / 8192) * 3.3) / 6)) / 3390) + 1) / 273.16)^-1 -276.16)
 ```
