@@ -196,17 +196,17 @@ Field | Position | Length | Hexadecimal | Decimal | Conversion | Result
 :-:|:-:|:-:|:-:|:-:|:-:|:-:
 Instrument ID | 0 | 2 | 3F | 63 | - | 63
 Instrument Number | 2 | 2 | 01 | 1 | - | 1
-Mirror Temperature AD Value | 4 | 4 | 44A7 | 17575 | TBD | 17575
+Mirror Temperature AD Value | 4 | 4 | 44A7 | 17575 | [Temperature](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#skydew-mirror-temperature) | 17575
 Scattered Light Level | 8 | 4 | 5546 | 21830 | *0.0000625 | 1.3484 V
 Reference Resistance | 12 | 4 | 4161 | 16737 | - | 16737
 Offset Value | 16 | 4 | 0016 | 22 | - | 22
 Peltier Current | 20 | 4 | 0ECA | 3786 | *0.00040649414 - 1.5)*2 | 0.078 A
-Heatsink Temperature | 24 | 2 | FF | 255 | TBD | -2.88°C
-Circuit Board Temperature | 26 | 2 | FF | 255 | TBD | -2.78°C
+Heatsink Temperature | 24 | 2 | FF | 255 | [Temperature](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#skydew-heat-sink-temperature) | -2.88°C
+Circuit Board Temperature | 26 | 2 | FF | 255 | [Temperature](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#skydew-circuit-board-temperature) | -2.78°C
 Battery | 28 | 2 | 6E | 110 | - | 110
 PID | 30 | 2 | C8 | 200 | - | 200
 Parameter | 32 | 4 | 0000 | 0 | - | 0
-Parameter Type | 36 | 2 | 06 | 6 | TBD | 6
+Parameter Type | 36 | 2 | 06 | 6 | [Parameters](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#skydew-parameters) | 6
 
 ### SKYDEW Parameters
 
@@ -258,7 +258,16 @@ TemperatureTemp = ((-0.0000269887 * Resistance^3) + (0.00179841 * Resistance^2) 
 Temperature = TemperatureTemp - ((D * TemperatureTemp) + E)
 ```
 
-### SKYDEW Scattered Light Level
-### SKYDEW Peltier Current
 ### SKYDEW Heat Sink Temperature
+
+The heat sink temperature in degrees can be determined using the following formula.
+
+```
+(((((log(((heatsink_temperature/8192)*141.9)/(3.3-(heatsink_temperature/8192)*3.3)/6))/3390)+1)/273.16)^-1 -276.16)
+```
+
 ### SKYDEW Circuit Board Temperature
+
+```
+(((((log(((circuit_board_temperature/8192)*39.6)/(3.3-(circuit_board_temperature/8192)*3.3)/6))/3390)+1)/273.16)^-1 -276.16)
+```
