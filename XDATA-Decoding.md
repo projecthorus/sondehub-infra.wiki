@@ -194,9 +194,9 @@ Field | Position | Length | Hexadecimal | Decimal | Conversion | Result
 :-:|:-:|:-:|:-:|:-:|:-:|:-:
 Instrument ID | 0 | 2 | 3D | 61 | - | 61
 Instrument Number | 2 | 2 | 02 | 2 | - | 2
-Photomultiplier Counts | 5 | 4 | 4E20 | 20000 | TBD | -
+Photomultiplier Counts | 5 | 4 | 4E20 | 20000 | [Counts](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#flash-b-photomultiplier-counts) | -
 Photomultiplier Background Counts | 9 | 4 | 0014 | 20 | - | 20
-Photomultiplier Temperature | 13 | 4 | 07D0 | 2000 | TBD | 26.32°C
+Photomultiplier Temperature | 13 | 4 | 07D0 | 2000 | [Temperature](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#flash-b-photomultiplier-temperature) | 26.32°C
 Battery Voltage | 17 | 4 | 0E42 | 3650 | *0.005185 | 12.69 V
 YUV Lamp Current | 21 | 4 | 05DC | 1500 | *0.0101688 | 9.15 mA
 PMT Voltage | 25 | 4 | 2440 | 9280 | *0.36966 | 1137.8 V
