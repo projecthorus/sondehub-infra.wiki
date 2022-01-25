@@ -11,7 +11,7 @@ As of 2022-01-06:
 * 668 receiver stations contributing telemetry. (540 [radiosonde_auto_rx](https://github.com/projecthorus/radiosonde_auto_rx) users, 118 [rdz_ttgo_sonde](https://github.com/dl9rdz/rdz_ttgo_sonde) users, 10 [SondeMonitor](https://www.coaa.co.uk/sondemonitor.htm) users.)
 * ~410 individual radiosondes observed per day.
 * 5.9 million telemetry frames uploaded per day.
-* 271/762 stations covered.
+* 277/764 stations covered.
 
 ## API Information:
 * [API Documentation](https://github.com/projecthorus/sondehub-infra/wiki/API-(Beta))
