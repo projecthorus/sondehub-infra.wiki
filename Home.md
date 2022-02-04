@@ -27,6 +27,7 @@ Vaisala | RS41-SG/SGP/SGM | :heavy_check_mark: | :heavy_check_mark: | :heavy_che
 Graw | DFM06/09/17 | :heavy_check_mark: | :heavy_check_mark: | :x:
 Meteomodem | M10 | :heavy_check_mark: | :heavy_check_mark: | :x:
 Meteomodem | M20 | :heavy_check_mark: | :heavy_check_mark: | :x:
+Intermet Systems | iMet-1 | :heavy_check_mark: | :x: | :x:
 Intermet Systems | iMet-4 | :heavy_check_mark: | :x: | :x:
 Intermet Systems | iMet-54 | :heavy_check_mark: | :x: | :x:
 Lockheed Martin | LMS6-400/1680 | :heavy_check_mark: | :x: | :x:
