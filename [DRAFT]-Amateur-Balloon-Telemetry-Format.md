@@ -7,12 +7,12 @@ These fields represent the bare minimum amount of data that must be included in 
 
 Field | Type | Description | Allowed Values |  Notes
 ------|------|-------------|----------------|--------
-`software_name` | string | Name of the decoding software | | e.g. 'radiosonde_auto_rx', 'rdzTTGOsonde', 'RS41Tracker'
-`software_version` | string | Version of the decoding software | | e.g. '1.4.0', 'devel20210728'
+`software_name` | string | Name of the decoding software | | e.g. 'horusdemodlib', 'Horus-GUI'
+`software_version` | string | Version of the decoding software | | e.g. '0.3.0'
 `uploader_callsign` | string | Callsign of the uploader | | Arbitrary string. Uploader position information and other metadata will be handled separately, but will need to match this callsign to enable calculation of listener statistics.
 `time_received` | string | The time the telemetry packet was received. UTC time in `YYYY-MM-DDTHH:MM:SS.SSSSSSZ` format.
 `payload_callsign`  | string | Callsign of the payload being launched
-`datetime` | string | Date/Time from the sonde's GPS, provided in `YYYY-MM-DDTHH:MM:SS.SSSSSSZ` format
+`datetime` | string | Date/Time from the sonde's GPS, provided in `YYYY-MM-DDTHH:MM:SS.SSSSSSZ` format | |Note - as many amateur payloads only send time, not date, the date must be added on by the listener. Refer [here] for an example function to do this.
 `lat` | float | Latitude (decimal degrees) |
 `lon` | float | Longitude (decimal degrees) |
 `alt` | float | Altitude (metres) | 
@@ -23,6 +23,7 @@ These fields should only be included in the uploaded JSON object if they are ava
 
 Field | Type | Description | Notes
 ------|------|-------------|------
+`frame` | int | Frame Number, ideally unique over the entire flight. | |
 `temp` | float | Measured Temperature (deg C)
 `humidity` | float | Measured Relative Humidity (%)
 `pressure` | float | Measured Pressure (hPa)
@@ -31,16 +32,17 @@ Field | Type | Description | Notes
 `heading` | float | Heading (degrees True) 
 `sats` | int | Number of SVs used in position solution 
 `batt` | float | Battery Voltage (volts)
-`frequency` | float | Transmit frequency of the radiosonde in MHz, as estimated by the receiver software (e.g. FSK frequency estimation).
-`tx_frequency` | float | Transmit frequency of the radiosonde in MHz, as determined by information provided in the radiosonde telemetry.
+`tx_frequency` | float | Transmit frequency of the radiosonde in MHz, as determined by information provided in the payload telemetry.
+`raw` | string | Raw payload packet, as a hexadecimal string.
 
 ### Optional Metadata Fields
 These fields provide additional information about how and where the radiosonde telemetry was received. 
 
 Field | Type | Description | Notes
 ------|------|-------------|------
-`frame` | int | Frame Number, ideally unique over the entire flight. | | The overflow point for the frame numbers varies between sonde types. If a radiosonde does not provide a unique enough frame number (e.g. M10, M20, DFM), then use the datetime value, converted to a unix timestamp.
 `snr` | float | Signal-to-Noise ratio of the received signal, in dB
+`frequency` | float | Transmit frequency of the radiosonde in MHz, as estimated by the receiver software (e.g. FSK frequency estimation).
 `rssi` | float | Received-Signal-Strength-Indication of the radiosonde signal, nominally in dBm
 `uploader_position` | list | Station position, as a list [lat, lon, alt]
 `uploader_antenna` | string | Station antenna information, free-text string.
+`uploader_radio` | string | Station radio information, free-text string.
