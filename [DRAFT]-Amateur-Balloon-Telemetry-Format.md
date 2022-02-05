@@ -33,7 +33,7 @@ Field | Type | Description | Notes
 `sats` | int | Number of SVs used in position solution 
 `batt` | float | Battery Voltage (volts)
 `tx_frequency` | float | Transmit frequency of the radiosonde in MHz, as determined by information provided in the payload telemetry.
-`raw` | string | Raw payload packet, as a hexadecimal string.
+`raw` | string | Raw payload packet, as ascii text starting with `$$` for RTTY packets, or hexadecimal for binary packets.
 
 ### Optional Metadata Fields
 These fields provide additional information about how and where the radiosonde telemetry was received. 
