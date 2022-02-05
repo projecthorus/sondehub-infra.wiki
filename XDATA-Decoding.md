@@ -69,7 +69,7 @@ Instrument ID | 0 | 2 | 05 | 5 | - | 5
 Instrument Number | 2 | 2 | 01 | 1 | - | 1
 Serial Number | 4 | 8 | G1234567 | - | - | G1234567
 Diagnostics Word | 12 | 4 | 0000 | - | Table A1 | Default value, no diagnostics bits active
-Software Version | 16 | 2 | 000A | 10 | *0.01 | 0.10
+Software Version | 16 | 4 | 000A | 10 | *0.01 | 0.10
 
 **Table A1**
 
