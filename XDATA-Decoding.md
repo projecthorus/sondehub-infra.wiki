@@ -2,7 +2,7 @@
 
 Manufacturer | Name | ID | Identify | Decode | Detected | Introduced
 -|-|-|-|-|-|-
-EnSci  | V7 | 0x01 | :heavy_check_mark: | :x: | :x: | 01/04/2009
+EnSci | [Ozonesonde](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#ensci-ozonesonde-notes) | 0x01 | :heavy_check_mark: | :heavy_check_mark: | :x: | 01/04/2009
 Vaisala | [OIF411](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#vaisala-oif411-notes) | 0x05 | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:
 EnSci | CFH | 0x08 | :heavy_check_mark: | :x: | :heavy_check_mark: | 01/04/2009
 NOAA | FPH | 0x10 | :heavy_check_mark: | :x:  | :heavy_check_mark: | 01/04/2009
@@ -19,6 +19,23 @@ GasLab | CICANUM | 0x41 | :heavy_check_mark: | :x: | :x: | 04/06/2018
 NOAA | POPS | 0x45 | :heavy_check_mark: | :x: | :x: | 30/08/2019
 
 This table is mainly sourced from the NOAA XDATA Instrument ID Allocation [table](https://gml.noaa.gov/aftp/user/jordan/XDATA%20Instrument%20ID%20Allocation.pdf).
+
+## EnSci Ozonesonde Notes
+
+The EnSci ECC Ozonesonde is available in three models which are compatible with all major radiosondes. The ECC Ozonesonde can calculate the amount of Ozone using an electrochemical concentration cell (ECC). The ECC Ozonesonde has a single data format with a length of 16 characters.
+
+### Ozonesonde Measurement XDATA Format
+
+Sample data: `01010349FDC54296` (16 characters)
+
+Field | Position | Length | Hexadecimal | Decimal | Conversion | Result
+:-:|:-:|:-:|:-:|:-:|:-:|:-:
+Instrument ID | 0 | 2 | 01 | 1 | - | 1
+Instrument Number | 2 | 2 | 01 | 1 | - | 1
+Cell Current | 4 | 4 | 0349 | 841 | *0.001 | 0.841 uA
+Pump Temperature | 8 | 4 | FDC5 (signed) | -571 | *0.01 | -5.71°C
+Pump Current | 12 | 2 | 42 | 66 | - | 66 mA
+Battery Voltage | 14 | 2 | 96 | 150 | *0.1 | 15.0 V
 
 ## Vaisala OIF411 Notes
 
