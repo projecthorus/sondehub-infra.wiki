@@ -37,6 +37,10 @@ Pump Temperature | 8 | 4 | FDC5 (signed) | -571 | *0.01 | -5.71°C
 Pump Current | 12 | 2 | 42 | 66 | - | 66 mA
 Battery Voltage | 14 | 2 | 96 | 150 | *0.1 | 15.0 V
 
+### Ozonesonde Ozone Partial Pressure Calculation
+
+We are using the [same](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#oif411-ozone-partial-pressure-calculation) calculations as the OIF411 for an approximate value.
+
 ## Vaisala OIF411 Notes
 
 The Vaisala OIF411 is an Ozone Interface Board that is used with the Science Pump Corporation ECC-6A or EN-SCI Z Ozone sensors. These two sensors are largely similar designs both using an electrochemical concentration cell (ECC) design to measure the amount of Ozone. The OIF411 has two data formats with lengths of 20 and 21 characters for measurements and diagnostics respectively.
