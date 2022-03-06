@@ -2,6 +2,7 @@ This documentation was generated from the swagger specification of the API using
 
 Try out the API [here](https://generator.swagger.io/?url=https://raw.githubusercontent.com/projecthorus/sondehub-infra/main/swagger.yaml). (Note - link currently broken, some change in swagger.io - paste `https://raw.githubusercontent.com/projecthorus/sondehub-infra/main/swagger.yaml` into the box at the top of the page.)
 
+The API base URL is: https://api.v2.sondehub.org/
 
 # SondeHub
 SondeHub v2 API
