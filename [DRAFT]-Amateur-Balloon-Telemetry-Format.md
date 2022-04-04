@@ -40,6 +40,7 @@ These fields provide additional information about how and where the radiosonde t
 
 Field | Type | Description | Notes
 ------|------|-------------|------
+`modulation` | str | Modulation of the signal, will be shown on the sidebar on the tracker. | Valid values: 'APRS', 'Horus Binary', 'RTTY', 'LoRa', 'WSPR'
 `snr` | float | Signal-to-Noise ratio of the received signal, in dB
 `frequency` | float | Transmit frequency of the radiosonde in MHz, as estimated by the receiver software (e.g. FSK frequency estimation).
 `rssi` | float | Received-Signal-Strength-Indication of the radiosonde signal, nominally in dBm
