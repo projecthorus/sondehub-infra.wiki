@@ -4,7 +4,8 @@ An APRS-IS gateway is monitoring for any position updates using the balloon pref
 The exact filters can be found here: https://github.com/projecthorus/sondehub-aprs-gateway/blob/main/sondehub_aprs_gw/__init__.py#L55
 If these need to be changed or updated contact us!
 
-The filters at time of writing are :
+The filters at time of writing are:
+* The 'Balloon' symbol is used (Primary Symbol table, 'O').
 * Not SondeMonitor 
 * Not anytone radios
 * Not APRSDroid
