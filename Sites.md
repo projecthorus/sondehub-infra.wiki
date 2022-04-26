@@ -20,7 +20,15 @@ jq -rc '.[] |
 ```
 ## in ElasticSearch
 ```
-DELETE sites
+POST sites/_delete_by_query
+{
+    "query" : { 
+        "match_all" : {}
+    }
+}
 PUT sites/_bulk
-{{ data from above jq}}
+{"index":{}}
+{"station":"01010","position":[]....}
+{"index":{}}
+{"station":"02000","position":[]....}
 ```
