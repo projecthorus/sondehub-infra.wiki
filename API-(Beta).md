@@ -3,7 +3,6 @@ This documentation was generated from the swagger specification of the API using
 Try out the API [here](https://generator.swagger.io/?url=https://raw.githubusercontent.com/projecthorus/sondehub-infra/main/swagger.yaml). (Note - link currently broken, some change in swagger.io - paste `https://raw.githubusercontent.com/projecthorus/sondehub-infra/main/swagger.yaml` into the box at the top of the page.)
 
 The API base URL is: https://api.v2.sondehub.org/
-
 # SondeHub
 SondeHub v2 API
 
@@ -38,6 +37,29 @@ Upload Radiosonde Telemetry to Sondehub amateur database.
 | ---- | ----------- |
 | 200 | Telemetry Saved into Database Successfuly |
 | 500 | Other Server error (including malformed data submissions) |
+
+#### GET
+##### Summary
+
+Request Amateur Radiosonde Telemetry Data
+
+##### Description
+
+Use this to get the current state of all the radiosondes then use the realtime API to access streaming data. Do not regularly poll this endpoint, it is rate limited.
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| duration | query | How far back in time to receive data from. A shorter time period will result is higher time resolution data. | No | string |
+| payload_callsign | query | Specific callsign to query (if wanted). Requests for data for a single sonde will return the highest time resolution data available. | No | string |
+| datetime | query | End time to query as an ISO-8601 time string. Defaults to now. Example: `2021-02-02T11:27:38.634Z` | No | dateTime |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Returns a dictionary keyed by serial number of a dictionary of times with SondeHub Telemetry values | [amateur_query_results_format](#amateur_query_results_format) |
 
 ### /sondes/telemetry
 
@@ -84,6 +106,28 @@ Use this to get the current state of all the radiosondes then use the realtime A
 | ---- | ----------- | ------ |
 | 200 | Returns a dictionary keyed by serial number of a dictionary of times with SondeHub Telemetry values | [sonde_query_results_format](#sonde_query_results_format) |
 
+### /amateur
+
+#### GET
+##### Summary
+
+Request latest amateur payload data indexed by serial number, with options for position/distance based-filtering.
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| lat | query | Latitude - if specified, lon and distance are required. Eg: -34.9285 | No | number |
+| lon | query | Longitude - if specified, lat and distance are required Eg:  138.6007 | No | number |
+| distance | query | Distance in meters - if specified, lat and lon are required | No | number |
+| last | query | How far back to search in seconds. Defaults to 24hrs | No | number |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Returns a dictionary keyed by serial number of a dictionary of times with SondeHub Telemetry values | [amateur_telm_results_format](#amateur_telm_results_format) |
+
 ### /sondes
 
 #### GET
@@ -104,7 +148,7 @@ Request latest sonde data indexed by serial number, with options for position/di
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | Returns a dictionary keyed by serial number of a dictionary of times with SondeHub Telemetry values | [sonde_query_results_format](#sonde_query_results_format) |
+| 200 | Returns a dictionary keyed by serial number of a dictionary of times with SondeHub Telemetry values | [sonde_telm_results_format](#sonde_telm_results_format) |
 
 ### /sonde/{serial}
 
@@ -128,6 +172,50 @@ Use this to request all available telemetry data for an individual radiosonde, s
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
 | 200 | Returns a time-sorted array of SondeHub Telemetry objects. If no data for the requested serial number is available, the array will be empty. | [ [telemetry_format](#telemetry_format) ] |
+
+### /amateur/listeners
+
+#### PUT
+##### Summary
+
+Allows a station to upload their station information to the SondeHub database, for display on the SondeHub Tracker map. This endpoint can also be used to upload chase-car positions by setting the "mobile" setting to True
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| body | body |  | Yes | [listener](#listener) |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Station Position successfully uploaded. |
+
+### /amateur/listeners/telemetry
+
+#### GET
+##### Summary
+
+Request Listener Telemetry Data
+
+##### Description
+
+Use this to get the current listener (chase car / station) telemetry
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| duration | query | How far back in time to receive data from. A shorter time period will result is higher time resolution data. | No | string |
+| uploader_callsign | query | Specific callsign number to query (if wanted). Requests for data for a single uploader will return the highest time resolution data available. | No | string |
+| datetime | query | End time to query as an ISO-8601 time string. Defaults to now. Example: `2021-02-02T11:27:38.634Z` | No | dateTime |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Returns a dictionary keyed by uploader_callsign of a dictionary of times with listener data. | [listener_results_format](#listener_results_format) |
 
 ### /listeners
 
@@ -171,7 +259,7 @@ Use this to get the current listener (chase car / station) telemetry
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | Returns a dictionary keyed by uploader_callsign of a dictionary of times with listener data. | [listener](#listener) |
+| 200 | Returns a dictionary keyed by uploader_callsign of a dictionary of times with listener data. | [listener_results_format](#listener_results_format) |
 
 ### /listeners/stats
 
@@ -378,6 +466,30 @@ Site
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
 | serial | object |  | No |
+
+#### sonde_telm_results_format
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| serial | [telemetry_format](#telemetry_format) |  | No |
+
+#### listener_results_format
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| serial | object |  | No |
+
+#### amateur_query_results_format
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| serial | object |  | No |
+
+#### amateur_telm_results_format
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| serial | [amateur_telemetry_format](#amateur_telemetry_format) |  | No |
 
 #### recovery_results_format
 
