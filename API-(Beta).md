@@ -61,6 +61,32 @@ Use this to get the current state of all the radiosondes then use the realtime A
 | ---- | ----------- | ------ |
 | 200 | Returns a dictionary keyed by serial number of a dictionary of times with SondeHub Telemetry values | [amateur_query_results_format](#amateur_query_results_format) |
 
+### /amateur/telemetry/{payload_callsign}
+
+#### GET
+##### Summary
+
+Request Amateur Radiosonde Telemetry Data
+
+##### Description
+
+Use this to get the current state of all the radiosondes then use the realtime API to access streaming data. Do not regularly poll this endpoint, it is rate limited.
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| last | query | How far back to search in seconds. Defaults to 24hrs | No | number |
+| datetime | query | End time to query as an ISO-8601 time string. Defaults to now. Example: `2021-02-02T11:27:38.634Z` | No | dateTime |
+| payload_callsign | path | Specific callsign to query (if wanted). Requests for data for a single sonde will return the highest time resolution data available. | Yes | string |
+| format | query | If set to csv will provide a CSV of the results rather than JSON | No | string (string) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Returns a list of all data received | [amateur_query_full_results_format](#amateur_query_full_results_format) |
+
 ### /sondes/telemetry
 
 #### PUT
@@ -478,6 +504,12 @@ Site
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
 | serial | object |  | No |
+
+#### amateur_query_full_results_format
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| amateur_query_full_results_format | array |  |  |
 
 #### amateur_query_results_format
 
