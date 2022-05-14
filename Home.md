@@ -64,5 +64,4 @@ The big ElasticSearch cluster that drives Sondehub is certainly not free to oper
 * [Mark Jessop](https://github.com/darksidelemm) - vk5qi@rfhead.net
 * [Michaela Wheeler](https://github.com/TheSkorm) - radiosonde@michaela.lgbt
 
-You can often find us in the #highaltitude IRC Channel on
-[Freenode](https://webchat.freenode.net/).
+You can often find us in the #highaltitude IRC Channel on Libera Chat.
