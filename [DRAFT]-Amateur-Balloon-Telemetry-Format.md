@@ -12,7 +12,7 @@ Field | Type | Description | Allowed Values |  Notes
 `uploader_callsign` | string | Callsign of the uploader | | Arbitrary string. Uploader position information and other metadata will be handled separately, but will need to match this callsign to enable calculation of listener statistics.
 `time_received` | string | The time the telemetry packet was received. UTC time in `YYYY-MM-DDTHH:MM:SS.SSSSSSZ` format.
 `payload_callsign`  | string | Callsign of the payload being launched
-`datetime` | string | Date/Time from the sonde's GPS, provided in `YYYY-MM-DDTHH:MM:SS.SSSSSSZ` format | |Note - as many amateur payloads only send time, not date, the date must be added on by the listener. Refer [here] for an example function to do this.
+`datetime` | string | Date/Time from the sonde's GPS, provided in `YYYY-MM-DDTHH:MM:SS.SSSSSSZ` format | |Note - as many amateur payloads only send time, not date, the date must be added on by the listener. Refer [here](https://github.com/projecthorus/horusdemodlib/blob/master/horusdemodlib/delegates.py#L241) for an example function to do this.
 `lat` | float | Latitude (decimal degrees) |
 `lon` | float | Longitude (decimal degrees) |
 `alt` | float | Altitude (metres) | 
