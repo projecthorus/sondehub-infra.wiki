@@ -38,6 +38,8 @@ Field | Type | Description | Notes
 `xdata` | string | Auxiliary Data (e.g Ozone data) as a hexadecimal string. Chained XDATA messages must be delimited by a `#` character. e.g. `0501036302BB18B08100#8002629471A00012FD6C0A66`
 `frequency` | float | Transmit frequency of the radiosonde in MHz, as estimated by the receiver software (e.g. FSK frequency estimation).
 `tx_frequency` | float | Transmit frequency of the radiosonde in MHz, as determined by information provided in the radiosonde telemetry.
+`ref_position` | str | Information on the position (mainly altitude) reference used. GPS = Height above WGS84 Ellipsoid, MSL = Height above Mean Sea Level (usually based on the EGM94 geoid).
+`ref_datetime` | str | Information on the time reference used. Valid options: GPS (e.g. no leap-second correction), UTC
 
 ### Optional Metadata Fields
 These fields provide additional information about how and where the radiosonde telemetry was received.
