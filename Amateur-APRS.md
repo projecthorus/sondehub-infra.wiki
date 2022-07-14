@@ -13,4 +13,4 @@ The filters at time of writing are:
 * Does not contain SondeID in comment
 * Does not contain Ozonesonde in comment
 * Does not contain Recupero Radiosonde in comment
-* Is not a MIC-E encoded report
+* Does not have a callsign starting with 'WIDE'
