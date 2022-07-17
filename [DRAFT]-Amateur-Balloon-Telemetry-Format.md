@@ -19,7 +19,7 @@ Field | Type | Description | Allowed Values |  Notes
 `upload_time` | string | Time when packet was sent to the SondeHub server `YYYY-MM-DDTHH:MM:SS.SSSSSSZ` format |
 
 ### Optional Telemetry Fields
-These fields should only be included in the uploaded JSON object if they are available, and considered to be reliable. Additional fields will be accepted however they may not be able to be queries from certain APIs.
+These fields should only be included in the uploaded JSON object if they are available, and considered to be reliable. Additional fields will be accepted however they may not be able to be queried from certain APIs.
 
 Field | Type | Description | Notes
 ------|------|-------------|------
