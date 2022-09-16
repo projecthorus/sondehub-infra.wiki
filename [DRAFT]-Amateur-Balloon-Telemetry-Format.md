@@ -40,7 +40,9 @@ These fields provide additional information about how and where the radiosonde t
 
 Field | Type | Description | Notes
 ------|------|-------------|------
-`modulation` | str | Modulation of the signal, will be shown on the sidebar on the tracker. | Valid values: 'APRS', 'Horus Binary', 'RTTY', 'LoRa', 'WSPR'
+`modulation` | str | Modulation of the signal, will be shown on the sidebar on the tracker. | Example values: 'APRS', 'Horus Binary', 'RTTY', 'LoRa', 'WSPR'
+`modulation_detail` | str | Further modulation-specific details, arbitrary text. | Examples for RTTY: 7N1, 7N2, 8N1, for LoRa: 125 kHz BW, SF8
+`baud_rate` | int | Baud rate of the modulation, not applicable to all modes. Rounded to the nearest Hz. | Examples: 50, 100
 `snr` | float | Signal-to-Noise ratio of the received signal, in dB
 `frequency` | float | Transmit frequency of the radiosonde in MHz, as estimated by the receiver software (e.g. FSK frequency estimation).
 `rssi` | float | Received-Signal-Strength-Indication of the radiosonde signal, nominally in dBm
