@@ -16,7 +16,6 @@ Field | Type | Description | Allowed Values |  Notes
 `lat` | float | Latitude (decimal degrees) |
 `lon` | float | Longitude (decimal degrees) |
 `alt` | float | Altitude (metres) | 
-`upload_time` | string | Time when packet was sent to the SondeHub server `YYYY-MM-DDTHH:MM:SS.SSSSSSZ` format |
 
 ### Optional Telemetry Fields
 These fields should only be included in the uploaded JSON object if they are available, and considered to be reliable. Additional fields will be accepted however they may not be able to be queried from certain APIs.
