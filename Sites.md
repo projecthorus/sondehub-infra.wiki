@@ -57,7 +57,11 @@ The OpenSearch Dashboard (https://github.com/projecthorus/sondehub-infra/wiki/El
 
 Open the Discover page and select the sites dataset, also open the Dev Tools page.
 
-For the site that needs updating find it's entry on the Discover page by creating a filter on the station ID. Then copy the `_id` for it.
+![image](https://user-images.githubusercontent.com/22492406/206890165-b8178aa2-223d-4f32-9ad2-608af013f086.png)
+
+For the site that needs updating find its entry on the Discover page by creating a filter on the station ID. Then copy the `_id` for it.
+
+![image](https://user-images.githubusercontent.com/22492406/206890187-2372c398-f8b6-46a5-a79c-344b430543fb.png)
 
 To upload a new entry to dataset the following command is used in Dev Tools:
 ```
