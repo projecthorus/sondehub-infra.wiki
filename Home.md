@@ -42,9 +42,9 @@ Manufacturer | Model | [Radiosonde Auto RX](https://github.com/projecthorus/radi
 -|-|-|-|-|-
 Vaisala | RS92-SGP/NGP | :heavy_check_mark: | :heavy_check_mark: | :x: | :x:
 Vaisala | RS41-SG/SGP/SGM | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:
-Graw | DFM06/09/17 | :heavy_check_mark: | :heavy_check_mark: | :x: | :x:
-Meteomodem | M10 | :heavy_check_mark: | :heavy_check_mark: | :x: | :x:
-Meteomodem | M20 | :heavy_check_mark: | :heavy_check_mark: | :x: | :x:
+Graw | DFM06/09/17 | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :x:
+Meteomodem | M10 | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :x:
+Meteomodem | M20 | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :x:
 Intermet Systems | iMet-1 | :heavy_check_mark: | :x: | :x: | :x:
 Intermet Systems | iMet-4 | :heavy_check_mark: | :x: | :x: | :x:
 Intermet Systems | iMet-54 | :heavy_check_mark: | :x: | :x: | :x:
