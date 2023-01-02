@@ -14,6 +14,7 @@ You can find the SondeHub infrastructure dashboard [here](https://cloudwatch.ama
 ![total](https://img.shields.io/badge/dynamic/json?label=Total&query=totals.unique_callsigns&suffix=%20Stations&url=https%3A%2F%2Fapi.v2.sondehub.org%2Flisteners%2Fstats&style=for-the-badge)
 [![radiosonde_auto_rx](https://img.shields.io/badge/dynamic/json?label=radiosonde_auto_rx&query=radiosonde_auto_rx.unique_callsigns&suffix=%20Stations&url=https%3A%2F%2Fapi.v2.sondehub.org%2Flisteners%2Fstats&style=for-the-badge)](https://github.com/projecthorus/radiosonde_auto_rx)
 [![rdzTTGOsonde](https://img.shields.io/badge/dynamic/json?label=rdzTTGOsonde&query=rdzTTGOsonde.unique_callsigns&suffix=%20Stations&url=https%3A%2F%2Fapi.v2.sondehub.org%2Flisteners%2Fstats&style=for-the-badge)](https://github.com/dl9rdz/rdz_ttgo_sonde)
+[![RS41Tracker](https://img.shields.io/badge/dynamic/json?label=RS41Tracker&query=RS41Tracker.unique_callsigns&suffix=%20Stations&url=https%3A%2F%2Fapi.v2.sondehub.org%2Flisteners%2Fstats&style=for-the-badge)](http://escursioni.altervista.org/Radiosonde/)
 [![SondeMonitor](https://img.shields.io/badge/dynamic/json?label=SondeMonitor&query=SondeMonitor.unique_callsigns&suffix=%20Stations&url=https%3A%2F%2Fapi.v2.sondehub.org%2Flisteners%2Fstats&style=for-the-badge)](https://www.coaa.co.uk/sondemonitor.htm)
 
 **Recoveries:**
@@ -37,26 +38,28 @@ As of September 15 2022:
 
 ### SondeHub Uploading Support
 
-Manufacturer | Model | [Radiosonde Auto RX](https://github.com/projecthorus/radiosonde_auto_rx)* | [RDZ TTGO](https://github.com/dl9rdz/rdz_ttgo_sonde)** | [SondeMonitor](https://www.coaa.co.uk/sondemonitor.htm)***
--|-|-|-|-
-Vaisala | RS92-SGP/NGP | :heavy_check_mark: | :heavy_check_mark: | :x:
-Vaisala | RS41-SG/SGP/SGM | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:
-Graw | DFM06/09/17 | :heavy_check_mark: | :heavy_check_mark: | :x:
-Meteomodem | M10 | :heavy_check_mark: | :heavy_check_mark: | :x:
-Meteomodem | M20 | :heavy_check_mark: | :heavy_check_mark: | :x:
-Intermet Systems | iMet-1 | :heavy_check_mark: | :x: | :x:
-Intermet Systems | iMet-4 | :heavy_check_mark: | :x: | :x:
-Intermet Systems | iMet-54 | :heavy_check_mark: | :x: | :x:
-Lockheed Martin | LMS6-400/1680 | :heavy_check_mark: | :x: | :x:
-Meisei | iMS-100 | :heavy_check_mark: | :x: | :x:
-Meteo-Radiy | MRZ (400 MHz) | :heavy_check_mark: | :heavy_check_mark: | :x:
-Meteosis | MTS01 | :heavy_check_mark: | :x: | :x:
+Manufacturer | Model | [Radiosonde Auto RX](https://github.com/projecthorus/radiosonde_auto_rx)* | [RDZ TTGO](https://github.com/dl9rdz/rdz_ttgo_sonde)** | [SondeMonitor](https://www.coaa.co.uk/sondemonitor.htm)*** | [RS41Tracker](http://escursioni.altervista.org/Radiosonde/)****
+-|-|-|-|-|-
+Vaisala | RS92-SGP/NGP | :heavy_check_mark: | :heavy_check_mark: | :x: | :x:
+Vaisala | RS41-SG/SGP/SGM | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:
+Graw | DFM06/09/17 | :heavy_check_mark: | :heavy_check_mark: | :x: | :x:
+Meteomodem | M10 | :heavy_check_mark: | :heavy_check_mark: | :x: | :x:
+Meteomodem | M20 | :heavy_check_mark: | :heavy_check_mark: | :x: | :x:
+Intermet Systems | iMet-1 | :heavy_check_mark: | :x: | :x: | :x:
+Intermet Systems | iMet-4 | :heavy_check_mark: | :x: | :x: | :x:
+Intermet Systems | iMet-54 | :heavy_check_mark: | :x: | :x: | :x:
+Lockheed Martin | LMS6-400/1680 | :heavy_check_mark: | :x: | :x: | :x:
+Meisei | iMS-100 | :heavy_check_mark: | :x: | :x: | :x:
+Meteo-Radiy | MRZ (400 MHz) | :heavy_check_mark: | :heavy_check_mark: | :x: | :x:
+Meteosis | MTS01 | :heavy_check_mark: | :x: | :x: | :x:
 
 \* Limited weather support see [Radiosonde Auto RX Support Matrix](https://github.com/projecthorus/radiosonde_auto_rx/wiki#radiosonde-support-matrix)
 
 \** Limited weather support see [RDZ TTGO Radiosonde Support Matrix](https://github.com/dl9rdz/rdz_ttgo_sonde#radiosonde-support-matrix)
 
 \*** Not all Sonde types uploaded currently, limited weather support see [SondeMonitor](https://www.coaa.co.uk/sondemonitor.htm)
+
+\**** Limited weather support see [RS41Tracker Changelog](http://escursioni.altervista.org/Radiosonde/dl.php?name=ChangeLog.txt)
 
 ## Supporting Us
 The big ElasticSearch cluster that drives Sondehub is certainly not free to operate! You can help support us with a small monthly donation via Patreon: https://www.patreon.com/sondehub
