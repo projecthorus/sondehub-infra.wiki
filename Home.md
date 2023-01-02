@@ -57,7 +57,7 @@ Meteosis | MTS01 | :heavy_check_mark: | :x: | :x: | :x:
 
 \** Limited weather support see [RDZ TTGO Radiosonde Support Matrix](https://github.com/dl9rdz/rdz_ttgo_sonde#radiosonde-support-matrix)
 
-\*** Not all Sonde types uploaded currently, limited weather support see [SondeMonitor](https://www.coaa.co.uk/sondemonitor.htm)
+\*** Limited weather support see [SondeMonitor](https://www.coaa.co.uk/sondemonitor.htm)
 
 \**** Limited weather support see [RS41Tracker Changelog](http://escursioni.altervista.org/Radiosonde/dl.php?name=ChangeLog.txt)
 
