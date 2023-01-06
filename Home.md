@@ -26,7 +26,7 @@ You can find the SondeHub infrastructure dashboard [here](https://cloudwatch.ama
 
 As of January 6 2023:
 
-* ~410 individual radiosondes observed per day.
+* ~520 individual radiosondes observed per day.
 * 344,000 individual radiosondes observed.
 * 9.4 million telemetry frames uploaded per day.
 * 350/787 launch sites covered.
