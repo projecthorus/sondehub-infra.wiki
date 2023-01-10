@@ -13,18 +13,18 @@ Data transfer costs SondeHub. Rather than having each client connect to SondeHub
 ## Batch topics
 Prefer using these where possible
 
-**batch** Batch arrays of sonde telm data (preferred when trying to get all sonde data)
-**batch-listener** Batch arrays of sonde receiving station data
-**batch-amateur-listener**  Batch arrays of amateur listener data
-**batch-amateur** Batch arrays of amateur telm
+* **batch** Batch arrays of sonde telm data (preferred when trying to get all sonde data)
+* **batch-listener** Batch arrays of sonde receiving station data
+* **batch-amateur-listener**  Batch arrays of amateur listener data
+* **batch-amateur** Batch arrays of amateur telm
 
 ## Specific topics
 
-**sondes/#** All sondes
-**sondes/{serial}** a specific sonde
-**listener/#** All stations
-**listener/{station name}** a specific station
-**amateur/#** All amateur payloads
-**amateur/{callsign}** a specific amateur payload
-**amateur-listener/#** All amateur stations
-**amateur-listener/{station name}** a specific station
+* **sondes/#** All sondes
+* **sondes/{serial}** a specific sonde
+* **listener/#** All stations
+* **listener/{station name}** a specific station
+* **amateur/#** All amateur payloads
+* **amateur/{callsign}** a specific amateur payload
+* **amateur-listener/#** All amateur stations
+* **amateur-listener/{station name}** a specific station
