@@ -38,7 +38,7 @@ As of January 6 2023:
 
 ### SondeHub Uploading Support
 
-Manufacturer | Model | [Radiosonde Auto RX](https://github.com/projecthorus/radiosonde_auto_rx)* | [RDZ TTGO](https://github.com/dl9rdz/rdz_ttgo_sonde)** | [SondeMonitor](https://www.coaa.co.uk/sondemonitor.htm)*** | [RS41Tracker](http://escursioni.altervista.org/Radiosonde/)****
+Manufacturer | Model | [Radiosonde Auto RX](https://github.com/projecthorus/radiosonde_auto_rx)* | [RDZ TTGO](https://github.com/dl9rdz/rdz_ttgo_sonde)* | [SondeMonitor](https://www.coaa.co.uk/sondemonitor.htm)* | [RS41Tracker](http://escursioni.altervista.org/Radiosonde/)*
 -|-|-|-|-|-
 Vaisala | RS92-SGP/NGP | :heavy_check_mark: | :heavy_check_mark: | :x: | :x:
 Vaisala | RS41-SG/SGP/SGM | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:
@@ -55,11 +55,11 @@ Meteosis | MTS01 | :heavy_check_mark: | :x: | :x: | :x:
 
 \* Limited weather support see [Radiosonde Auto RX Support Matrix](https://github.com/projecthorus/radiosonde_auto_rx/wiki#radiosonde-support-matrix)
 
-\** Limited weather support see [RDZ TTGO Radiosonde Support Matrix](https://github.com/dl9rdz/rdz_ttgo_sonde#radiosonde-support-matrix)
+\* Limited weather support see [RDZ TTGO Radiosonde Support Matrix](https://github.com/dl9rdz/rdz_ttgo_sonde#radiosonde-support-matrix)
 
-\*** Limited weather support see [SondeMonitor](https://www.coaa.co.uk/sondemonitor.htm)
+\* Limited weather support see [SondeMonitor](https://www.coaa.co.uk/sondemonitor.htm)
 
-\**** Limited weather support see [RS41Tracker Changelog](http://escursioni.altervista.org/Radiosonde/dl.php?name=ChangeLog.txt)
+\* Limited weather support see [RS41Tracker Changelog](http://escursioni.altervista.org/Radiosonde/dl.php?name=ChangeLog.txt)
 
 ## Supporting Us
 The big ElasticSearch cluster that drives Sondehub is certainly not free to operate! You can help support us with a small monthly donation via Patreon: https://www.patreon.com/sondehub
