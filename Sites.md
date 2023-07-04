@@ -63,7 +63,10 @@ For the site that needs updating find its entry on the Discover page by creating
 
 ![image](https://user-images.githubusercontent.com/22492406/206890187-2372c398-f8b6-46a5-a79c-344b430543fb.png)
 
-To upload a new entry to dataset the following command is used in Dev Tools:
+To upload a new entry to dataset the following command is used in Dev Tools
+
+https://es.v2.sondehub.org/_dashboards/app/dev_tools#/console
+
 ```
 POST sites/_doc
 {
