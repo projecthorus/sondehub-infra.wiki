@@ -94,6 +94,15 @@ Then the upload can be verified by refreshing the Discover page and checking tha
 DELETE sites/_doc/T9lAXoMBCj_oAeeec47q
 ```
 
+### Radiosonde Frequencies
+Radiosonde frequencies can be included in the rs_types entry as follows:
+```
+    "rs_types": [
+      ["54", "403.610"]
+    ],
+```
+
+
 ### New Sites
 For new sites the deletion process can be skipped but the entry must have a unique station id if it doesn't have a WMO code.
 
