@@ -27,7 +27,8 @@ Field | Type | Description | Notes
 `humidity` | float | Measured Relative Humidity (%)
 `pressure` | float | Measured Pressure (hPa)
 `vel_h` | float | Horizontal Velocity (m/s)
-`vel_v` | float | Vertical Velocity (m/s)
+`speed` | float | Horizontal Velocity (kph)
+`ascent_rate` OR `vel_v` | float | Vertical Velocity (m/s) (The Horus binary decoders use the field name 'ascent_rate')
 `heading` | float | Heading (degrees True) 
 `sats` | int | Number of SVs used in position solution 
 `batt` | float | Battery Voltage (volts)
