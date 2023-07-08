@@ -23,11 +23,12 @@ These fields should only be included in the uploaded JSON object if they are ava
 Field | Type | Description | Notes
 ------|------|-------------|------
 `frame` | int | Frame Number, ideally unique over the entire flight. | |
-`temp` | float | Measured Temperature (deg C)
-`humidity` | float | Measured Relative Humidity (%)
-`pressure` | float | Measured Pressure (hPa)
-`vel_h` | float | Horizontal Velocity (m/s)
-`speed` | float | Horizontal Velocity (kph)
+`temp` | float | Measured Temperature (deg C, generally assumed to be an internal temperature sensor)
+`ext_temperature` | float | External Temperature (deg C)
+`ext_humidity` | float | Measured Relative Humidity (%)
+`ext_pressure` | float | Measured Pressure (hPa)
+`vel_h` | float | Horizontal Velocity (assumed to be in m/s)
+`speed` | float | Horizontal Velocity (assumed to be in kph) (apologies for the two entries here...)
 `ascent_rate` OR `vel_v` | float | Vertical Velocity (m/s) (The Horus binary decoders use the field name 'ascent_rate')
 `heading` | float | Heading (degrees True) 
 `sats` | int | Number of SVs used in position solution 
@@ -36,16 +37,15 @@ Field | Type | Description | Notes
 `raw` | string | Raw payload packet, as ascii text starting with `$$` for RTTY packets, or hexadecimal for binary packets.
 
 ### Optional Metadata Fields
-These fields provide additional information about how and where the radiosonde telemetry was received. 
+These fields provide additional information about how and where the payload telemetry was received. These are all optional, though we recommend sending `modulation` and `frequency` to inform other tracker users where and how the payload is transmitting.
 
 Field | Type | Description | Notes
 ------|------|-------------|------
 `modulation` | str | Modulation of the signal, will be shown on the sidebar on the tracker. | Example values: 'APRS', 'Horus Binary', 'RTTY', 'LoRa', 'WSPR'
-`modulation_detail` | str | Further modulation-specific details, arbitrary text. | Examples for RTTY: 7N1, 7N2, 8N1, for LoRa: 125 kHz BW, SF8
 `baud_rate` | int | Baud rate of the modulation, not applicable to all modes. Rounded to the nearest Hz. | Examples: 50, 100
 `snr` | float | Signal-to-Noise ratio of the received signal, in dB
 `frequency` | float | Transmit frequency of the radiosonde in MHz, as estimated by the receiver software (e.g. FSK frequency estimation).
-`rssi` | float | Received-Signal-Strength-Indication of the radiosonde signal, nominally in dBm
+`rssi` | float | Received-Signal-Strength-Indication of the payload signal, nominally in dBm
 `uploader_position` | list | Station position, as a list [lat, lon, alt]
 `uploader_antenna` | string | Station antenna information, free-text string.
 `uploader_radio` | string | Station radio information, free-text string.
