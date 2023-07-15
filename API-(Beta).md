@@ -2,7 +2,6 @@ This documentation was generated from the swagger specification of the API using
 
 Try out the API [here](https://generator.swagger.io/?url=https://raw.githubusercontent.com/projecthorus/sondehub-infra/main/swagger.yaml). (Note - link currently broken, some change in swagger.io - paste `https://raw.githubusercontent.com/projecthorus/sondehub-infra/main/swagger.yaml` into the box at the top of the page.)
 
-The API base URL is: https://api.v2.sondehub.org/
 # SondeHub
 SondeHub v2 API
 
@@ -79,7 +78,7 @@ Use this to get the current state of all the radiosondes then use the realtime A
 | last | query | How far back to search in seconds. Defaults to 24hrs | No | number |
 | datetime | query | End time to query as an ISO-8601 time string. Defaults to now. Example: `2021-02-02T11:27:38.634Z` | No | dateTime |
 | payload_callsign | path | Specific callsign to query (if wanted). Requests for data for a single sonde will return the highest time resolution data available. | Yes | string |
-| format | query | If set to csv will provide a CSV of the results rather than JSON | No | string (string) |
+| format | query | Valid options are csv, kml or json | No | string (string) |
 
 ##### Responses
 
@@ -169,6 +168,26 @@ Request latest sonde data indexed by serial number, with options for position/di
 | lon | query | Longitude - if specified, lat and distance are required Eg:  138.6007 | No | number |
 | distance | query | Distance in meters - if specified, lat and lon are required | No | number |
 | last | query | How far back to search in seconds. Defaults to 24hrs | No | number |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Returns a dictionary keyed by serial number of a dictionary of times with SondeHub Telemetry values | [sonde_telm_results_format](#sonde_telm_results_format) |
+
+### /sondes/site/{site}
+
+#### GET
+##### Summary
+
+Request latest sonde data indexed by serial number based on site ID
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| last | query | How far back to search in seconds. Defaults to 24hrs. Limited to 7 days | No | number |
+| site | path | Site number of the radiosonde to request data for (see /sites endpoint) | Yes | string |
 
 ##### Responses
 
@@ -540,8 +559,8 @@ SondeHub telemetry format
 | software_version | string | Version of the decoding software e.g. '1.4.0', '20210115'  | Yes |
 | uploader_callsign | string | Callsign of the uploader Arbitrary string. Uploader position information and other metadata will be handled separately, but will need to match this callsign to enable calculation of listener statistics.  | Yes |
 | time_received | dateTime | The time the telemetry packet was received. UTC time in YYYY-MM-DDTHH:MM:SS.SSSSSSZ format.  | Yes |
-| manufacturer | string | Radiosonde Manufacturer, as determined from the transmit modulation and high-level packet format.<br>_Enum:_ `"Vaisala"`, `"Graw"`, `"Meteomodem"`, `"Intermet Systems"`, `"Lockheed Martin"`, `"Meteo-Radiy"` | Yes |
-| type | string | The high-level radiosonde model, as can be determined just from the transmit modulation and high-level packet format.<br>_Enum:_ `"RS41"`, `"DFM"`, `"M10"`, `"M20"`, `"iMet-4"`, `"iMet-54"`, `"LMS6-400"`, `"LMS6-1680"`, `"MRZ"` | Yes |
+| manufacturer | string | Radiosonde Manufacturer, as determined from the transmit modulation and high-level packet format.<br>_Enum:_ `"Vaisala"`, `"Graw"`, `"Meteomodem"`, `"Intermet Systems"`, `"Lockheed Martin"`, `"Meteo-Radiy"`, `"Meteosis"`, `"Meisei"` | Yes |
+| type | string | The high-level radiosonde model, as can be determined just from the transmit modulation and high-level packet format.<br>_Enum:_ `"RS41"`, `"DFM"`, `"M10"`, `"M20"`, `"iMet-4"`, `"iMet-50"`, `"iMet-54"`, `"LMS6-400"`, `"LMS6-1680"`, `"MRZ"`, `"MTS01"`, `"iMS-100"`, `"RS-11G"` | Yes |
 | serial | string | Radiosonde Serial Number. Where possible this should be in the format which matches the sticker/label on the radiosonde itself iMet-1/iMet-4 sondes do not provide a serial number, and so auto_rx [generates](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Model-Specific-Notes#intermet-imet-1--imet-4) a serial number based on launch time and transmit frequency. DFM sondes do not regularly transmit their serial number, and so data from these sondes should not be uploaded before the serial number is known.  | Yes |
 | frame | number (integer) | Frame Number, ideally unique over the entire flight. Should be taken from the telemetry. For some radiosondes (DFM, M10, M20), the datetime (converted to a unix time) is used instead of the provided frame number.  | Yes |
 | datetime | dateTime | Date/Time from the sonde's GPS, provided in YYYY-MM-DDTHH:MM:SS.SSSSSSZ format Some sondes (e.g. iMet, LMS6) do not provide the date portion of the timestamp. In this situation, the date portion should be added on by the receiver. An example of how to handle this problem is [available here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/autorx/sonde_specific.py#L13).  | Yes |
