@@ -59,6 +59,9 @@ Meteosis | MTS01 | :heavy_check_mark: | :x: | :x: | :x: | :x:
 The big ElasticSearch cluster that drives Sondehub is certainly not free to operate! You can help support us with a small monthly donation via Patreon: https://www.patreon.com/sondehub
 
 ## Contacts
+For SondeHub questions and other support, please email us at: support@sondehub.org
+
+You can also contact us directly at:
 * [Mark Jessop](https://github.com/darksidelemm) - vk5qi@rfhead.net
 * [Michaela Wheeler](https://github.com/TheSkorm) - radiosonde@michaela.lgbt
 
