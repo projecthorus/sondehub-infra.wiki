@@ -612,6 +612,9 @@ SondeHub amateur balloon telemetry format
 | rssi | float | Received-Signal-Strength-Indication of the radiosonde signal, nominally in dBm | No |
 | uploader_position | [ double ] | Station position, as a list [lat, lon, alt]. | No |
 | uploader_antenna | string | Station antenna/receiver information, free-text string. | No |
+| telemetry_hidden | boolean | This field is usually set by the server and usually does not need to be set when uploading. This controls if the data should be shown in default dashboards and the website. | No |
+| historical | boolean | Set this to true if uploading data in the past | No |
+| upload_time | date-time | Set by the server to indicate the servers received time. Not not set this when uploading. | Yes |
 
 #### listener_stats
 
