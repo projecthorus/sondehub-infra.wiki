@@ -18,6 +18,14 @@ Prefer using these where possible
 * **batch-amateur-listener**  Batch arrays of amateur listener data
 * **batch-amateur** Batch arrays of amateur telm
 
+## Slow/new feeds
+These feeds provide newly seen sondes/balloons and listeners. They should be a slower feed rate than the ones below. They guarantee one or more delivery of the first packet seen by a payload. Deduplication is required on the client side.
+
+* **sondes-new/#**
+* **listener-new/#**
+* **amateur-new/#**
+* **amateur-listener-new/#**
+
 ## Specific topics
 
 * **sondes/#** All sondes
