@@ -159,6 +159,7 @@ For non-WMO sites we work backwards from 0. Current list is:
 -55: CNRS-LPC2E Orleans(France)
 -57: Table Mountain Facility - Jet Propulsion Lab (United States)
 -58: Scripps Institute, La Jolla (United States)
+-59: "Aeródrome Virgen de La Estrella/ ICAO LEVE/ Spain (Spain)"
 -6: Zahorie (Slovakia)
 -9: Alcantara Launch Center (Brazil)
 ```
