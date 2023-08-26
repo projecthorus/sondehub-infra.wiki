@@ -32,8 +32,7 @@ The SondeHub Helium API expects the following structure to be submitted as a POS
 }
 ```
 
-We use the `name` field as the payload callsign shown on the tracker, so ensure you set this appropriately! 
-We also use the `reported_at` time as the date/time for the uploaded packet.
+We use the `name` field as the payload callsign shown on the tracker, so ensure you set this appropriately! We also use the `reported_at` time as the date/time for the uploaded packet.
 
 The decoded payload telemetry fields *must* include:
 * `latitude` - as Decimal Degrees
@@ -53,6 +52,7 @@ From the per-hotspot data, we extract and use:
 * `spreading` - Displayed on the tracker as `Helium (spreading)`
 * `snr`, `rssi`, `frequency` - For additional metadata
 
+All other data sent to the API is discarded (e.g. account balance information, downlink URL).
 
 ## Adding the SondeHub API 
 Refer to the [Helium HTTP Integration](https://docs.helium.com/console/integrations/http/) guide on how to add a HTTP integration for your tracker. You must set the endpoint type to `POST`, and the endpoint URL to `https://api.v2.sondehub.org/helium`
