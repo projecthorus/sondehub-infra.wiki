@@ -1,4 +1,5 @@
-SondeHub runs an API suitable for directing traffic from [Helium Network](https://www.helium.com/) trackers to, using the [Helium HTTP integration](https://docs.helium.com/console/integrations/http/). This is a POST API, at `https://api.v2.sondehub.org/helium`.
+As of August 2023, SondeHub runs an API suitable for directing traffic from [Helium Network](https://www.helium.com/) trackers to, using the [Helium HTTP integration](https://docs.helium.com/console/integrations/http/). 
+Users with Helium trackers on their balloon flights can configure their Helium network account to send received ('uplinked') telemetry directly to a SondeHub API which will result in the payload position being displayed on the SondeHub-Amateur tracker.
 
 
 ## Setting up a Helium Tracker
