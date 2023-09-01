@@ -2,6 +2,18 @@ This documentation was generated from the swagger specification of the API using
 
 Try out the API [here](https://generator.swagger.io/?url=https://raw.githubusercontent.com/projecthorus/sondehub-infra/main/swagger.yaml). (Note - link currently broken, some change in swagger.io - paste `https://raw.githubusercontent.com/projecthorus/sondehub-infra/main/swagger.yaml` into the box at the top of the page.)
 
+## Notes on API Response Codes
+The following response codes can be expected from our APIs:
+
+Code | Description | Client should retry
+-----|-------------|--------------------
+200| Data submitted OK | No
+20x| Data submitted, but with some issues. Refer response for details. | No
+400| Submitted data contained errors. Refer response for details. | No
+50x | Server busy | Yes, up to 5 times.
+
+All responses contain text which describes any errors that have occurred when processing submitted data. If you receive anything other than a 200 or 50x response, this response text should be displayed to your users to assist in diagnosing what the issues may be.
+
 # SondeHub
 SondeHub v2 API
 
