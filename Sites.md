@@ -161,6 +161,8 @@ For non-WMO sites we work backwards from 0. Current list is:
 -58: Scripps Institute, La Jolla (United States)
 -59: "Aeródrome Virgen de La Estrella/ ICAO LEVE/ Spain (Spain)"
 -60: Plymouth Municipal Airport (Plymouth State University Launches)
+-61: White Sands Missile Range (United States)
+-62: White Sands Missile Range Stallion Airfield (United States)
 -6: Zahorie (Slovakia)
 -9: Alcantara Launch Center (Brazil)
 ```
