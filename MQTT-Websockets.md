@@ -36,3 +36,10 @@ These feeds provide newly seen sondes/balloons and listeners. They should be a s
 * **amateur/{callsign}** a specific amateur payload
 * **amateur-listener/#** All amateur stations
 * **amateur-listener/{station name}** a specific station
+
+## Prediction topics
+* **prediction/{serial}** a specific sondes predictions (preferred)
+* **reverse-prediction/{serial}** a specific sondes predictions (preferred)
+* **predictions/#** all predictions - try to avoid
+* ** reverse-predictions/#** all reverse predictions
+
