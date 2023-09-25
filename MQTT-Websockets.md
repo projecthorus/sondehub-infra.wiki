@@ -40,6 +40,6 @@ These feeds provide newly seen sondes/balloons and listeners. They should be a s
 ## Prediction topics
 * **prediction/{serial}** a specific sondes predictions (preferred)
 * **reverse-prediction/{serial}** a specific sondes predictions (preferred)
-* **predictions/#** all predictions - try to avoid
-* **reverse-predictions/#** all reverse predictions
+* **prediction/#** all predictions - try to avoid
+* **reverse-prediction/#** all reverse predictions
 
