@@ -26,12 +26,12 @@ Since data is stored in Amazon it can be downloaded quickly from an EC2 instance
 
 #### CLI Example
 ```sh
-aws s3 cp -r s3://sondehub-open-data/serial/{serial}/ /tmp/sonde_data
+aws s3 cp --no-sign-request s3://sondehub-history/serial/{serial}.json.gz /tmp/sonde_data
 ```
 
 Data Types and Structure
 ==
-Frames are uploaded as JSON files in the S3 bucket as they are received by our servers. They are uploaded in [Universal Sonde Telemetry Format](https://github.com/projecthorus/radiosonde_auto_rx/wiki/SondeHub-DB-Universal-Telemetry-Format) and are indexed by datetime. No filter, or modification of the frames has occurred at this point and it's the users responsibility to check all required fields are acceptable for your use case.
+Frames are collated then uploaded as a single JSON gzip file in the S3 bucket by a batch process. They are uploaded in [Universal Sonde Telemetry Format](https://github.com/projecthorus/radiosonde_auto_rx/wiki/SondeHub-DB-Universal-Telemetry-Format) and are indexed by datetime. No filter, or modification of the frames has occurred at this point and it's the users responsibility to check all required fields are acceptable for your use case.
 
 Some important notes:
  - data hasn't be normalised in anyway
@@ -63,21 +63,9 @@ Some important notes:
     }
 ```
 ### Data Structure
-The S3 bucket `sondehub-open-data` is partitioned into `/date/` and `/serial/{serial}/`.
+The S3 bucket `sondehub-history` is partitioned into `/date/` (summary data), `/launchsites/` (summary data) and `/serial/{serial}.json.gz`. S3 might not contain the latest data and it may take up to 24 hour to become uploaded.
 
-#### `/date/` 
-
-```
-Format: s3://sondehub-open-data/date/${ISODATE}-${SERIAL}-${GUID}.json
-Example: s3://sondehub-open-data/date/2021-02-04T01:50:30.017123Z-S2950048-0776298b-b099-46fc-a77d-693823a38580.json
-```
-
-#### `/serial/` 
-
-```
-Format: s3://sondehub-open-data/serial/${SERIAL}/${ISODATE}-${GUID}.json
-Example: s3://sondehub-open-data/serial/DFM-19029884/2021-02-04T01:50:30.100357Z-3c03ad12-f23d-48cf-b902-70b535980e66.json
-```
+Summary data contains the first, highest and last frame of a flight. 
 
 ### XDATA
 
