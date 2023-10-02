@@ -45,6 +45,7 @@ Lockheed Martin | LMS6-400/1680 | :heavy_check_mark: | :x: | :x: | :x: | :x:
 Meisei | iMS-100 | :heavy_check_mark: | :x: | :question: | :x: | :x:
 Meteo-Radiy | MRZ (400 MHz) | :heavy_check_mark: | :heavy_check_mark: | :question: | :x: | :x:
 Meteosis | MTS01 | :heavy_check_mark: | :x: | :x: | :x: | :x:
+Weathex | WxR-301D | :heavy_check_mark: | :x: | :x: | :x: | :x:
 
 \* Limited weather support see [Radiosonde Auto RX Support Matrix](https://github.com/projecthorus/radiosonde_auto_rx/wiki#radiosonde-support-matrix)
 
