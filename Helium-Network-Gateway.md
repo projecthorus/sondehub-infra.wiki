@@ -32,17 +32,35 @@ The SondeHub Helium API expects the following structure to be submitted as a POS
 }
 ```
 
-We use the `name` field as the payload callsign shown on the tracker, so ensure you set this appropriately! We also use the `reported_at` time as the date/time for the uploaded packet.
+We use the `name` field as the payload callsign shown on the tracker, so ensure you set this appropriately, and try and not make it too long! We also use the `reported_at` time as the date/time for the uploaded packet.
 
 The decoded payload telemetry fields *must* include:
 * `latitude` - as Decimal Degrees
 * `longitude` - as Decimal Degrees
 * `altitude` - in metres (usually above-sea-level)
 
-The decoded payload telemetry fields can optionally include:
-* `sats` - Number of GNSS satellites used in the position fix. (If set to 0, the position will be hidden on the tracker map.)
-* `battery` or `batt` - Battery voltage in volts
-* `speed` - in kph
+We will also extract the following fields and convert them for use on SondeHub-Amateur:
+
+Helium Field Name | SondeHub Field Name | Description
+------------------|---------------------|------------
+sats | sats | Number of GNSS satellites used in the position fix. (If set to 0, the position will be hidden on the tracker map.)
+battery | batt | Battery voltage (V)
+speed | speed | Speed-over-ground (kph)
+heading | heading | Heading-over-ground in degrees True
+temperature | temp | Payload internal temperature (˚C)
+ext_temperature | ext_temperature | Payload external temperature (˚C)
+ext_pressure or pressure | ext_pressure | Atmospheric Pressure (hPa)
+ext_humidity | ext_humidity | Relative Humidity (%)
+accel_x | accel_x | Accelerometer X reading (G)
+accel_y | accel_y | Accelerometer Y reading (G)
+accel_z | accel_z | Accelerometer Z reading (G)
+gyro_x | gyro_x | Gyroscope X reading (˚/s)
+gyro_y | gyro_y | Gyroscope Y reading (˚/s)
+gyro_z | gyro_z | Gyroscope Z reading (˚/s)
+illuminance | illuminance | Illuminance (lux)
+
+We also store the `raw_packet` data as `raw`, and the `raw_payload` data as `payload.
+
 If you want more fields added, please email us at support@sondehub.org!
 
 From the per-hotspot data, we extract and use:
