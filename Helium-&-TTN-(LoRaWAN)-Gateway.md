@@ -6,7 +6,7 @@ Users with Helium/TTN trackers must ensure that they provide decoded payload dat
 ## Adding the SondeHub API 
 The following APIs are available:
 * Helium Network [HTTP Integration](https://docs.helium.com/console/integrations/http/) - `https://api.v2.sondehub.org/helium`
-* TheThingsNetwork [HTTP Integration](https://www.thethingsnetwork.org/docs/applications/http/) - `https://api.v2.sondehub.org/ttn`
+* TheThingsNetwork [WebHooks Integration](https://www.thethingsindustries.com/docs/integrations/webhooks/) - `https://api.v2.sondehub.org/ttn`
 
 In both cases, the API requires a `POST` request be sent.
 
@@ -25,6 +25,8 @@ We use the `name` field (Helium), or `application_id` (TTN) as the payload calls
 Any binary payload in use must be decoded to individual fields and available in the following location within the structure:
 * Helium - `decoded` -> `payload`
 * TTN - `uplink_message` -> `decoded_payload`
+
+Decoding of the binary telemetry can be accomplished by including a [Decoder Function (Helium)](https://docs.helium.com/console/functions/) or [Payload Formatter (TTN)](https://www.thethingsindustries.com/docs/integrations/payload-formatters/) in the data processing chain. 
 
 The decoded payload telemetry fields *must* include:
 * `latitude` - as Decimal Degrees
