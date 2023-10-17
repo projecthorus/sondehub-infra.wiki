@@ -165,6 +165,7 @@ For non-WMO sites we work backwards from 0. Current list is:
 -62: White Sands Missile Range Stallion Airfield (United States)
 -63: Central Michigan University (United States)
 -64: Intermet Systems HQ, Grand Rapids, Mi. (United States)
+-65: Valparaiso University (United States)
 -6: Zahorie (Slovakia)
 -9: Alcantara Launch Center (Brazil)
 ```
