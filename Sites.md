@@ -175,4 +175,5 @@ For non-WMO sites we work backwards from 0. Current list is:
 -70: Jorge Newbery Airfield (Argentina)
 -71: Nha Be Weather Radar Station (Vietnam)
 -72: White Sands Missile Range Rhode Canyon Range Center (United States)
+-73: StarBase, Texas (SpaceX)
 ```
