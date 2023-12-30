@@ -17,6 +17,7 @@ TODO
 * Code that runs on them
 * How to set up payload decoding in Helium / TTN.
 
+There is some very preliminary and unfinished information on setting up written by Steve Randall [available here](https://github.com/SteveRan/Helium-Sonedhub-Cayenne-decoder). Please contact Steve for more information...
 
 ## Payload Decoder Requirements
 SondeHub will extract payload telemetry and other metadata from the JSON structure provided via the Helium/TTN integrations. 
