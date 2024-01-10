@@ -11,8 +11,8 @@ This page provides some guidance on the serial number formats used by SondeHub, 
 
 
 ## RS92-SGP
+![RS92_overview](https://github.com/projecthorus/sondehub-infra/assets/1040275/c97b816d-0fb6-4b58-b958-4c1c3e66ef34)
 
-![RS92_serial_closeup](https://github.com/projecthorus/sondehub-infra/assets/1040275/93937113-90d6-4b5a-aeed-d202fab0d4a7)
 
 
 # Graw
