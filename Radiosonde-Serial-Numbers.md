@@ -6,7 +6,7 @@ This page provides some guidance on the serial number formats used by SondeHub, 
 ## RS41-SG/SGP/SGM
 
 
-### United States National Weather Services RS41-NG Variant
+## RS41-NG (United States National Weather Service Variant)
 
 ## RS92-SGP
 
