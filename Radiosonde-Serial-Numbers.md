@@ -55,11 +55,19 @@ If the radiosonde has been launched or received recently, look on the sondehub.o
 
 
 # Lockheed Martin Sippican (LMS)
-
 ## LMS6
+TODO
 
 # Meisei
 ## iMS-100
+* **Format:** 7-digit number (To be confirmed if this matches what's on the sticker...)
+
+TODO! If you have photos showing the serial numbers of this radiosonde type, please email us!
 
 # Weathex
 ## WxR-301
+* **Location:** Printed sticker at base of radiosonde.
+* **Format:** 10-digit number.
+
+![wxr301_overview](https://github.com/projecthorus/sondehub-infra/assets/1040275/468d0882-dd1c-4650-a755-012578f13e18)
+
