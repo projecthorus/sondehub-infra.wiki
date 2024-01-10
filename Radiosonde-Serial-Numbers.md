@@ -12,7 +12,9 @@ This page provides some guidance on the serial number formats used by SondeHub, 
 
 
 ## RS41-NG (United States National Weather Service Variant)
-
+* **Location:** _**Use the number on the sensor stalk (see image above), not the number on the sticker!**_
+* **Format:** One letter, followed by 7 numbers e.g. T1234567 
+  * More information on the serial number format is [available here.](https://www.vaisala.com/sites/default/files/documents/Vaisala-Radiosonde-RS41-Serial-Number-2021.pdf)
 
 ## RS92-SGP
 * **Location:** Sticker at the base of the sonde (near the antenna).
@@ -20,7 +22,6 @@ This page provides some guidance on the serial number formats used by SondeHub, 
   * More information on the serial number format is [available here.](https://www.vaisala.com/sites/default/files/documents/Vaisala%20Radiosonde%20RS92%20Serial%20Number.pdf)
 
 ![RS92_overview](https://github.com/projecthorus/sondehub-infra/assets/1040275/c97b816d-0fb6-4b58-b958-4c1c3e66ef34)
-
 
 
 # Graw
@@ -32,17 +33,26 @@ This page provides some guidance on the serial number formats used by SondeHub, 
 
 ![dfm17_overview](https://github.com/projecthorus/sondehub-infra/assets/1040275/257504f0-16b9-4173-bcd6-90e2218d472d)
 
-
-
 ## DFM09
+* **Location:** Sticker on side of radiosonde.
+* **Format:** 6-digit number.
+
+![dfm09_serial](https://github.com/projecthorus/sondehub-infra/assets/1040275/d95d2369-4051-480d-b95a-c76d7ca40fcd)
 
 
 # Meteomodem
-
 ## Meteomodem M10
+* **Location:** Sticker on side of radiosonde.
+* **Format:** 
+ * On radiosonde: 3 digits, single digit, 5 digits
+ * Same as on radiosonde, but with dashes in-between number groups. e.g. 123-4-56789
+
 
 ## Meteomodem M20
-
+* **Location:** Sticker on side of radiosonde.
+* **Format:** 
+ * On radiosonde: 3 digits, single digit, 5 digits
+ * Same as on radiosonde, but with dashes in-between number groups. e.g. 123-4-56789
 
 # InterMet
 ## iMet-1 / iMet-4
