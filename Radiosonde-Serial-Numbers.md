@@ -25,6 +25,14 @@ This page provides some guidance on the serial number formats used by SondeHub, 
 
 # Graw
 ## Graw DFM-17
+* **Location:** Sticker on side of radiosonde
+* **Format:** 
+  * On Radiosonde: 5 digits, dash, 6 digits. e.g AABBB-CCCCCC
+  * Used on SondeHub: 8-digit number, AACCCCCC (e.g. 20162-037039 -> 20037039)
+
+![dfm17_overview](https://github.com/projecthorus/sondehub-infra/assets/1040275/257504f0-16b9-4173-bcd6-90e2218d472d)
+
+
 
 ## DFM09
 
