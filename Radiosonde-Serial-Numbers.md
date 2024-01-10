@@ -44,15 +44,15 @@ This page provides some guidance on the serial number formats used by SondeHub, 
 ## Meteomodem M10
 * **Location:** Sticker on side of radiosonde.
 * **Format:** 
- * On radiosonde: 3 digits, single digit, 5 digits
- * Same as on radiosonde, but with dashes in-between number groups. e.g. 123-4-56789
+  * On radiosonde: 3 digits, single digit, 5 digits
+  * Used on SondeHub: Same as on radiosonde, but with dashes in-between number groups. e.g. 123-4-56789
 
 
 ## Meteomodem M20
 * **Location:** Sticker on side of radiosonde.
 * **Format:** 
- * On radiosonde: 3 digits, single digit, 5 digits
- * Same as on radiosonde, but with dashes in-between number groups. e.g. 123-4-56789
+  * On radiosonde: 3 digits, single digit, 5 digits
+  * Used on SondeHub: Same as on radiosonde, but with dashes in-between number groups. e.g. 123-4-56789
 
 # InterMet
 ## iMet-1 / iMet-4
