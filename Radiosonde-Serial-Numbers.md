@@ -4,6 +4,10 @@ This page provides some guidance on the serial number formats used by SondeHub, 
 
 # Vaisala Sondes
 ## RS41-SG/SGP/SGM
+* **Location:** Sticker at the base of the sonde (near the antenna), **and** printed on the sensor stalk.
+* **Format:** One letter, followed by 7 numbers e.g. T1234567 
+  * More information on the serial number format is [available here.](https://www.vaisala.com/sites/default/files/documents/Vaisala-Radiosonde-RS41-Serial-Number-2021.pdf)
+
 ![RS41_Overview](https://github.com/projecthorus/sondehub-infra/assets/1040275/946dda50-864a-4fa0-9d5f-d9c6e3624c2d)
 
 
@@ -11,6 +15,10 @@ This page provides some guidance on the serial number formats used by SondeHub, 
 
 
 ## RS92-SGP
+* **Location:** Sticker at the base of the sonde (near the antenna).
+* **Format:** One letter, followed by 7 numbers e.g. M1234567 
+  * More information on the serial number format is [available here.](https://www.vaisala.com/sites/default/files/documents/Vaisala%20Radiosonde%20RS92%20Serial%20Number.pdf)
+
 ![RS92_overview](https://github.com/projecthorus/sondehub-infra/assets/1040275/c97b816d-0fb6-4b58-b958-4c1c3e66ef34)
 
 
@@ -30,8 +38,21 @@ This page provides some guidance on the serial number formats used by SondeHub, 
 
 # InterMet
 ## iMet-1 / iMet-4
+iMet-1 and iMet-4 radiosondes do not transmit their serial number (usually a 5-digit number, on a label on either the box or sensor stalk) in their radio transmissions. Instead, receiving software like radiosonde_auto_rx generates a serial number based on the launch time and frequency.
+
+**Do not submit a recovery report using the serial number printed on the radiosonde.**
+
+If the radiosonde has been launched or received recently, look on the sondehub.org map (you may need to change the time range) and if the sonde is visible, use the serial number displayed on the map. If you are having issues finding it, please contact us at support@sondehub.org
+
+![iMet-1](https://github.com/projecthorus/sondehub-infra/assets/1040275/3fc63689-df83-495d-a1e7-b10942cdf1b4)
 
 ## iMet-50 / iMet-54
+* **Location:** Printed sticker on the sensor boom.
+* **Format:** 8-digit number.
+
+![iMet-54_overview](https://github.com/projecthorus/sondehub-infra/assets/1040275/1a94b3f3-28f5-4d43-91f5-db618de80202)
+
+
 
 # Lockheed Martin Sippican (LMS)
 
