@@ -4,11 +4,16 @@ This page provides some guidance on the serial number formats used by SondeHub, 
 
 # Vaisala Sondes
 ## RS41-SG/SGP/SGM
+![RS41_Overview](https://github.com/projecthorus/sondehub-infra/assets/1040275/946dda50-864a-4fa0-9d5f-d9c6e3624c2d)
 
 
 ## RS41-NG (United States National Weather Service Variant)
 
+
 ## RS92-SGP
+
+![RS92_serial_closeup](https://github.com/projecthorus/sondehub-infra/assets/1040275/93937113-90d6-4b5a-aeed-d202fab0d4a7)
+
 
 # Graw
 ## Graw DFM-17
