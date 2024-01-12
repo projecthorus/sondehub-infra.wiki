@@ -9,6 +9,6 @@ DFM radiosondes have several frame types. The serial is only sent in one of thos
 
 ![](https://user-images.githubusercontent.com/19886368/152261973-8e41a616-6f6e-45cb-a627-e4156277463e.png)
 
-To resolve this we require a minimum of 10 frames to be submitted so that our z-check can perform a basic check to limit wild position reports. As we still want to try to record the last known position we only apply this check when the altitude is above 1000m where this problem is most likely.
+To resolve this we require a minimum of 10 frames to be submitted so that our z-check can perform a basic check to limit wild position reports. As we still want to try to record the last known position we only apply this check when the altitude is above 2500m where this problem is most likely.
 
 Users of radiosonde_auto_rx may need to increase their `sondehub_upload_rate` setting to something like 20 seconds for a higher chance of 10 contiguous packets being available for upload.
