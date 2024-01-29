@@ -332,7 +332,7 @@ Temperature = (((((log(((circuit_board_temperature / 8192) * 39.6) / (3.3 - (cir
 
 ## KNMI Tachometer Notes
 
-KNMI has developed a small Arduino board for the Vaisala OIF411, which measures the motor turns of the pump of the ozone sonde using a light barrier. The board is powered directly from the 3V battery of the RS41. On the backside of the OIF411 therefor is a cable soldered which connects PIN 5 from the Radiosonde connector to PIN 4 of the additional sensor input.
+[KNMI](https://www.knmi.nl/home) has developed a small Arduino board for the Vaisala OIF411, which measures the motor turns of the pump of the ozone sonde using a light barrier. The board is powered directly from the 3V battery of the RS41. On the backside of the OIF411 therefor is a cable soldered which connects PIN 5 from the Radiosonde connector to PIN 4 of the additional sensor input.
 
 The goal is to increase the precision of the measurement since the motor does not turns always exactly 40 times per second as it should. The transmission of the measurement occurs every 400 turns, so approximately every 10 seconds.
 
