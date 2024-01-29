@@ -17,6 +17,7 @@ NOAA | TRAPS | 0x3E | :heavy_check_mark: | :x: | :x: | 27/01/2017
 Meisei Electric | [SKYDEW](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#meisei-electric-skydew-notes) | 0x3F | :heavy_check_mark: | :heavy_check_mark: | :x: | 22/05/2017
 GasLab | CICANUM | 0x41 | :heavy_check_mark: | :x: | :x: | 04/06/2018
 NOAA | POPS | 0x45 | :heavy_check_mark: | :x: | :x: | 30/08/2019
+KNMI | [Tachometer](https://github.com/projecthorus/sondehub-infra/wiki/XDATA-Decoding#knmi-tachometer-notes) | 0x80 | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | Unknown?
 
 This table is mainly sourced from the NOAA XDATA Instrument ID Allocation [table](https://gml.noaa.gov/aftp/user/jordan/XDATA%20Instrument%20ID%20Allocation.pdf).
 
@@ -328,3 +329,25 @@ Temperature = (((((log(((heatsink_temperature / 8192) * 141.9) / (3.3 - (heatsin
 ```
 Temperature = (((((log(((circuit_board_temperature / 8192) * 39.6) / (3.3 - (circuit_board_temperature / 8192) * 3.3) / 6)) / 3390) + 1) / 273.16)^-1 -276.16)
 ```
+
+## KNMI Tachometer Notes
+
+KNMI has developed a small Arduino board for the Vaisala OIF411, which measures the motor turns of the pump of the ozone sonde using a light barrier. The board is powered directly from the 3V battery of the RS41. On the backside of the OIF411 therefor is a cable soldered which connects PIN 5 from the Radiosonde connector to PIN 4 of the additional sensor input.
+
+The goal is to increase the precision of the measurement since the motor does not turns always exactly 40 times per second as it should. The transmission of the measurement occurs every 400 turns, so approximately every 10 seconds.
+
+Delta is the time it takes the engine to turn 400 times. To calculate the revolutions per second in this timespan, divide 400 by delta.
+
+The temperature sensor is currently not soldered to the board, so the value is always approximately the same.
+
+### KNMI Tachometer XDATA Format
+
+Sample data: `80022B5A1EE4001384A407F8` (24 characters)
+
+Field | Position | Length | Hexadecimal | Decimal | Conversion | Result
+:-:|:-:|:-:|:-:|:-:|:-:|:-:
+Instrument ID | 0 | 2 | 80 | 80 | - | 80
+Instrument Number | 2 | 2 | 02 | 2 | - | 2
+Tachometer Uptime| 4 | 8 | 2B5A1EE4 | 727326436 | * 8 / 1000000 | 5818.611488 seconds
+Tachometer Delta | 12 | 8 | 001384A4 | 1279140 | * 8 / 1000000 | 10.23312 seconds
+Temperature Sensor (not in use)| 20 | 4 | 07F8 | 2040 | - | ?
