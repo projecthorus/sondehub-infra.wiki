@@ -177,4 +177,5 @@ For non-WMO sites we work backwards from 0. Current list is:
 -72: White Sands Missile Range Rhode Canyon Range Center (United States)
 -73: StarBase, Texas (SpaceX)
 -74: Birdlings Flat (New Zealand)
+-75: McMillin Reservoir (United States)
 ```
