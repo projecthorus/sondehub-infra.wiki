@@ -20,7 +20,7 @@ As of February 2024:
 
 * ~1450 active receiver stations per week.
 * ~610 individual radiosondes observed per day.
-* 475,000 individual radiosondes observed.
+* ~525,000 individual radiosondes observed.
 * ~14.8 million telemetry frames uploaded per day.
 * 410/885 launch sites covered.
 
