@@ -179,4 +179,5 @@ For non-WMO sites we work backwards from 0. Current list is:
 -74: Birdlings Flat (New Zealand)
 -75: McMillin Reservoir (United States)
 -76: Groom Lake (United States)
+-77: Severe Weather Institute, University of Alabama (United States)
 ```
