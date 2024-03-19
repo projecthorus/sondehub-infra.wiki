@@ -78,9 +78,10 @@ TODO
 
 # Meisei
 ## iMS-100
-* **Format:** 7-digit number (To be confirmed if this matches what's on the sticker...)
-
-TODO! If you have photos showing the serial numbers of this radiosonde type, please email us!
+* **Location:** Sticker on side of radiosonde.
+* **Format:** 7-digit number
+![meisei_ims100](https://github.com/projecthorus/sondehub-infra/assets/1040275/ef539309-3b16-401b-ac57-1a3876bf257e)
+(Thanks to Choong 9M2CEI/9V1CV for the photos!)
 
 # Weathex
 ## WxR-301
