@@ -182,4 +182,5 @@ For non-WMO sites we work backwards from 0. Current list is:
 -77: Severe Weather Institute, University of Alabama (United States)
 -78: Catalina Island, Centre for Western Weather and Water Extremes (United States)
 -79: Cape Grim Baseline Air Pollution Station (Australia)
+-80: Millersville University (United States)
 ```
