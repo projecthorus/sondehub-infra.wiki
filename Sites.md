@@ -184,4 +184,5 @@ For non-WMO sites we work backwards from 0. Current list is:
 -79: Cape Grim Baseline Air Pollution Station (Australia)
 -80: Millersville University (United States)
 -81: Eskmeals (United Kingdom)
+-82: älvdalen skjutfält (Sweden)
 ```
