@@ -185,4 +185,7 @@ For non-WMO sites we work backwards from 0. Current list is:
 -80: Millersville University (United States)
 -81: Eskmeals (United Kingdom)
 -82: älvdalen skjutfält (Sweden)
+-83: Andoya space center (Norway)
+-84: Midway Research Center - Naval Research Lab (NRL) (United States, Virginia)
+-85: Dahlgren Naval Support Facility (United States, Virginia)
 ```
