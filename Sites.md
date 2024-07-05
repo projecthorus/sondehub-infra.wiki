@@ -189,4 +189,5 @@ For non-WMO sites we work backwards from 0. Current list is:
 -84: Midway Research Center - Naval Research Lab (NRL) (United States, Virginia)
 -85: Dahlgren Naval Support Facility (United States, Virginia)
 -86: Meteo-Radiy HQ, Kasli (Russia)
+-87: Alcantarilla Air Base (Spain)
 ```
