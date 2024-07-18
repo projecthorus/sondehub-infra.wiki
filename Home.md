@@ -31,7 +31,7 @@ As of February 2024:
 
 ### SondeHub Uploading Support
 
-Manufacturer | Model | [Radiosonde Auto RX](https://github.com/projecthorus/radiosonde_auto_rx)* | [RDZ TTGO](https://github.com/dl9rdz/rdz_ttgo_sonde)* | [dxlAPRS-SHUE](https://github.com/Eshco93/dxlAPRS-SHUE)* | [SondeMonitor](https://www.coaa.co.uk/sondemonitor.htm)* | [RS41Tracker](http://escursioni.altervista.org/Radiosonde/)* | [SDRAngel](https://github.com/f4exb/sdrangel)*
+Manufacturer | Model | [Radiosonde Auto RX](https://github.com/projecthorus/radiosonde_auto_rx)* | [RDZ TTGO](https://github.com/dl9rdz/rdz_ttgo_sonde)* | [dxlAPRS-SHUE](https://github.com/Eshco93/dxlAPRS-SHUE)* | [SondeMonitor](https://www.coaa.co.uk/sondemonitor.htm)* | [RS41Tracker](http://escursioni.altervista.org/Radiosonde/)* | [SDRangel](https://github.com/f4exb/sdrangel)*
 -|-|-|-|-|-|-|-
 Vaisala | RS92-SGP/NGP | :heavy_check_mark: | :heavy_check_mark: | :question: | :x: | :x: | :x:
 Vaisala | RS41-SG/SGP/SGM | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:
@@ -57,7 +57,7 @@ Weathex | WxR-301D | :heavy_check_mark: | :x: | :x: | :x: | :x: | :x:
 
 \* Limited weather support see [RS41Tracker Changelog](http://escursioni.altervista.org/Radiosonde/dl.php?name=ChangeLog.txt)
 
-\* Limited weather support see [SDRAngel Data Table](https://github.com/f4exb/sdrangel/blob/master/plugins/channelrx/demodradiosonde/readme.md#received-data-table)
+\* Limited weather support see [SDRangel Data Table](https://github.com/f4exb/sdrangel/blob/master/plugins/channelrx/demodradiosonde/readme.md#received-data-table)
 
 ## Supporting Us
 The big ElasticSearch cluster that drives Sondehub is certainly not free to operate! You can help support us with a small monthly donation via Patreon: https://www.patreon.com/sondehub
