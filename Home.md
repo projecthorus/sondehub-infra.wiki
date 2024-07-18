@@ -31,21 +31,21 @@ As of February 2024:
 
 ### SondeHub Uploading Support
 
-Manufacturer | Model | [Radiosonde Auto RX](https://github.com/projecthorus/radiosonde_auto_rx)* | [RDZ TTGO](https://github.com/dl9rdz/rdz_ttgo_sonde)* | [dxlAPRS-SHUE](https://github.com/Eshco93/dxlAPRS-SHUE)* | [SondeMonitor](https://www.coaa.co.uk/sondemonitor.htm)* | [RS41Tracker](http://escursioni.altervista.org/Radiosonde/)*
--|-|-|-|-|-|-
-Vaisala | RS92-SGP/NGP | :heavy_check_mark: | :heavy_check_mark: | :question: | :x: | :x:
-Vaisala | RS41-SG/SGP/SGM | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:
-Graw | DFM06/09/17 | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :x:
-Meteomodem | M10 | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :x:
-Meteomodem | M20 | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :x:
-Intermet Systems | iMet-1 | :heavy_check_mark: | :x: | :question: | :x: | :x:
-Intermet Systems | iMet-4 | :heavy_check_mark: | :x: | :heavy_check_mark: | :x: | :x:
-Intermet Systems | iMet-54 | :heavy_check_mark: | :x: | :question: | :x: | :x:
-Lockheed Martin | LMS6-400/1680 | :heavy_check_mark: | :x: | :x: | :x: | :x:
-Meisei | iMS-100 | :heavy_check_mark: | :x: | :question: | :x: | :x:
-Meteo-Radiy | MRZ (400 MHz) | :heavy_check_mark: | :heavy_check_mark: | :question: | :x: | :x:
-Meteosis | MTS01 | :heavy_check_mark: | :x: | :x: | :x: | :x:
-Weathex | WxR-301D | :heavy_check_mark: | :x: | :x: | :x: | :x:
+Manufacturer | Model | [Radiosonde Auto RX](https://github.com/projecthorus/radiosonde_auto_rx)* | [RDZ TTGO](https://github.com/dl9rdz/rdz_ttgo_sonde)* | [dxlAPRS-SHUE](https://github.com/Eshco93/dxlAPRS-SHUE)* | [SondeMonitor](https://www.coaa.co.uk/sondemonitor.htm)* | [RS41Tracker](http://escursioni.altervista.org/Radiosonde/)* | [SDRAngel](https://github.com/f4exb/sdrangel)*
+-|-|-|-|-|-|-|-
+Vaisala | RS92-SGP/NGP | :heavy_check_mark: | :heavy_check_mark: | :question: | :x: | :x: | :x:
+Vaisala | RS41-SG/SGP/SGM | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:
+Graw | DFM06/09/17 | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :x: | :x:
+Meteomodem | M10 | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :x: | :x:
+Meteomodem | M20 | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :x: | :x:
+Intermet Systems | iMet-1 | :heavy_check_mark: | :x: | :question: | :x: | :x: | :x:
+Intermet Systems | iMet-4 | :heavy_check_mark: | :x: | :heavy_check_mark: | :x: | :x: | :x:
+Intermet Systems | iMet-54 | :heavy_check_mark: | :x: | :question: | :x: | :x: | :x:
+Lockheed Martin | LMS6-400/1680 | :heavy_check_mark: | :x: | :x: | :x: | :x: | :x:
+Meisei | iMS-100 | :heavy_check_mark: | :x: | :question: | :x: | :x: | :x:
+Meteo-Radiy | MRZ (400 MHz) | :heavy_check_mark: | :heavy_check_mark: | :question: | :x: | :x: | :x:
+Meteosis | MTS01 | :heavy_check_mark: | :x: | :x: | :x: | :x: | :x:
+Weathex | WxR-301D | :heavy_check_mark: | :x: | :x: | :x: | :x: | :x:
 
 \* Limited weather support see [Radiosonde Auto RX Support Matrix](https://github.com/projecthorus/radiosonde_auto_rx/wiki#radiosonde-support-matrix)
 
@@ -56,6 +56,8 @@ Weathex | WxR-301D | :heavy_check_mark: | :x: | :x: | :x: | :x:
 \* Limited weather support see [SondeMonitor](https://www.coaa.co.uk/sondemonitor.htm)
 
 \* Limited weather support see [RS41Tracker Changelog](http://escursioni.altervista.org/Radiosonde/dl.php?name=ChangeLog.txt)
+
+\* Limited weather support see [SDRANgel Data Table](https://github.com/f4exb/sdrangel/blob/master/plugins/channelrx/demodradiosonde/readme.md#received-data-table)
 
 ## Supporting Us
 The big ElasticSearch cluster that drives Sondehub is certainly not free to operate! You can help support us with a small monthly donation via Patreon: https://www.patreon.com/sondehub
