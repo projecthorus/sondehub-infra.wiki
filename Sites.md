@@ -190,4 +190,6 @@ For non-WMO sites we work backwards from 0. Current list is:
 -85: Dahlgren Naval Support Facility (United States, Virginia)
 -86: Meteo-Radiy HQ, Kasli (Russia)
 -87: Alcantarilla Air Base (Spain)
+-88: Atmospheric Turbulence and Diffusion Division - Oak Ridge, TN, (United States)
+-89: Jülich (Germany)
 ```
