@@ -16,13 +16,13 @@ You can find the SondeHub infrastructure dashboard [here](https://cloudwatch.ama
 ![lost](https://img.shields.io/badge/dynamic/json?label=Lost&query=failed&suffix=%20Sondes&url=https%3A%2F%2Fapi.v2.sondehub.org%2Frecovered%2Fstats&style=for-the-badge)
 ![chasers](https://img.shields.io/badge/dynamic/json?label=Chasers&query=chaser_count&suffix=%20Chasers&url=https%3A%2F%2Fapi.v2.sondehub.org%2Frecovered%2Fstats&style=for-the-badge)
 
-As of February 2024:
+As of September 2024:
 
-* ~1450 active receiver stations per week.
-* ~610 individual radiosondes observed per day.
-* ~525,000 individual radiosondes observed.
-* ~14.8 million telemetry frames uploaded per day.
-* 410/885 launch sites covered.
+* ~1460 active receiver stations per week.
+* ~640 individual radiosondes observed per day.
+* ~605,000 individual radiosondes observed.
+* ~19 million telemetry frames uploaded per day.
+* 440/1011 launch sites covered.
 
 ## API Information:
 * [API Documentation](https://github.com/projecthorus/sondehub-infra/wiki/API-(Beta))
