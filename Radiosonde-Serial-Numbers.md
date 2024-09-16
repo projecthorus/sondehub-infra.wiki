@@ -16,6 +16,11 @@ This page provides some guidance on the serial number formats used by SondeHub, 
 * **Format:** One letter, followed by 7 numbers e.g. T1234567 
   * More information on the serial number format is [available here.](https://www.vaisala.com/sites/default/files/documents/Vaisala-Radiosonde-RS41-Serial-Number-2021.pdf)
 
+The format on the sticker is YYDDD-xxXXXX, which can be translated into the 'regular' format, by converting:
+- YY to a letter based on the PDF linked above.
+- DDD (day of year) to a week number and day-of-week
+- Using the last 4 digits of the xxXXXX section. Unsure what happens if we get a higher number than 9999 in here!
+
 ## RS92-SGP
 * **Location:** Sticker at the base of the sonde (near the antenna).
 * **Format:** One letter, followed by 7 numbers e.g. M1234567 
