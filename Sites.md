@@ -193,4 +193,5 @@ For non-WMO sites we work backwards from 0. Current list is:
 -88: Atmospheric Turbulence and Diffusion Division - Oak Ridge, TN, (United States)
 -89: Jülich (Germany)
 -90: ARM Bankhead National Forest (United States)
+-91: Timmins/Victor M Power (Canada)
 ```
