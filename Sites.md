@@ -195,4 +195,5 @@ For non-WMO sites we work backwards from 0. Current list is:
 -90: ARM Bankhead National Forest (United States)
 -91: Timmins/Victor M Power (Canada)
 -92: Reading University (United Kingdom)
+-93: Beecroft Weapons Range (Australia)
 ```
