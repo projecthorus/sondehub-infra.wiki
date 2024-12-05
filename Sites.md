@@ -200,4 +200,5 @@ For non-WMO sites we work backwards from 0. Current list is:
 -95: Esrange (Sweden)
 -96: Saxavord (United Kingdom)
 -97: Graw Radiosondes GmbH & Co. KG (Germany)
+-98: UVA Mountain Lake Biological Station (United States)
 ```
