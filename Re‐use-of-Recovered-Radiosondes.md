@@ -16,8 +16,10 @@ We're still gathering information on what types of license are available in diff
 If you know of the licensing approach in your country, please contact us at support@sondehub.org !
 
 ### Frequency Coordination
-Along with a valid license (which may or may not define a specific operating frequency), you need to carefully consider frequency coordination, to avoid interfering with other radiosonde launch sites and other spectrum users near your location. 
+Along with a valid license (which may or may not define a specific operating frequency), you need to carefully consider frequency coordination, to avoid interfering with other radiosonde launch sites and other spectrum users near your location.
 This may occur as part of your licensing process, but we recommend running your own radiosonde receiver and watching SondeHub during launch times to build up a census of what frequencies are in use in your area.
+
+_**Re-flying a radiosonde on the same frequency as it originally flew on is a very bad idea (even if you have obtained a license), and could lead to interference with the primary user of that frequency!**_
 
 ## Serial Numbers
 _**Where possible, we do not recommend re-flying a radiosonde with the same serial number that was used during its initial flight.**_ This can cause confusion with the sonde launch site allocation system used in SondeHub. 
@@ -31,7 +33,7 @@ The [standard Vaisala RS41 serial number format](https://www.vaisala.com/sites/d
 * D is the day-of-week of manufacture
 * xxxx is a sequential number for that day.
 
-It is possible to modify the serial number via a UART connection to the radiosonde, and a 'service menu', information on which you can [find here](https://github.com/digiampietro/esp8266-rs41?tab=readme-ov-file#the-serial-interface).
+It is possible to modify the serial number via a UART connection to the radiosonde, and a 'service menu', information on which you can [find here](https://github.com/digiampietro/esp8266-rs41?tab=readme-ov-file#the-serial-interface). This also provides information on how to adjust the transmit frequency (between 400-406 MHz).
 
 Our recommendations for changing the serial number are:
 * Leave the year code as-is. 
