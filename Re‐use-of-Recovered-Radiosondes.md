@@ -1,4 +1,6 @@
-In general, SondeHub does not support the re-flight of unmodified meteorological radiosondes. Instead, we recommend that they be re-flashed with open-source replacement firmware, e.g. [RS41ng](https://github.com/mikaelnousiainen/RS41ng) so they can transmit in either ISM or amateur radio bands, using open source modulations e.g. [Horus Binary](https://github.com/projecthorus/horusdemodlib/wiki).
+**In general, SondeHub does not support the re-flight of unmodified meteorological radiosondes.** 
+
+Instead, we recommend that they be re-flashed with open-source replacement firmware, e.g. [RS41ng](https://github.com/mikaelnousiainen/RS41ng) so they can transmit in either ISM or amateur radio bands, using open source modulations e.g. [Horus Binary](https://github.com/projecthorus/horusdemodlib/wiki).
 
 However, there are some _limited cases_ where re-flights of recovered radiosondes using stock firmware may be applicable, e.g. by research institutions or other cases where accurate meteorological data is required. 
 For these cases, we can provide some advice on how best to modify these radiosondes to avoid data problems in the SondeHub database.
