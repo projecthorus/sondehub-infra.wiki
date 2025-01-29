@@ -30,6 +30,8 @@ These feeds provide newly seen sondes/balloons and listeners. They should be a s
 
 * **sondes/#** All sondes
 * **sondes/{serial}** a specific sonde
+* **recovery/#** All recovery reports
+* **recovery/{serial}** a specific sonde recovery reports
 * **listener/#** All stations
 * **listener/{station name}** a specific station
 * **amateur/#** All amateur payloads
