@@ -203,4 +203,5 @@ For non-WMO sites we work backwards from 0. Current list is:
 -98: UVA Mountain Lake Biological Station (United States)
 -99: Morgan State University - Lake Clifton Extension (Maryland, United States)
 -100: Al Wathba (United Arab Emirates)
+-101: Bogeda Bay (CW3E: USBOD, United States)
 ```
