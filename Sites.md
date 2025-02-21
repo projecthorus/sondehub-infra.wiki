@@ -14,6 +14,13 @@ To suggest updates to an existing site, please use the 'Contribute here' link on
 
 **Site suggestions are manually reviewed and added into our database. This requires a lot of verification of submitted data, and it can take a few weeks for suggestions to be actioned.**
 
+When you submit a suggestion via our form, it will be added as a comment to this issue: https://github.com/projecthorus/sondehub-tracker/issues/114
+
+Once processed, the comment will be hidden with a reason:
+* Resolved - Suggestion actioned.
+* Duplicate - Suggestion was a duplicate, or very similar to a previous suggestion.
+* Spam / Off-Topic - Suggestion included obviously incorrect or invalid data.
+
 Please take note of the following points when requesting updates or additions:
 * We record site launch times as their 'nominal' sampling time (e.g. 00Z, 12Z). This usually means that the sonde is actually launches up to an hour before this. Please do not request a change from this nominal launch time to the actual launch time.
 * The descent rate that we record is the descent rate on landing.
