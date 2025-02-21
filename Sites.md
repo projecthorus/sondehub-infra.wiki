@@ -2,6 +2,7 @@ SondeHub maintains a database of radiosonde launch sites, including information 
 
 ## Finding Site Information
 Probably the easiest way to look for sites that we know about is to look on the https://sondehub.org/ map. Sites can be clicked on to bring up details:
+
 <img width="412" alt="Screen Shot 2025-02-21 at 11 12 28" src="https://github.com/user-attachments/assets/2cee460f-dca4-43fa-809c-b7dc40e55076" />
 
 The entire site database is available in JSON format via this API: https://api.v2.sondehub.org/sites
