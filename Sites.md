@@ -130,6 +130,7 @@ Our current list of non-WMO sites is below:
 -101: Bogeda Bay (CW3E: USBOD, United States)
 -102: Lüneburg AP (Germany)
 -103: Karlsruher Institut für Technologie (Germany)
+-104: Tooele Army Depot, South (United States)
 ```
 
 # Old(ish) Developer Notes
