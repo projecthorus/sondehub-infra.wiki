@@ -129,6 +129,7 @@ Our current list of non-WMO sites is below:
 -100: Al Wathba (United Arab Emirates)
 -101: Bogeda Bay (CW3E: USBOD, United States)
 -102: Lüneburg AP (Germany)
+-103: Karlsruher Institut für Technologie (Germany)
 ```
 
 # Old(ish) Developer Notes
