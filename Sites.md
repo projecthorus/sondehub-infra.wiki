@@ -131,6 +131,7 @@ Our current list of non-WMO sites is below:
 -102: Lüneburg AP (Germany)
 -103: Karlsruher Institut für Technologie (Germany)
 -104: Tooele Army Depot, South (United States)
+-105: Mayen (Germany)
 ```
 
 # Old(ish) Developer Notes
