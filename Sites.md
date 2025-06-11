@@ -133,6 +133,7 @@ Our current list of non-WMO sites is below:
 -104: Tooele Army Depot, South (United States)
 -105: Mayen (Germany)
 -106: University of Illinois Urbana-Champaign (United States)
+-107: Bolzano TEAMx Campaign Site (Italy)
 ```
 
 # Old(ish) Developer Notes
