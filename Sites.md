@@ -134,6 +134,7 @@ Our current list of non-WMO sites is below:
 -105: Mayen (Germany)
 -106: University of Illinois Urbana-Champaign (United States)
 -107: Bolzano TEAMx Campaign Site (Italy)
+-108: Bowen Orbital Spaceport (Australia)
 ```
 
 # Old(ish) Developer Notes
