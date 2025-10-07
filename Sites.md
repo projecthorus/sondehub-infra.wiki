@@ -136,6 +136,7 @@ Our current list of non-WMO sites is below:
 -107: Bolzano TEAMx Campaign Site (Italy)
 -108: Bowen Orbital Spaceport (Australia)
 -109: Kolsaa TEAMx Campaign Site (Austria)
+-110: Gracefield (Canada) (NOTE 2025-10-08: This site should have a WMO code, we just don't know what it is yet.)
 ```
 
 # Old(ish) Developer Notes
