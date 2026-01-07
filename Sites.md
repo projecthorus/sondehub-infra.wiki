@@ -138,6 +138,7 @@ Our current list of non-WMO sites is below:
 -109: Kolsaa TEAMx Campaign Site (Austria)
 -110: Gracefield (Canada) (NOTE 2025-10-08: This site should have a WMO code, we just don't know what it is yet.)
 -111: Denver / Urban Sky (United States) (Note 2025-11-17: This site should probably also have a WMO Code.)
+-112: Pasir Laba (Singapore)
 ```
 
 # Old(ish) Developer Notes
