@@ -4,6 +4,8 @@ Sondehub is based around Amazon-Web-Services (AWS), and this repository serves a
 
 We have also recently supported collecting and [displaying](https://amateur.sondehub.org/) data for amateur high-altitude balloon launches!
 
+Radiosonde and Amateur balloon telemetry data captured in the SondeHub database is licensed under [Creative Commons BY-SA v2.0](https://creativecommons.org/licenses/by-sa/2.0/). 
+
 ## Dashboard
 You can find the SondeHub infrastructure dashboard [here](https://cloudwatch.amazonaws.com/dashboard.html?dashboard=SondeHub&context=eyJSIjoidXMtZWFzdC0xIiwiRCI6ImN3LWRiLTE0Mzg0MTk0MTc3MyIsIlUiOiJ1cy1lYXN0LTFfZ2NlT3hwUnp0IiwiQyI6IjNuOWV0Y2ZxZm9zdm11aTc0NTYwMWFzajVzIiwiSSI6InVzLWVhc3QtMTo0ODI5YmQ4MC0yZmYzLTQ0MDktYjI1ZS0yOTE4MTM5YTgwM2MiLCJNIjoiUHVibGljIn0=).
 
