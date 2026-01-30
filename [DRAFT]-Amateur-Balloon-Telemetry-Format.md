@@ -49,3 +49,4 @@ Field | Type | Description | Notes
 `uploader_position` | list | Station position, as a list [lat, lon, alt]
 `uploader_antenna` | string | Station antenna information, free-text string.
 `uploader_radio` | string | Station radio information, free-text string.
+`telemetry_hidden` | boolean | If set to true, this telemetry will be hidden on the Sondehub-Amateur tracker, unless the viewer has specifically enabled 'show testing payloads' in the tracker settings.
