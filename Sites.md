@@ -140,6 +140,7 @@ Our current list of non-WMO sites is below:
 -111: Denver / Urban Sky (United States) (Note 2025-11-17: This site should probably also have a WMO Code.)
 -112: Pasir Laba (Singapore)
 -113: Wfo Marana, Az. (United States)
+-114: Atmospheric Sciences Program, UNC Asheville (USA)
 ```
 
 # Old(ish) Developer Notes
