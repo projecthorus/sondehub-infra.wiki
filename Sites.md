@@ -141,6 +141,7 @@ Our current list of non-WMO sites is below:
 -112: Pasir Laba (Singapore)
 -113: Wfo Marana, Az. (United States)
 -114: Atmospheric Sciences Program, UNC Asheville (USA)
+-115: Texas A&M University (United States)
 ```
 
 # Old(ish) Developer Notes
