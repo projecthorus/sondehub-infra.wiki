@@ -203,14 +203,6 @@ So once I've verified that the changes/suggestion seem valid I take the output f
 
 The OpenSearch Dashboard (https://github.com/projecthorus/sondehub-infra/wiki/ElasticSearch-Kibana-access#access) is used to update/modify the site list.
 
-Open the Discover page and select the sites dataset, also open the Dev Tools page.
-
-![image](https://user-images.githubusercontent.com/22492406/206890165-b8178aa2-223d-4f32-9ad2-608af013f086.png)
-
-For the site that needs updating find its entry on the Discover page by creating a filter on the station ID. Then copy the `_id` for it.
-
-![image](https://user-images.githubusercontent.com/22492406/206890187-2372c398-f8b6-46a5-a79c-344b430543fb.png)
-
 To upload a new entry to dataset the following command is used in Dev Tools
 
 https://es.v2.sondehub.org/_dashboards/app/dev_tools#/console
@@ -218,34 +210,36 @@ https://es.v2.sondehub.org/_dashboards/app/dev_tools#/console
 ```
 POST sites/_doc
 {
-    "station": "72659",
-    "station_name": "Aberdeen, Aberdeen Regional Airport (United States)",
+    "station": "41024",
+    "station_name": "King Abdul Aziz International Airport (Saudi Arabia)",
     "position": [
-      -98.4133,
-      45.4556
+      39.185389,
+      21.658057
     ],
-    "alt": 396,
-    "rs_types": [
-      "54"
-    ],
+    "alt": 17,
+    "ascent_rate": 5.2,
+    "burst_altitude": 33000,
+    "descent_rate": 7.3,
+    "datetime": "2026-02-16T09:30:13.106Z",
     "times": [
-      "0:00:00",
-      "1:12:00"
+      "0:12:00",
+      "0:00:00"
     ],
-    "burst_altitude": 34000
+    "rs_types": [
+      [
+        "41",
+        401.0
+      ]
+    ]
   }
 ```
 
-Then the upload can be verified by refreshing the Discover page and checking that two entries exist when finally the old version can be deleted by using the following command in Dev Tools with the `_id`.
-
-```
-DELETE sites/_doc/T9lAXoMBCj_oAeeec47q
-```
+Since we include a datetime in the submission, we don't need to delete any previous entries. The newest entry is what will be served to clients.
 
 ### Radiosonde Frequencies
 Radiosonde frequencies can be included in the rs_types entry as follows:
 ```
     "rs_types": [
-      ["54", "403.610"]
+      ["54", 403.610]
     ],
 ```
