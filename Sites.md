@@ -197,7 +197,7 @@ Here's a fairly typical info block for a launch site with a known WMO code:
 ### Launch Times
 We use synoptic launch times, e.g. the normalised time that the sonde launch is helping provide information for, usually 00/06/12/18Z. 
 
-We do not accept suggestions where the 'actual' launch time (e.g. 23:15Z) is provided. 
+We do not accept suggestions where the 'actual' launch time (e.g. 23:15Z) is provided.
 
 We use the following format for launch times:
 ```
@@ -206,6 +206,10 @@ Daily 00Z -> 0:00:00
 Monday 18Z -> 1:18:00 
 Sunday 12Z -> 7:12:00
 ```
+
+Common issues we find with launch time suggestions:
+* Users suggesting actual launch times, not synoptic times. 
+* Users putting in something like 'Daily 11Z' (probably an 'actual' launch time) into the field, instead of using the 00/06/12/18Z options.
 
 ### Radiosonde Types & Frequencies
 Radiosonde types are converted into a numerical (WMO list based) designation via the google form.
