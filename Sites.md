@@ -144,6 +144,8 @@ Our current list of non-WMO sites is below:
 -115: Texas A&M University (United States)
 -116: Monte Romano (Italy)
 -117: Val Cristallina (Switzerland)
+-118: Hinterrhein (Switzerland)
+-119: Redland Bay (Australia)
 ```
 
 
