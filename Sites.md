@@ -145,7 +145,7 @@ Our current list of non-WMO sites is below:
 -116: Monte Romano (Italy)
 -117: Val Cristallina (Switzerland)
 -118: Hinterrhein (Switzerland)
--119: Redland Bay (Australia)
+-119: Redland Bay (Australia). (NOTE 2026-03-07: This site is awaiting WMO code assignment)
 ```
 
 
