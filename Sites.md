@@ -142,6 +142,7 @@ Our current list of non-WMO sites is below:
 -113: Wfo Marana, Az. (United States)
 -114: Atmospheric Sciences Program, UNC Asheville (USA)
 -115: Texas A&M University (United States)
+-116: Monte Romano (Italy)
 ```
 
 
