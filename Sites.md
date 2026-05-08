@@ -145,8 +145,8 @@ Our current list of non-WMO sites is below:
 -116: Monte Romano (Italy)
 -117: Val Cristallina (Switzerland)
 -118: Hinterrhein (Switzerland)
--119: Redland Bay (Australia). (NOTE 2026-03-07: This site is awaiting WMO code assignment)
--120: Gawler (Australia). (NOTE 2026-03-11: This site is awaiting WMO code assignment)
+-119: Gawler (Australia). (NOTE 2026-05-08 - This site has been assigned WMO Code 94160)
+-120: Laramie, WY (United States)
 ```
 
 
