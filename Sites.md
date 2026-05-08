@@ -147,6 +147,9 @@ Our current list of non-WMO sites is below:
 -118: Hinterrhein (Switzerland)
 -119: Gawler (Australia). (NOTE 2026-05-08 - This site has been assigned WMO Code 94160 - Do not re-use this code.)
 -120: Laramie, WY (United States)
+-121: Potenza CNR - ISM (Italy)
+-122: Saint Jacques de Compostelle (Spain)
+-123: Karlsborg North (Sweden)
 ```
 
 
