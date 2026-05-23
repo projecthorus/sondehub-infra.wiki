@@ -13,14 +13,13 @@ Code | Description | Client should retry
 50x | Server busy | Yes, up to 5 times.
 
 All responses contain text which details any errors that have occurred when processing submitted data. If you receive anything other than a 200 or 50x response, this response text should be displayed to your users to assist in diagnosing what the issues may be.
-
 # SondeHub
 SondeHub v2 API
 
 ## Version: 2.0.0
 
 ### Terms of service
-<http://github.com/projecthorus/sondehub-infra>
+http://github.com/projecthorus/sondehub-infra
 
 **Contact information:**  
 vk3fur@sondehub.org  
@@ -28,6 +27,10 @@ vk3fur@sondehub.org
 **License:** [Creative Commons BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
 
 [Sondehub Infra](http://github.com/projecthorus/sondehub-infra)
+
+**Schemes:** https
+
+---
 ### /amateur/telemetry
 
 #### PUT
@@ -38,7 +41,7 @@ Upload Radiosonde Telemetry to Sondehub amateur database.
 ##### Parameters
 
 | Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
+| ---- | ---------- | ----------- | -------- | ------ |
 | User-Agent | header | The software and version performing the telemetry upload, eg:  `autorx-1.4.1-beta5` | No | string |
 | body | body |  | Yes |  |
 
@@ -61,7 +64,7 @@ Use this to get the current state of all the radiosondes then use the realtime A
 ##### Parameters
 
 | Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
+| ---- | ---------- | ----------- | -------- | ------ |
 | duration | query | How far back in time to receive data from. A shorter time period will result is higher time resolution data. | No | string |
 | payload_callsign | query | Specific callsign to query (if wanted). Requests for data for a single sonde will return the highest time resolution data available. | No | string |
 | datetime | query | End time to query as an ISO-8601 time string. Defaults to now. Example: `2021-02-02T11:27:38.634Z` | No | dateTime |
@@ -70,7 +73,7 @@ Use this to get the current state of all the radiosondes then use the realtime A
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | Returns a dictionary keyed by serial number of a dictionary of times with SondeHub Telemetry values | [amateur_query_results_format](#amateur_query_results_format) |
+| 200 | Returns a dictionary keyed by serial number of a dictionary of times with SondeHub Telemetry values | [amateur_query_results_format](#amateur_query_results_format-model) |
 
 ### /amateur/telemetry/{payload_callsign}
 
@@ -86,7 +89,7 @@ Use this to get the current state of all the radiosondes then use the realtime A
 ##### Parameters
 
 | Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
+| ---- | ---------- | ----------- | -------- | ------ |
 | last | query | How far back to search in seconds. Defaults to 24hrs | No | number |
 | datetime | query | End time to query as an ISO-8601 time string. Defaults to now. Example: `2021-02-02T11:27:38.634Z` | No | dateTime |
 | payload_callsign | path | Specific callsign to query (if wanted). Requests for data for a single sonde will return the highest time resolution data available. | Yes | string |
@@ -96,8 +99,75 @@ Use this to get the current state of all the radiosondes then use the realtime A
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | Returns a list of all data received | [amateur_query_full_results_format](#amateur_query_full_results_format) |
+| 200 | Returns a list of all data received | [amateur_query_full_results_format](#amateur_query_full_results_format-model) |
 
+### /amateur
+
+#### GET
+##### Summary
+
+Request latest amateur payload data indexed by serial number, with options for position/distance based-filtering.
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ------ |
+| lat | query | Latitude - if specified, lon and distance are required. Eg: -34.9285 | No | number |
+| lon | query | Longitude - if specified, lat and distance are required Eg:  138.6007 | No | number |
+| distance | query | Distance in meters - if specified, lat and lon are required | No | number |
+| last | query | How far back to search in seconds. Defaults to 24hrs | No | number |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Returns a dictionary keyed by serial number of a dictionary of times with SondeHub Telemetry values | [amateur_telm_results_format](#amateur_telm_results_format-model) |
+
+### /amateur/listeners
+
+#### PUT
+##### Summary
+
+Allows a station to upload their station information to the SondeHub database, for display on the SondeHub Tracker map. This endpoint can also be used to upload chase-car positions by setting the "mobile" setting to True
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ------ |
+| body | body |  | Yes | [listener](#listener-model) |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | Station Position successfully uploaded. |
+
+### /amateur/listeners/telemetry
+
+#### GET
+##### Summary
+
+Request Listener Telemetry Data
+
+##### Description
+
+Use this to get the current listener (chase car / station) telemetry
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ------ |
+| duration | query | How far back in time to receive data from. A shorter time period will result is higher time resolution data. | No | string |
+| uploader_callsign | query | Specific callsign number to query (if wanted). Requests for data for a single uploader will return the highest time resolution data available. | No | string |
+| datetime | query | End time to query as an ISO-8601 time string. Defaults to now. Example: `2021-02-02T11:27:38.634Z` | No | dateTime |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Returns a dictionary keyed by uploader_callsign of a dictionary of times with listener data. | [listener_results_format](#listener_results_format-model) |
+
+---
 ### /sondes/telemetry
 
 #### PUT
@@ -108,7 +178,7 @@ Upload Radiosonde Telemetry to Sondehub database.
 ##### Parameters
 
 | Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
+| ---- | ---------- | ----------- | -------- | ------ |
 | Date | header | <day-name>, <day> <month> <year> <hour>:<minute>:<second> UTC as per RFC7231. This is used to calculate receiver time offset for correcting clients that have the incorrect time. | Yes | dateTime |
 | User-Agent | header | The software and version performing the telemetry upload, eg:  `autorx-1.4.1-beta5` | No | string |
 | body | body |  | Yes |  |
@@ -132,7 +202,7 @@ Use this to get the current state of all the radiosondes then use the realtime A
 ##### Parameters
 
 | Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
+| ---- | ---------- | ----------- | -------- | ------ |
 | duration | query | How far back in time to receive data from. A shorter time period will result is higher time resolution data. | No | string |
 | serial | query | Specific serial number to query (if wanted). Requests for data for a single sonde will return the highest time resolution data available. | No | string |
 | datetime | query | End time to query as an ISO-8601 time string. Defaults to now. Example: `2021-02-02T11:27:38.634Z` | No | dateTime |
@@ -141,29 +211,7 @@ Use this to get the current state of all the radiosondes then use the realtime A
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | Returns a dictionary keyed by serial number of a dictionary of times with SondeHub Telemetry values | [sonde_query_results_format](#sonde_query_results_format) |
-
-### /amateur
-
-#### GET
-##### Summary
-
-Request latest amateur payload data indexed by serial number, with options for position/distance based-filtering.
-
-##### Parameters
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
-| lat | query | Latitude - if specified, lon and distance are required. Eg: -34.9285 | No | number |
-| lon | query | Longitude - if specified, lat and distance are required Eg:  138.6007 | No | number |
-| distance | query | Distance in meters - if specified, lat and lon are required | No | number |
-| last | query | How far back to search in seconds. Defaults to 24hrs | No | number |
-
-##### Responses
-
-| Code | Description | Schema |
-| ---- | ----------- | ------ |
-| 200 | Returns a dictionary keyed by serial number of a dictionary of times with SondeHub Telemetry values | [amateur_telm_results_format](#amateur_telm_results_format) |
+| 200 | Returns a dictionary keyed by serial number of a dictionary of times with SondeHub Telemetry values | [sonde_query_results_format](#sonde_query_results_format-model) |
 
 ### /sondes
 
@@ -175,7 +223,7 @@ Request latest sonde data indexed by serial number, with options for position/di
 ##### Parameters
 
 | Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
+| ---- | ---------- | ----------- | -------- | ------ |
 | lat | query | Latitude - if specified, lon and distance are required. Eg: -34.9285 | No | number |
 | lon | query | Longitude - if specified, lat and distance are required Eg:  138.6007 | No | number |
 | distance | query | Distance in meters - if specified, lat and lon are required | No | number |
@@ -185,7 +233,7 @@ Request latest sonde data indexed by serial number, with options for position/di
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | Returns a dictionary keyed by serial number of a dictionary of times with SondeHub Telemetry values | [sonde_telm_results_format](#sonde_telm_results_format) |
+| 200 | Returns a dictionary keyed by serial number of a dictionary of times with SondeHub Telemetry values | [sonde_telm_results_format](#sonde_telm_results_format-model) |
 
 ### /sondes/site/{site}
 
@@ -197,7 +245,7 @@ Request latest sonde data indexed by serial number based on site ID
 ##### Parameters
 
 | Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
+| ---- | ---------- | ----------- | -------- | ------ |
 | last | query | How far back to search in seconds. Defaults to 24hrs. Limited to 7 days | No | number |
 | site | path | Site number of the radiosonde to request data for (see /sites endpoint) | Yes | string |
 
@@ -205,7 +253,7 @@ Request latest sonde data indexed by serial number based on site ID
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | Returns a dictionary keyed by serial number of a dictionary of times with SondeHub Telemetry values | [sonde_telm_results_format](#sonde_telm_results_format) |
+| 200 | Returns a dictionary keyed by serial number of a dictionary of times with SondeHub Telemetry values | [sonde_telm_results_format](#sonde_telm_results_format-model) |
 
 ### /sonde/{serial}
 
@@ -221,58 +269,14 @@ Use this to request all available telemetry data for an individual radiosonde, s
 ##### Parameters
 
 | Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
+| ---- | ---------- | ----------- | -------- | ------ |
 | serial | path | Serial number of the radiosonde to request data for. e.g. S1130567 | Yes | string |
 
 ##### Responses
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | Returns a time-sorted array of SondeHub Telemetry objects. If no data for the requested serial number is available, the array will be empty. | [ [telemetry_format](#telemetry_format) ] |
-
-### /amateur/listeners
-
-#### PUT
-##### Summary
-
-Allows a station to upload their station information to the SondeHub database, for display on the SondeHub Tracker map. This endpoint can also be used to upload chase-car positions by setting the "mobile" setting to True
-
-##### Parameters
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
-| body | body |  | Yes | [listener](#listener) |
-
-##### Responses
-
-| Code | Description |
-| ---- | ----------- |
-| 200 | Station Position successfully uploaded. |
-
-### /amateur/listeners/telemetry
-
-#### GET
-##### Summary
-
-Request Listener Telemetry Data
-
-##### Description
-
-Use this to get the current listener (chase car / station) telemetry
-
-##### Parameters
-
-| Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
-| duration | query | How far back in time to receive data from. A shorter time period will result is higher time resolution data. | No | string |
-| uploader_callsign | query | Specific callsign number to query (if wanted). Requests for data for a single uploader will return the highest time resolution data available. | No | string |
-| datetime | query | End time to query as an ISO-8601 time string. Defaults to now. Example: `2021-02-02T11:27:38.634Z` | No | dateTime |
-
-##### Responses
-
-| Code | Description | Schema |
-| ---- | ----------- | ------ |
-| 200 | Returns a dictionary keyed by uploader_callsign of a dictionary of times with listener data. | [listener_results_format](#listener_results_format) |
+| 200 | Returns a time-sorted array of SondeHub Telemetry objects. If no data for the requested serial number is available, the array will be empty. | [ [telemetry_format](#telemetry_format-model) ] |
 
 ### /listeners
 
@@ -284,8 +288,8 @@ Allows a station to upload their station information to the SondeHub database, f
 ##### Parameters
 
 | Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
-| body | body |  | Yes | [listener](#listener) |
+| ---- | ---------- | ----------- | -------- | ------ |
+| body | body |  | Yes | [listener](#listener-model) |
 
 ##### Responses
 
@@ -307,7 +311,7 @@ Use this to get the current listener (chase car / station) telemetry
 ##### Parameters
 
 | Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
+| ---- | ---------- | ----------- | -------- | ------ |
 | duration | query | How far back in time to receive data from. A shorter time period will result is higher time resolution data. | No | string |
 | uploader_callsign | query | Specific callsign number to query (if wanted). Requests for data for a single uploader will return the highest time resolution data available. | No | string |
 | datetime | query | End time to query as an ISO-8601 time string. Defaults to now. Example: `2021-02-02T11:27:38.634Z` | No | dateTime |
@@ -316,7 +320,7 @@ Use this to get the current listener (chase car / station) telemetry
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | Returns a dictionary keyed by uploader_callsign of a dictionary of times with listener data. | [listener_results_format](#listener_results_format) |
+| 200 | Returns a dictionary keyed by uploader_callsign of a dictionary of times with listener data. | [listener_results_format](#listener_results_format-model) |
 
 ### /listeners/stats
 
@@ -333,7 +337,7 @@ Use this to get stats on how many users are using specific software
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | Returns a dictionary of softwares and versions | [listener_stats](#listener_stats) |
+| 200 | Returns a dictionary of softwares and versions | [listener_stats](#listener_stats-model) |
 
 ### /sondes/websocket
 
@@ -358,14 +362,17 @@ Radiosonde landing predictions
 ##### Parameters
 
 | Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
+| ---- | ---------- | ----------- | -------- | ------ |
 | vehicles | query | If provided, filters predictions to a single provided serial number. Should be provided, but left blank if no filtering is required. | No | string |
+| lat | query | Latitude - if specified, lon and distance are required. Eg: -34.9285. Note this is filtered by the last known sonde position, not the landing location. Location search is not applied to serial based search. | No | number |
+| lon | query | Longitude - if specified, lat and distance are required Eg:  138.6007. Note this is filtered by the last known sonde position, not the landing location. Location search is not applied to serial based search. | No | number |
+| distance | query | Distance in meters - if specified, lat and lon are required. Max 100km.  Location search is not applied to serial based search. | No | number |
 
 ##### Responses
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | Prediction results | [predictions](#predictions) |
+| 200 | Prediction results | [predictions](#predictions-model) |
 
 ### /predictions/reverse
 
@@ -377,14 +384,14 @@ Radiosonde launch site predictions
 ##### Parameters
 
 | Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
+| ---- | ---------- | ----------- | -------- | ------ |
 | vehicles | query | If provided, filters predictions to a single provided serial number. Should be provided, but left blank if no filtering is required. | No | string |
 
 ##### Responses
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | Prediction results | [predictions](#predictions) |
+| 200 | Prediction results | [predictions](#predictions-model) |
 
 ### /recovered
 
@@ -396,10 +403,10 @@ Adds a recovery object to the SondeHub database to indicate if a radiosonde was 
 ##### Parameters
 
 | Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
+| ---- | ---------- | ----------- | -------- | ------ |
 | Date | header | <day-name>, <day> <month> <year> <hour>:<minute>:<second> UTC as per RFC7231. This is used to calculate receiver time offset for correcting clients that have the incorrect time. | Yes | dateTime |
 | User-Agent | header | The software and version performing the telemetry upload, eg:  `autorx-1.4.1-beta5` | No | string |
-| body | body |  | Yes | [recovery_object](#recovery_object) |
+| body | body |  | Yes | [recovery_object](#recovery_object-model) |
 
 ##### Responses
 
@@ -415,12 +422,12 @@ Request Recovery Data
 
 ##### Description
 
-Use this to get the recovery data
+Use this to get the recovery data 
 
 ##### Parameters
 
 | Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
+| ---- | ---------- | ----------- | -------- | ------ |
 | serial | query | radiosonde serial number (or multiple serial numbers separated by a comma) to filter on. If none provided all serials will be presented. | No | string |
 | lat | query | Latitude - if specified, lon and distance are required. Eg: -34.9285 | No | number |
 | lon | query | Longitude - if specified, lat and distance are required Eg:  138.6007 | No | number |
@@ -431,7 +438,7 @@ Use this to get the recovery data
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | Returns a list of recovery objects | [recovery_results_format](#recovery_results_format) |
+| 200 | Returns a list of recovery objects | [recovery_results_format](#recovery_results_format-model) |
 
 ### /recovered/stats
 
@@ -447,7 +454,7 @@ Use this to get the recovery stats
 ##### Parameters
 
 | Name | Located in | Description | Required | Schema |
-| ---- | ---------- | ----------- | -------- | ---- |
+| ---- | ---------- | ----------- | -------- | ------ |
 | lat | query | Latitude - if specified, lon and distance are required. Eg: -34.9285 | No | number |
 | lon | query | Longitude - if specified, lat and distance are required Eg:  138.6007 | No | number |
 | distance | query | Distance in meters - if specified, lat and lon are required | No | number |
@@ -458,7 +465,7 @@ Use this to get the recovery stats
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | Returns a list of recovery objects | [recovery_stats](#recovery_stats) |
+| 200 | Returns a list of recovery objects | [recovery_stats](#recovery_stats-model) |
 
 ### /sites
 
@@ -473,9 +480,10 @@ Radiosonde launch sites
 | ---- | ----------- | ------ |
 | 200 | Prediction results | object |
 
+---
 ### Models
 
-#### site
+#### site Model
 
 Site
 
@@ -495,7 +503,7 @@ Site
 | burst_samples | double | Number of samples used to calculate the burst altitude | No |
 | descent_samples | double | Number of samples used to calculate the descent rate | No |
 
-#### recovery_object
+#### recovery_object Model
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
@@ -508,7 +516,7 @@ Site
 | recovered_by | string | callsign or name of the person who recovered the sonde | Yes |
 | description | string | Description of the recovery effort | No |
 
-#### recovery_stats
+#### recovery_stats Model
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
@@ -518,49 +526,49 @@ Site
 | chaser_count | number | Total number of unique recovery names | Yes |
 | top_chasers | object | chaser name : number of attempted recoveries | Yes |
 
-#### sonde_query_results_format
+#### sonde_query_results_format Model
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| serial | object |  | No |
+| serial | { **"datetime"**: [telemetry_format](#telemetry_format-model) } |  | No |
 
-#### sonde_telm_results_format
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| serial | [telemetry_format](#telemetry_format) |  | No |
-
-#### listener_results_format
+#### sonde_telm_results_format Model
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| serial | object |  | No |
+| serial | [telemetry_format](#telemetry_format-model) |  | No |
 
-#### amateur_query_full_results_format
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| amateur_query_full_results_format | array |  |  |
-
-#### amateur_query_results_format
+#### listener_results_format Model
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| serial | object |  | No |
+| serial | { **"datetime"**: [listener](#listener-model) } |  | No |
 
-#### amateur_telm_results_format
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| serial | [amateur_telemetry_format](#amateur_telemetry_format) |  | No |
-
-#### recovery_results_format
+#### amateur_query_full_results_format Model
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| recovery_results_format | array |  |  |
+| amateur_query_full_results_format | [ [amateur_telemetry_format](#amateur_telemetry_format-model) ] |  |  |
 
-#### telemetry_format
+#### amateur_query_results_format Model
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| serial | { **"datetime"**: [amateur_telemetry_format](#amateur_telemetry_format-model) } |  | No |
+
+#### amateur_telm_results_format Model
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| serial | [amateur_telemetry_format](#amateur_telemetry_format-model) |  | No |
+
+#### recovery_results_format Model
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| recovery_results_format | [ [recovery_object](#recovery_object-model) ] |  |  |
+
+#### telemetry_format Model
 
 SondeHub telemetry format
 
@@ -571,15 +579,15 @@ SondeHub telemetry format
 | software_version | string | Version of the decoding software e.g. '1.4.0', '20210115'  | Yes |
 | uploader_callsign | string | Callsign of the uploader Arbitrary string. Uploader position information and other metadata will be handled separately, but will need to match this callsign to enable calculation of listener statistics.  | Yes |
 | time_received | dateTime | The time the telemetry packet was received. UTC time in YYYY-MM-DDTHH:MM:SS.SSSSSSZ format.  | Yes |
-| manufacturer | string | Radiosonde Manufacturer, as determined from the transmit modulation and high-level packet format.<br>_Enum:_ `"Vaisala"`, `"Graw"`, `"Meteomodem"`, `"Intermet Systems"`, `"Lockheed Martin"`, `"Meteo-Radiy"`, `"Meteosis"`, `"Meisei"` | Yes |
-| type | string | The high-level radiosonde model, as can be determined just from the transmit modulation and high-level packet format.<br>_Enum:_ `"RS41"`, `"DFM"`, `"M10"`, `"M20"`, `"iMet-4"`, `"iMet-50"`, `"iMet-54"`, `"LMS6-400"`, `"LMS6-1680"`, `"MRZ"`, `"MTS01"`, `"iMS-100"`, `"RS-11G"` | Yes |
+| manufacturer | string | Radiosonde Manufacturer, as determined from the transmit modulation and high-level packet format.<br>*Enum:* `"Vaisala"`, `"Graw"`, `"Meteomodem"`, `"Intermet Systems"`, `"Lockheed Martin"`, `"Meteo-Radiy"`, `"Meteosis"`, `"Meisei"` | Yes |
+| type | string | The high-level radiosonde model, as can be determined just from the transmit modulation and high-level packet format.<br>*Enum:* `"RS41"`, `"DFM"`, `"M10"`, `"M20"`, `"iMet-4"`, `"iMet-50"`, `"iMet-54"`, `"LMS6-400"`, `"LMS6-1680"`, `"MRZ"`, `"MTS01"`, `"iMS-100"`, `"RS-11G"` | Yes |
 | serial | string | Radiosonde Serial Number. Where possible this should be in the format which matches the sticker/label on the radiosonde itself iMet-1/iMet-4 sondes do not provide a serial number, and so auto_rx [generates](https://github.com/projecthorus/radiosonde_auto_rx/wiki/Model-Specific-Notes#intermet-imet-1--imet-4) a serial number based on launch time and transmit frequency. DFM sondes do not regularly transmit their serial number, and so data from these sondes should not be uploaded before the serial number is known.  | Yes |
 | frame | number (integer) | Frame Number, ideally unique over the entire flight. Should be taken from the telemetry. For some radiosondes (DFM, M10, M20), the datetime (converted to a unix time) is used instead of the provided frame number.  | Yes |
 | datetime | dateTime | Date/Time from the sonde's GPS, provided in YYYY-MM-DDTHH:MM:SS.SSSSSSZ format Some sondes (e.g. iMet, LMS6) do not provide the date portion of the timestamp. In this situation, the date portion should be added on by the receiver. An example of how to handle this problem is [available here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/autorx/sonde_specific.py#L13).  | Yes |
 | lat | double | Latitude (decimal degrees) | Yes |
 | lon | double | Longitude (decimal degrees) | Yes |
 | alt | double | Altitude (metres) | Yes |
-| subtype | string | Detailed Radiosonde Model Type, as determined through analysis of the telemetry.<br>_Enum:_ `"RS41-SG"`, `"RS41-SGP"`, `"RS41-SGM"`, `"DFM06"`, `"DFM09"`, `"DFM09P"`, `"DFM17"`, `"M10"`, `"M20"`, `"MRZ-H1"` | No |
+| subtype | string | Detailed Radiosonde Model Type, as determined through analysis of the telemetry.<br>*Enum:* `"RS41-SG"`, `"RS41-SGP"`, `"RS41-SGM"`, `"DFM06"`, `"DFM09"`, `"DFM09P"`, `"DFM17"`, `"M10"`, `"M20"`, `"MRZ-H1"` | No |
 | frequency | float | Transmit frequency of the radiosonde in MHz. | No |
 | temp | float | Measured Temperature (deg C) | No |
 | humidity | float | Measured Relative Humidity (%) | No |
@@ -595,7 +603,7 @@ SondeHub telemetry format
 | uploader_position | [ double ] | Station position, as a list [lat, lon, alt]. | No |
 | uploader_antenna | string | Station antenna/receiver information, free-text string. | No |
 
-#### amateur_telemetry_format
+#### amateur_telemetry_format Model
 
 SondeHub amateur balloon telemetry format
 
@@ -626,9 +634,9 @@ SondeHub amateur balloon telemetry format
 | uploader_antenna | string | Station antenna/receiver information, free-text string. | No |
 | telemetry_hidden | boolean | This field is usually set by the server and usually does not need to be set when uploading. This controls if the data should be shown in default dashboards and the website. | No |
 | historical | boolean | Set this to true if uploading data in the past | No |
-| upload_time | date-time | Set by the server to indicate the servers received time. Not not set this when uploading. | Yes |
+| upload_time | dateTime | Set by the server to indicate the servers received time. Not not set this when uploading. | Yes |
 
-#### listener_stats
+#### listener_stats Model
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
@@ -648,7 +656,7 @@ SondeHub amateur balloon telemetry format
   }
 }</pre>
 
-#### listener
+#### listener Model
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
@@ -656,12 +664,13 @@ SondeHub amateur balloon telemetry format
 | software_version | string | Software version number,  e.g. 1.5.1 | No |
 | uploader_callsign | string | Station callsign, # e.g. CHANGEME_AUTO_RX | No |
 | uploader_position | [ double ] | Station position, as a list [lat, lon, alt] Note: This may be set to null, which will result in the station position not appearing on the map. | No |
+| uploader_radio | string | Uploader's radio description | No |
 | uploader_antenna | string | Uploader's antenna description | No |
 | uploader_contact_email | string | Optional contact e-mail, to assist SondeHub admins in resolving faults. e.g. user_contact_email@host.com | No |
 | mobile | boolean | Indicates that the station is mobile, and should appear as a chase car on the tracker map. Set to false if this is a fixed station. | No |
 
-#### predictions
+#### predictions Model
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| predictions | array |  |  |
+| predictions | [ { **"vehicle"**: string, **"time"**: dateTime, **"latitude"**: number, **"longitude"**: number, **"altitude"**: number, **"ascent_rate"**: number, **"descent_rate"**: number, **"burst_altitude"**: number, **"landed"**: , **"data"**: string } ] |  |  |
