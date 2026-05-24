@@ -150,6 +150,7 @@ Our current list of non-WMO sites is below:
 -121: Potenza CNR - ISM (Italy)
 -122: Saint Jacques de Compostelle (Spain)
 -123: Karlsborg North (Sweden)
+-124: St. Cloud University (United States)
 ```
 
 
