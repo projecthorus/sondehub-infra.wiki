@@ -48,5 +48,5 @@ Field | Type | Description | Notes
 ------|------|-------------|------
 `snr` | float | Signal-to-Noise ratio of the received signal, in dB
 `rssi` | float | Received-Signal-Strength-Indication of the radiosonde signal, nominally in dBm
-`uploader_position` | list | Station position, as a list [lat, lon, alt]
+`uploader_position` | list | Station position, as a list [lat, lon, alt] | This is converted to two fields, `uploader_position` containing `"lat, lon"` and `uploader_alt` on data ingest.
 `uploader_antenna` | string | Station antenna information, free-text string.
