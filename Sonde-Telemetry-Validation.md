@@ -9,6 +9,7 @@ We ask that developers contact us, either via email (support@sondehub.org) or vi
   * GPS vs UTC time issues - the SondeHub convention is to use whatever time is provided by the sonde as-is, *unless* GPS leap second information is included in the telemetry. For example, most Vaisala RS41 sondes transmit GPS time - this is what is uploaded to SondeHub without any conversions. (There is some subtlety around newer RS41 position/time packets, these do actually provide UTC time).
   * Truncating or rounding of times to the nearest second - many radiosondes transmit fractional seconds, please include these to millisecond precision (e.g. 00.000)
   * For sonde types that only transmit HH:MM:SS, issues around addition of the date portion around a day boundary (00:00Z)
+  * Using local system time instead of the time transmitted by the radiosonde! Do not do this!!
 
 * Excessive floating point precision - we don't need full floating point accuracy! Have a look what other uploaders produce and base the uploaded precision on that.
 
