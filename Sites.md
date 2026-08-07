@@ -152,6 +152,7 @@ Our current list of non-WMO sites is below:
 -123: Karlsborg North (Sweden)
 -124: St. Cloud University (United States)
 -125: UniKoeln (Germany)
+-126: Sinthern (Germany)
 ```
 
 
