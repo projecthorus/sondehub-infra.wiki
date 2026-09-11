@@ -13,6 +13,7 @@ Code | Description | Client should retry
 50x | Server busy | Yes, up to 5 times.
 
 All responses contain text which details any errors that have occurred when processing submitted data. If you receive anything other than a 200 or 50x response, this response text should be displayed to your users to assist in diagnosing what the issues may be.
+
 # SondeHub
 SondeHub v2 API
 
@@ -405,7 +406,7 @@ Adds a recovery object to the SondeHub database to indicate if a radiosonde was 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ------ |
 | Date | header | <day-name>, <day> <month> <year> <hour>:<minute>:<second> UTC as per RFC7231. This is used to calculate receiver time offset for correcting clients that have the incorrect time. | Yes | dateTime |
-| User-Agent | header | The software and version performing the telemetry upload, eg:  `autorx-1.4.1-beta5` | No | string |
+| User-Agent | header | The software and version performing the telemetry upload, eg:  `chasemapper` | No | string |
 | body | body |  | Yes | [recovery_object](#recovery_object-model) |
 
 ##### Responses
@@ -433,6 +434,7 @@ Use this to get the recovery data
 | lon | query | Longitude - if specified, lat and distance are required Eg:  138.6007 | No | number |
 | distance | query | Distance in meters - if specified, lat and lon are required | No | number |
 | last | query | How far back to search in seconds. Defaults to 3 days. Set to 0 for all | No | number |
+| datetime | query | End time to query as an ISO-8601 time string. Defaults to now. Example: `2021-02-02T11:27:38.634Z` | No | dateTime |
 
 ##### Responses
 
@@ -507,14 +509,16 @@ Site
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| datetime | dateTime | Time that the radiosonde was recovered | No |
 | serial | string | Serial number of the radiosonde | Yes |
 | lat | double | Latitude (decimal degrees) of the recovery location | Yes |
 | lon | double | Longitude (decimal degrees) of the recovery location | Yes |
 | alt | double | Altitude (metres) of the recovery location | Yes |
-| recovered | boolean | was this recovery attempt was successful | Yes |
-| recovered_by | string | callsign or name of the person who recovered the sonde | Yes |
-| description | string | Description of the recovery effort | No |
+| recovered | boolean | Was this recovery attempt successful | Yes |
+| planned | boolean | Is this sonde planned to be recovered later | No |
+| recovered_by | string | Callsign or name of the person who recovered the sonde | Yes |
+| description | string | Description of the recovery effort | Yes |
+| recovery_software | string | Software used to report the recovery (e.g. chasemapper) | Yes |
+| datetime | dateTime | Datetime when the report was submitted. This field is added server-side and does not need to be included by the client. | No |
 
 #### recovery_stats Model
 
