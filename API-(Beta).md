@@ -14,8 +14,9 @@ Code | Description | Client should retry
 
 All responses contain text which details any errors that have occurred when processing submitted data. If you receive anything other than a 200 or 50x response, this response text should be displayed to your users to assist in diagnosing what the issues may be.
 
-# IMPORTANT - Do not regularly poll these APIs!
-We are seeing a lot of software polling these APIs far more regularly than is required. We have a [Websockets MQTT feed](https://github.com/projecthorus/sondehub-infra/wiki/MQTT-Websockets) which is the recommended way of accessing 'live' data - do NOT perform regular polls of our APIs. You should only need to poll for historical data *once*, then switch to using data arriving via Websockets MQTT. 
+> [!CAUTION] 
+> # IMPORTANT - Do not regularly poll these APIs!
+> We are seeing a lot of software polling these APIs far more regularly than is required. We have a [Websockets MQTT feed](https://github.com/projecthorus/sondehub-infra/wiki/MQTT-Websockets) which is the recommended way of accessing 'live' data - do NOT perform regular polls of our APIs. You should only need to poll for historical data *once*, then switch to using data arriving via Websockets MQTT. 
 
 # SondeHub
 SondeHub v2 API
