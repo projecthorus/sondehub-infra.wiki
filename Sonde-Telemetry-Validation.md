@@ -1,15 +1,18 @@
-Due to an increase in the number of new software uploading telemetry to SondeHub, and wanting to avoid playing whack-a-mole as we find new software uploading invalid telemetry, we have decided to block new software types by default.
+Due to an increase in the number of new software uploading telemetry to SondeHub (mostly LLM-written), and wanting to avoid playing whack-a-mole as we find new software uploading invalid telemetry, we have decided to block new software types by default.
 
 We ask that developers contact us, either via email (support@sondehub.org) or via our Discord ( https://sondehub.org/go/discord ) to coordinate testing and validation of the uploaded telemetry data.
+
+Please read through the below to avoid wasting our time going through the same issues we've encountered numerous times. Also please don't just copy-and-paste LLM responses in emails to us - we want to talk to an actual person.
 
 # Common Issues
 ## Common Telemetry Problems
 
 * Incorrect date/times, including:
+  * Using local system time instead of the time transmitted by the radiosonde! Do not do this!!
   * GPS vs UTC time issues - the SondeHub convention is to use whatever time is provided by the sonde as-is, *unless* GPS leap second information is included in the telemetry. For example, most Vaisala RS41 sondes transmit GPS time - this is what is uploaded to SondeHub without any conversions. (There is some subtlety around newer RS41 position/time packets, these do actually provide UTC time).
   * Truncating or rounding of times to the nearest second - many radiosondes transmit fractional seconds, please include these to millisecond precision (e.g. 00.000)
-  * For sonde types that only transmit HH:MM:SS, issues around addition of the date portion around a day boundary (00:00Z)
-  * Using local system time instead of the time transmitted by the radiosonde! Do not do this!!
+  * For sonde types that only transmit HH:MM:SS, be careful of issues around addition of the date portion around a day boundary (00:00Z), especially if the sonde is sending GPS time. Refer [here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/autorx/sonde_specific.py#L13) for an example of how to handle this situation.
+
 
 * Excessive floating point precision - we don't need full floating point accuracy! Have a look what other uploaders produce and base the uploaded precision on that.
 
@@ -18,11 +21,11 @@ We ask that developers contact us, either via email (support@sondehub.org) or vi
 * Uploading telemetry one-packet-at-a-time - We ask that you queue up telemetry packets and upload as a Gzipped bundle at a minimum of every 15 seconds. For some radiosonde types (DFM, C50) we recommend that uploads occur every 30 seconds for our [z-check](https://github.com/projecthorus/sondehub-infra/wiki/DFM-radiosonde-above-1000-and-not-enough-data-to-perform-z-check) to work reliably.
 
 # Getting JSON data to compare against
-We recommend that while testing your new software, that you run 'known good' software such as [radiosonde_auto_rx](https://github.com/projecthorus/radiosonde_auto_rx/wiki) or [rdz_ttgo_sonde](https://github.com/dl9rdz/rdz_ttgo_sonde) and compare the decoded data. If there's enough other receivers in your area decoding and uploading data, you may just be able to make use of data from the SondeHub database.
+We recommend that while testing your new software, that you run 'known good' software such as [radiosonde_auto_rx](https://github.com/projecthorus/radiosonde_auto_rx/wiki) and compare the decoded data. If there's enough other receivers in your area decoding and uploading data, you may just be able to make use of data from the SondeHub database.
 
 Once a sonde shows up on SondeHub, you can obtain the JSON data for each sonde at the api `https://api.v2.sondehub.org/sonde/serial_here` e.g. `https://api.v2.sondehub.org/sonde/X1234567`.
 
-You can also look at the raw uploaded telemetry on the Grafana Radiosonde Dashboards. To access these, locate a radiosonde on Sondehub.org, then look for the 'Plots' button in the sonde information pane on the left of the map. On the dashboard, scroll down and look for the 'logs' pane.
+You can also look at the raw uploaded telemetry on the Grafana Radiosonde Dashboards. To access these, locate a radiosonde on Sondehub.org, then look for the 'Plots' button in the sonde information pane on the left of the map. On the dashboard, scroll down and look for the 'logs' pane. Note that this data leaves out 'hot' database after 3 days, and from then on you will need to use the API.
 
 # Submitting Data for Validation
 To make it easy for us to compare your data with other receivers, we ask that you receive as much of an actual radiosonde flight as you can, and log every JSON object that would have been uploaded to SondeHub, to disk. One-line-per-object is ideal, but a list of objects is also fine. We would like a sample of data for each radiosonde type that you intend to support.
