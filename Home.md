@@ -6,6 +6,19 @@ We have also recently supported collecting and [displaying](https://amateur.sond
 
 Radiosonde and Amateur balloon telemetry data captured in the SondeHub database is licensed under [Creative Commons BY-SA v2.0](https://creativecommons.org/licenses/by-sa/2.0/). 
 
+## Supporting Us
+The big ElasticSearch cluster that drives Sondehub is certainly not free to operate! You can help support us with a small monthly donation via Patreon: https://www.patreon.com/sondehub
+
+
+## Contacts
+For SondeHub questions and other support, please email us at: support@sondehub.org
+
+You can also contact us directly at:
+* [Mark Jessop](https://github.com/darksidelemm) - vk5qi@rfhead.net
+* [Michaela Wheeler](https://github.com/TheSkorm) - radiosonde@michaela.lgbt
+
+You also find us in the [SondeHub Discord Server](https://sondehub.org/go/discord).
+
 ## Dashboard
 You can find the SondeHub infrastructure dashboard [here](https://cloudwatch.amazonaws.com/dashboard.html?dashboard=SondeHub&context=eyJSIjoidXMtZWFzdC0xIiwiRCI6ImN3LWRiLTE0Mzg0MTk0MTc3MyIsIlUiOiJ1cy1lYXN0LTFfZ2NlT3hwUnp0IiwiQyI6IjNuOWV0Y2ZxZm9zdm11aTc0NTYwMWFzajVzIiwiSSI6InVzLWVhc3QtMTo0ODI5YmQ4MC0yZmYzLTQ0MDktYjI1ZS0yOTE4MTM5YTgwM2MiLCJNIjoiUHVibGljIn0=).
 
@@ -63,15 +76,3 @@ Meteolabor | SRS-C50 | :heavy_check_mark: | :x: | :x: | :x: | :x: | :x:
 \* Limited weather support see [RS41Tracker Changelog](http://escursioni.altervista.org/Radiosonde/dl.php?name=ChangeLog.txt)
 
 \* Limited weather support see [SDRangel Data Table](https://github.com/f4exb/sdrangel/blob/master/plugins/channelrx/demodradiosonde/readme.md#received-data-table)
-
-## Supporting Us
-The big ElasticSearch cluster that drives Sondehub is certainly not free to operate! You can help support us with a small monthly donation via Patreon: https://www.patreon.com/sondehub
-
-## Contacts
-For SondeHub questions and other support, please email us at: support@sondehub.org
-
-You can also contact us directly at:
-* [Mark Jessop](https://github.com/darksidelemm) - vk5qi@rfhead.net
-* [Michaela Wheeler](https://github.com/TheSkorm) - radiosonde@michaela.lgbt
-
-You can often find us in the #highaltitude IRC Channel on Libera Chat.
