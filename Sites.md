@@ -153,6 +153,7 @@ Our current list of non-WMO sites is below:
 -124: St. Cloud University (United States)
 -125: UniKoeln (Germany)
 -126: Sinthern (Germany)
+-127: Urban Sky Tallahassee (United States)
 ```
 
 
