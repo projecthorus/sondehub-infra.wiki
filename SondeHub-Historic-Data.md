@@ -25,9 +25,16 @@ frames = sondehub.download(serial="serial", datetime_prefix="2018-10-01")
 Since data is stored in Amazon it can be downloaded quickly from an EC2 instance rather than downloading the data to your local machine. You can utilise Amazons SDKs or CLI to do this. 
 
 #### CLI Example
-```sh
-aws s3 cp --no-sign-request s3://sondehub-history/serial/{serial}.json.gz /tmp/sonde_data
+Configure .aws/config  with:
 ```
+[profile sondehub]
+endpoint_url = https://sondehub.org
+s3 =
+    addressing_style = virtual
+```
+Use CLI:
+```sh
+aws s3 cp --profile sondehub --no-sign-request s3://history/serial/{SERIAL}.json.gz /tmp/sonde_data
 
 Data Types and Structure
 ==
@@ -63,7 +70,7 @@ Some important notes:
     }
 ```
 ### Data Structure
-The S3 bucket `sondehub-history` is partitioned into `/date/` (summary data), `/launchsites/` (summary data) and `/serial/{serial}.json.gz`. S3 might not contain the latest data and it may take up to 24 hour to become uploaded.
+The S3 bucket `https://history.sondehub.org` is partitioned into `/date/` (summary data), `/launchsites/` (summary data) and `/serial/{serial}.json.gz`. S3 might not contain the latest data and it may take up to 24 hour to become uploaded.
 
 Summary data contains the first, highest and last frame of a flight. 
 
