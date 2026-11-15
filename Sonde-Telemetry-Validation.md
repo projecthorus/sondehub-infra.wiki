@@ -9,11 +9,11 @@ Please read through the below to avoid wasting our time going through the same i
 
 * Incorrect date/times, including:
   * Using local system time instead of the time transmitted by the radiosonde! Do not do this!!
-  * GPS vs UTC time issues - the SondeHub convention is to use whatever time is provided by the sonde as-is, *unless* GPS leap second information is included in the telemetry. For example, most Vaisala RS41 sondes transmit GPS time - this is what is uploaded to SondeHub without any conversions. (There is some subtlety around newer RS41 position/time packets, these do actually provide UTC time).
-  * Truncating or rounding of times to the nearest second - many radiosondes transmit fractional seconds, please include these to millisecond precision (e.g. 00.000)
-  * For sonde types that only transmit HH:MM:SS, be careful of issues around addition of the date portion around a day boundary (00:00Z), especially if the sonde is sending GPS time. Refer [here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/autorx/sonde_specific.py#L13) for an example of how to handle this situation.
+  * GPS vs UTC time issues - the SondeHub convention is to use whatever time is provided by the sonde as-is, *unless* GPS leap second information is included in the telemetry. For example, most Vaisala RS41 sondes transmit GPS time - this is what is uploaded to SondeHub without any conversions. (There is some subtlety around newer RS41 position/time packets, these do actually provide UTC time, to 10 ms precision).
+  * Truncating or rounding of times to the nearest second - many radiosondes transmit fractional seconds, please include these to millisecond precision (e.g. 01.998)
+  * For sonde types that only transmit HH:MM:SS, be careful of issues around addition of the date portion around a day boundary (00:00Z), especially if the sonde is sending GPS time. If the system time and UTC or GPS get of sync by even a few seconds, you can end up with invalid dates uploaded. Refer [here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/autorx/sonde_specific.py#L13) for an example of how to handle this situation.
 
-* Excessive floating point precision - we don't need full floating point accuracy! Have a look what other uploaders produce and base the uploaded precision on that.
+* Excessive floating point precision - we don't need full floating point accuracy! Have a look what other software produces and base the uploaded precision on that.
 
 ## Common Uploading Problems
 * Excessive uploading of listener position - you only need to upload a stationary listener position every few hours. auto_rx defaults to every 6 hours! 
@@ -30,6 +30,8 @@ We recommend that while testing your new software, that you run 'known good' sof
 Once a sonde shows up on SondeHub, you can obtain the JSON data for each sonde at the api `https://api.v2.sondehub.org/sonde/serial_here` e.g. `https://api.v2.sondehub.org/sonde/X1234567`.
 
 You can also look at the raw uploaded telemetry on the Grafana Radiosonde Dashboards. To access these, locate a radiosonde on Sondehub.org, then look for the 'Plots' button in the sonde information pane on the left of the map. On the dashboard, scroll down and look for the 'logs' pane. Note that this data leaves out 'hot' database after 3 days, and from then on you will need to use the API.
+
+Compare your generated JSON against known-good decoders like radiosonde_auto_rx or rdzTTGOsonde. 
 
 # Submitting Data for Validation
 To make it easy for us to compare your data with other receivers, we ask that you receive as much of an actual radiosonde flight as you can (ideally at least 30 minutes of telemetry), and log every JSON object that would have been uploaded to SondeHub, to disk. One-line-per-object is ideal, but a list of objects is also fine.
