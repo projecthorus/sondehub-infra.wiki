@@ -14,7 +14,7 @@ This page provides some guidance on the serial number formats used by SondeHub, 
 ## RS41-NG (United States National Weather Service Variant)
 * **Location:** _**Use the number on the sensor stalk (see image above), not the number on the sticker!**_
 * **Format:** One letter, followed by 7 numbers e.g. T1234567 
-  * More information on the serial number format is [available here.](https://www.vaisala.com/sites/default/files/documents/Vaisala-Radiosonde-RS41-Serial-Number-2021.pdf)
+  * More information on the serial number format is [available here.](https://www.vaisala.com/sites/default/files/documents/Vaisala-Radiosonde-RS41-serial-number-9.2024_0.pdf)
 
 The format on the sticker is YYDDD-xxXXXX, which can be translated into the 'regular' format, by converting:
 - YY to a letter based on the PDF linked above.
