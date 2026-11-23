@@ -9,7 +9,7 @@ Please read through the below to avoid wasting our time going through the same i
 
 * Incorrect date/times, including:
   * Using local system time instead of the time transmitted by the radiosonde! Do not do this!!
-  * GPS vs UTC time issues - the SondeHub convention is to use whatever time is provided by the sonde as-is, *unless* GPS leap second information is included in the telemetry. For example, most Vaisala RS41 sondes transmit GPS time - this is what is uploaded to SondeHub without any conversions. (There is some subtlety around newer RS41 position/time packets, these do actually provide UTC time, to 10 ms precision).
+  * GPS vs UTC time issues - the SondeHub convention is to use whatever time is provided by the sonde as-is, *unless* GPS leap second information is included in the telemetry. For example, most Vaisala RS41 sondes transmit GPS time - this is what is uploaded to SondeHub without any conversions. (There is some subtlety around newer RS41 position/time packets, these do actually provide UTC time, to 10 ms precision, but these are not yet that common).
   * Truncating or rounding of times to the nearest second - many radiosondes transmit fractional seconds, please include these to millisecond precision (e.g. 01.998)
   * For sonde types that only transmit HH:MM:SS, be careful of issues around addition of the date portion around a day boundary (00:00Z), especially if the sonde is sending GPS time. If the system time and UTC or GPS get of sync by even a few seconds, you can end up with invalid dates uploaded. Refer [here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/autorx/sonde_specific.py#L13) for an example of how to handle this situation.
 
