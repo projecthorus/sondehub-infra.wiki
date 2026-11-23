@@ -11,7 +11,9 @@ Instead, please consider integrating the known-good decoders rather than 'reimpl
 
 Also - _we are tired._
 
-SondeHub is a hobby project for us, and it was meant to be fun. Recently we have had to spend much more time trying to deal with the fallout of more and more LLM generated software scraping our APIs without much thought, and often incorrectly, resulting in our operating costs going up and up. We get it - LLMs have made software development more accessible, but it's also increasing the burden on those that have to deal with the outputs of it. This is all quickly becoming less and less fun for us. 
+SondeHub is a hobby project for us, and it was meant to be fun. Recently we have had to spend much more time trying to deal with the fallout of more and more LLM generated software scraping our APIs without much thought, and often incorrectly, resulting in our operating costs going up and up. 
+
+We get it - LLMs have made software development more accessible, and it's fun to throw together something that seems functional in a day or two. However, it's also increasing the burden on those that have to deal with the results of it. This is all quickly becoming less and less fun for us. 
 
 It doesn't help when we receive entirely LLM-generated emails from people that have gone and and used an LLM to (re)implement yet another radiosonde decoder, and then the next day sent us telemetry samples that have clear problems that are already described on this page. We are running out of patience and time, and at some point we will likely end up just denying applications from LLM-generated software, unless it is wrapping known-good decoders.  
 
