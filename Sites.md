@@ -154,6 +154,7 @@ Our current list of non-WMO sites is below:
 -125: UniKoeln (Germany)
 -126: Sinthern (Germany)
 -127: Urban Sky Tallahassee (United States)
+-128: Snowdonia Space Centre (Wales)
 ```
 
 
