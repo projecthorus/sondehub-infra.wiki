@@ -4,6 +4,9 @@ We ask that developers contact us, either via email (support@sondehub.org) or vi
 
 Please read through the below to avoid wasting our time going through the same issues we've encountered numerous times. Also please don't just copy-and-paste LLM responses in emails to us - we want to talk to an actual person.
 
+## Currently Allowed Software / Versions
+The currently list of allowed software and versions is within [this YAML file](https://github.com/projecthorus/sondehub-infra/blob/main/lambda/software_versions.yaml) within the sondehub-infra repository. Some software may have specific minimum software versions required for some radiosonde types.
+
 ## Notes on LLM-written and Closed-Source Software
 SondeHub and the wider radiosonde-hunting community is built around open-source software. We have fairly low tolerance for new developers essentially 'ripping off' the excellent reverse-engineering work done by the likes of rs1729 and claiming it's their own work (what else do you think your LLM was trained on?). We have even less tolerance when the result is kept closed-source, to the point that we will likely not be accepting any new submissions from closed-source software.
 
