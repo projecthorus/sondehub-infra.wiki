@@ -14,7 +14,7 @@ In the second half of 2026, we started to see a significant increase in API call
 With further investigation, we found that much of this was from LLM-generated software incorrectly using our APIs. Some examples of what we have seen include:
 * Regular polling of APIs (sometimes at absurd update rates), even though we [explicitly state](https://github.com/projecthorus/sondehub-infra/wiki/API-(Beta)#important---do-not-regularly-poll-these-apis) not to do this.
 * Queries for radiosondes that don't exist.
-* Large-scale scraping of our S3 bucket.
+* Large-scale scraping of our S3 bucket, in ways that add to our costs.
 
 Rate limiting of API calls is one of our only options to reduce our costs right now. If the situation doesn't improve then we may be forced to move to even more restrictive approaches like requiring API keys.
 
