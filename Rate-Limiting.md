@@ -3,7 +3,7 @@ If you're found your way to this page via a SondeHub API call (e.g. https://api.
 
 In most cases, rate limiting will be removed after 10 minutes. Go have a coffee and then try again!
 
-In some cases of significant API abuse, we may block IP addresses, subnets, or user-agents. If you think this has happened to you, please contact us at support@sondehub.org
+In some cases of significant API abuse, we may block IP addresses, subnets, or user-agents. In these cases we will return a HTTP 403 Forbidden code. If you think this has happened to you, please contact us at support@sondehub.org
 
 
 ## Why are we rate limiting API calls?
