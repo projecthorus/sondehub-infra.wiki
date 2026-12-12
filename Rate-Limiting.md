@@ -15,8 +15,11 @@ With further investigation, we found that much of this was from LLM-generated so
 * Regular polling of APIs (sometimes at absurd update rates), even though we [explicitly state](https://github.com/projecthorus/sondehub-infra/wiki/API-(Beta)#important---do-not-regularly-poll-these-apis) not to do this.
 * Queries for radiosondes that don't exist.
 * Large-scale scraping of our S3 bucket, in ways that add to our costs.
+* Hundreds of simultaneous connections to our websockets feed.
 
 Rate limiting of API calls is one of our only options to reduce our costs right now. If the situation doesn't improve then we may be forced to move to even more restrictive approaches like requiring API keys.
+
+Unfortunately the way rate limiting had to be implemented means that regular users of the SondeHub-Tracker may end up being affected. We're hoping these situations are few, but if you do have issues please let us know.
 
 You can read more about the problems we have been facing here:
 * https://sprocketfox.io/xssfox/2026/12/02/sondehub-llms/
