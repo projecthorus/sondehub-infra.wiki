@@ -9,7 +9,7 @@ With further investigation, we found that much of this was from LLM-generated so
 * Regular polling of APIs (sometimes at absurd update rates), even though we [explicitly state](https://github.com/projecthorus/sondehub-infra/wiki/API-(Beta)#important---do-not-regularly-poll-these-apis) not to do this.
 * Queries for radiosondes that don't exist.
 * Large-scale scraping of our S3 bucket, in ways that add to our costs.
-* Hundreds of simultaneous connections to our websockets feed.
+* Hundreds of simultaneous connections to our websockets feed from the same IP address (one should be enough!).
 
 You can read more about the problems we have been facing here:
 * https://sprocketfox.io/xssfox/2026/12/02/sondehub-llms/
