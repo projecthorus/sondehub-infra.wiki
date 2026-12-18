@@ -17,6 +17,8 @@ You can read more about the problems we have been facing here:
 ## What can I use instead?
 [WebSockets](https://github.com/projecthorus/sondehub-infra/wiki/MQTT-Websockets) contains a live stream of predictions for radiosondes that SondeHub sees. You can subscribe to either all predictions or specific serial numbers.
 
+You can also [run your own Tawhiri instance](https://github.com/projecthorus/tawhiri-docker-compose).
+
 ## Getting access to the predictor APIs / I was blocked by mistake.
 
 If you:
