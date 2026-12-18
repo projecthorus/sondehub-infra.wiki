@@ -1,0 +1,27 @@
+## Why are we limiting access to the predictor?
+Mainly because the increased API usage due to LLM-generated software is driving up our costs. We are a community supported project (primarily via our [Patreon](http://sondehub.org/go/patreon)), however our monthly costs are now higher than the donations we receive.
+
+Predictions are very expensive for SondeHub to host as they are often uncachable and contain a lot of data. Often people are polling the predictor every minute to get the latest prediction.
+
+In the second half of 2026, we started to see a significant increase in API calls and outbound traffic (above our usual usage increase over time). As an example, our outbound API traffic (not including websockets, or S3 access) increased from 30GB/day in May, to 70GB/day in November. 
+
+With further investigation, we found that much of this was from LLM-generated software incorrectly using our APIs. Some examples of what we have seen include:
+* Regular polling of APIs (sometimes at absurd update rates), even though we [explicitly state](https://github.com/projecthorus/sondehub-infra/wiki/API-(Beta)#important---do-not-regularly-poll-these-apis) not to do this.
+* Queries for radiosondes that don't exist.
+* Large-scale scraping of our S3 bucket, in ways that add to our costs.
+* Hundreds of simultaneous connections to our websockets feed.
+
+You can read more about the problems we have been facing here:
+* https://sprocketfox.io/xssfox/2026/12/02/sondehub-llms/
+
+## What can I use instead?
+[WebSockets](https://github.com/projecthorus/sondehub-infra/wiki/MQTT-Websockets) contains a live stream of predictions for radiosondes that SondeHub sees. You can subscribe to either all predictions or specific serial numbers.
+
+## Getting access to the predictor APIs / I was blocked by mistake.
+
+If you:
+- think your access has been removed by mistake
+- you have a genuinely unique, interesting and opensource idea that requires the predictor 
+- if you are contributing to SondeHub's ongoing hosting costs
+
+We may be able to arrange access. Contact us via email support@sondehub.org and provide your apps details and expected usage.
