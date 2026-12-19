@@ -19,6 +19,8 @@ You can read more about the problems we have been facing here:
 
 You can also [run your own Tawhiri instance](https://github.com/projecthorus/tawhiri-docker-compose) using the docker-compose files we have provided.
 
+If you're looking to run predictions over a smaller geographical area, then using [cusf_predictor_wrapper](https://github.com/darksidelemm/cusf_predictor_wrapper) may be more suitable, as this will download smaller portions of the GFS models, and can also make use of the higher spatial and time resolution 0p25/1hr model. 
+
 ## Getting access to the predictor APIs / I was blocked by mistake.
 
 If you:
