@@ -15,7 +15,7 @@ You can read more about the problems we have been facing here:
 * https://sprocketfox.io/xssfox/2026/12/02/sondehub-llms/
 
 ## What can I use instead?
-[WebSockets](https://github.com/projecthorus/sondehub-infra/wiki/MQTT-Websockets) contains a live stream of predictions for radiosondes that SondeHub sees. You can subscribe to either all predictions or specific serial numbers.
+[WebSockets](https://github.com/projecthorus/sondehub-infra/wiki/MQTT-Websockets) contains a live stream of predictions for radiosondes that SondeHub sees. You can subscribe to either all predictions or specific serial numbers. This also works for amateur 
 
 You can also [run your own Tawhiri instance](https://github.com/projecthorus/tawhiri-docker-compose) using the docker-compose files we have provided.
 
@@ -25,7 +25,9 @@ If you're looking to run predictions over a smaller geographical area, then usin
 
 If you:
 - think your access has been removed by mistake
-- you have a genuinely unique, interesting and opensource idea that requires the predictor 
-- if you are contributing to SondeHub's ongoing hosting costs
+- you have a genuinely unique, interesting and open-source idea that requires the predictor 
+- or if you are contributing to SondeHub's ongoing hosting costs (e.g. via our [Patreon](https://sondehub.org/go/patreon))
 
-We may be able to arrange access. Contact us via email support@sondehub.org and provide your apps details and expected usage.
+We may be able to arrange access. Contact us via email support@sondehub.org and provide your apps details, in particular:
+- Your applications user-agent, or if it's a website, the domain name it is hosted on.
+- The expected amount of API usage (e.g. number of API calls per day)
