@@ -44,4 +44,7 @@ These feeds provide newly seen sondes/balloons and listeners. They should be a s
 * **reverse-prediction/{serial}** a specific sondes predictions (preferred)
 * **prediction/#** all predictions - try to avoid
 * **reverse-prediction/#** all reverse predictions
+* **amateur-prediction/{callsign}** Amateur balloon predictions, for specific callsigns
+* **amateur-prediction/#** All amateur balloon predictions. 
+
 
