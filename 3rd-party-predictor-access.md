@@ -15,8 +15,16 @@ You can read more about the problems we have been facing here:
 * https://sprocketfox.io/xssfox/2026/12/02/sondehub-llms/
 
 ## What can I use instead?
-[WebSockets](https://github.com/projecthorus/sondehub-infra/wiki/MQTT-Websockets) contains a live stream of predictions for radiosondes that SondeHub sees. You can subscribe to either all predictions or specific serial numbers. This also works for amateur 
 
+### Websockets/MQTT Feed
+Our [WebSockets](https://github.com/projecthorus/sondehub-infra/wiki/MQTT-Websockets) contains a live stream of predictions for radiosondes that SondeHub sees. You can subscribe to either all predictions or (preferably) specific serial numbers.
+
+Predictions are run every 60 seconds for every live radiosonde, based on telemetry data we receive from contributors, and parameters from our [Launch site database](https://github.com/projecthorus/sondehub-infra/wiki/Sites) (or sensible defaults if we don't have any site information). 
+For almost all live radiosonde tracking use-cases, the MQTT feed is an appropriate solution. 
+
+The same MQTT feed can provide live predictions for amateur balloons, however for amateur balloons the prediction parameters are defined on a per-callsign basis, with parameters [submitted by the flight operator](https://github.com/projecthorus/sondehub-unified-tracker/wiki/Getting-your-Flight-on-the-Sondehub-Amateur-Tracker#flight-predictions).
+
+### Running your own Tawhiri Instance
 You can also [run your own Tawhiri instance](https://github.com/projecthorus/tawhiri-docker-compose) using the docker-compose files we have provided.
 
 If you're looking to run predictions over a smaller geographical area, then using [cusf_predictor_wrapper](https://github.com/darksidelemm/cusf_predictor_wrapper) may be more suitable, as this will download smaller portions of the GFS models, and can also make use of the higher spatial and time resolution 0p25/1hr model. 
