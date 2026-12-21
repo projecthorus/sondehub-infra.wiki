@@ -30,7 +30,7 @@ The following sections describe the most common issues we have seen from radioso
   * Truncating or rounding of times to the nearest second - many radiosondes transmit fractional seconds, please include these to millisecond precision (e.g. 01.998)
   * For sonde types that only transmit HH:MM:SS, be careful of issues around addition of the date portion around a day boundary (00:00Z), especially if the sonde is sending GPS time. If the system time and UTC or GPS get of sync by even a few seconds, you can end up with invalid dates uploaded. Refer [here](https://github.com/projecthorus/radiosonde_auto_rx/blob/master/auto_rx/autorx/sonde_specific.py#L13) for an example of how to handle this situation.
   * GPS vs UTC time issues - the SondeHub convention is to use whatever time is provided by the sonde as-is, *unless* GPS leap second information is included in the telemetry. The rs1729 decoders also include a `ref_datetime` field indicating it the time is GPS or UTC. 
-    * For example, most Vaisala RS41 sondes transmit GPS time - this is uploaded to SondeHub without any conversions, with `ref_datetime` indicated as `GPS`. 
+    * For example, most Vaisala RS41 sondes transmit GPS time (specifically, week number, and time-of-week in milliseconds, within frame type 0x7C) - this is uploaded to SondeHub without any conversion back to UTC, with `ref_datetime` indicated as `GPS`. 
     * For newer RS41s sending the combined 'POSDATETIME' frames (frame type 0x82), the time is supplied as UTC to 10ms precision, and should be sent as-is (e.g, as UTC), with `ref_datetime` set to `UTC`.
 
 * Excessive floating point precision - we don't need full floating point accuracy! Have a look what other software produces and base the uploaded precision on that.
