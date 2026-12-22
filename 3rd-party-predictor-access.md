@@ -39,3 +39,4 @@ If you:
 We may be able to arrange access. Contact us via email support@sondehub.org and provide your apps details, in particular:
 - Your applications user-agent, or if it's a website, the domain name it is hosted on.
 - The expected amount of API usage (e.g. number of API calls per day)
+- If you are patreon member please provide your patreon member status and email/username details.
