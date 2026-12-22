@@ -1,8 +1,11 @@
-MQTT via Websockets are preferred rather than making many many many queries. It's a good idea to use websockets rather than polling our APIs.
+SondeHub provides a MQTT-via-Websockets feed for access to live data passing through SondeHub. This includes all radiosonde and amateur balloon telemetry, but also flight path prediction updates, receiver site and chase-car information, and even radiosonde recovery reports. 
 
-An example reference implemented is available in our a python SDK. https://github.com/projecthorus/pysondehub
+We request that developers making use of SondeHub data make use of the this MQTT feed as much as possible rather than regular polling of APIs. 
+
+An example reference implemented is available in our Python library: https://github.com/projecthorus/pysondehub
 
 The following API will provide the URL to the websockets API - https://api.v2.sondehub.org/sondes/websocket
+If your software is polling this API every minute, then it is doing something very wrong. The websockets API URL has not changed for a long time.
 
 Connections are WSS MQTT - use a unique client ID per connected client and please prefix the client ID with something unique to your app. Also ensure that compression is working on the websocket connections.
 
